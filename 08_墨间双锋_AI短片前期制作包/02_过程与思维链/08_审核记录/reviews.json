@@ -1,0 +1,1406 @@
+[
+  {
+    "id": "ENV_STREET",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "03_场景资产/ENV_STREET_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-7016cc55-1e15-4e9f-a776-1cdb3883cbf1.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "d6be4a993e41cadf22115888c4e4c2cad5fd00f75729846b0ed11bfd0f24eee7",
+    "note": "已实际查看；空间可用，但木色偏暖、建筑肌理较密，需转为更简练灰墨。",
+    "time": "2026-10-30T07:08:39.116885"
+  },
+  {
+    "id": "ENV_FIELD",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "03_场景资产/ENV_FIELD_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-2174624b-a3ae-4909-912d-4424472398bd.png",
+    "size": [
+      1672,
+      940
+    ],
+    "sha256": "73cca6931711222ae5d52e5844b3e8e5f1af0b5a679de18046f43170ce3ed7e3",
+    "note": "实际查看；旷野留白、左城右山与开阔地面关系清楚，通过。",
+    "time": "2026-10-30T07:08:39.416281"
+  },
+  {
+    "id": "CHAR_W_FACE",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "01_角色资产/CHAR_W_FACE_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-1692c2cc-5925-4084-abe0-2d6f85527be8.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "977ac3c0500f176264ef3d96fc80a94f19ae8cb826b9718223ae67604eab05b3",
+    "note": "实际查看并对照定稿；冠、发、面容与交领结构可辨，可作为近景辅助参考；四视图仍为最高依据。",
+    "time": "2026-10-30T07:08:39.767452"
+  },
+  {
+    "id": "CHAR_B_FACE",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "01_角色资产/CHAR_B_FACE_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-c60db72c-e2aa-4334-aeae-b37232ac2f1d.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "cd99d76d492560f57df8ebd45b1ef1efdcd8f80747877f984cba4c9b12ac3206",
+    "note": "实际查看并对照定稿；黑冠暗金、眉骨下颌与窄袖衣领一致，可作近景辅助参考。",
+    "time": "2026-10-30T07:08:40.014643"
+  },
+  {
+    "id": "ENV_STREET",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "03_场景资产/ENV_STREET_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-d13a3882-5c1e-4655-9d8b-91c1189df782.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "8b3bd08a50a9acbfe8a58a2e68d08d80b8b26e8535b97d4b27b16ead538bef4f",
+    "note": "实际查看修订图；暖木色已去除，灰墨建筑清楚、留白和城门方向保持，通过。",
+    "time": "2026-10-30T07:17:23.374735"
+  },
+  {
+    "id": "ENV_MOUNTAIN",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "03_场景资产/ENV_MOUNTAIN_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-1cb0d1a4-1136-4818-9c32-4999d0424ed3.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "e6169454f0acabfd66a359341d24dce7a1ea8bab0119af8ffcda14d9879a35db",
+    "note": "实际查看；两孤峰及中央遮挡山影关系明确，淡灰云海留白适合空中运动，通过。",
+    "time": "2026-10-30T07:17:23.649793"
+  },
+  {
+    "id": "ENV_SEA",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "03_场景资产/ENV_SEA_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-a00f7e4d-9cbc-4f7c-b125-67db2451477b.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "d7460e1a55ca0a9072aeee87fbc1d8f885a31633e25fa8d027838cac2c6ce873",
+    "note": "实际查看；浓墨浪与上半留白分明，中央清楚，无场景特效干扰，通过。",
+    "time": "2026-10-30T07:17:23.923929"
+  },
+  {
+    "id": "WPN_B",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "02_武器资产/WPN_B_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-36e80325-0931-4f25-9d46-e6ec2a5fb03d.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "3a1523ca3614c82f1dcf849cce1d957539c49e2e3439e2c91aad2cbbf7544b49",
+    "note": "实际查看；宽直玄铁刃、中央脊、清晰护手及深色握柄完整，暗金克制，无烟雾，通过。",
+    "time": "2026-10-30T07:17:24.152264"
+  },
+  {
+    "id": "WPN_W",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "02_武器资产/WPN_W_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-25c39375-e9b2-472b-8f7d-4379f8c04d77.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "373ad8875d7109c58a41aa66c0bc6b6500f0519db93b1bc66e73e3603edb0e73",
+    "note": "明确为无伤害静物道具参考后，正常重试成功。实际查看：银白细直刃、白玉柄、剑首青玉珠和白穗完整，比例可读，无遮挡。",
+    "time": "2026-10-30T07:26:25.666368"
+  },
+  {
+    "id": "S001",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A01_S001_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-27d2c452-a6e3-45ad-b2d5-0a0e35dcc174.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "57dcc215c71324cb42c296dfc153358ab6318c1b0870d89f4e2ced7fcb79959e",
+    "note": "实际查看：两角色左右与古街空间正确，但第一幕过早持剑，路人数偏多，需移除武器并收减路人。",
+    "time": "2026-10-30T07:40:47.788304"
+  },
+  {
+    "id": "S010",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S010_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-91837fec-3d6a-4d96-bc95-e2bbad66f615.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "9589f95dd58943fb40cfbdcf3369270e47b40c6709b82f41d7be542cc1ee2575",
+    "note": "实际查看：白袍脸冠衣层与银白剑青玉白穗可辨，右手持剑低位，适合启动抬剑；远景黑袍不抢主体。",
+    "time": "2026-10-30T07:40:49.824966"
+  },
+  {
+    "id": "S014",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S014_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-a8738d3a-209a-41d7-b656-32066162f629.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "c068f0a9ca8ab357a0ddbf4f5bb27b587b8cd9f353e5476346a72fee1d40f5db",
+    "note": "实际查看：两剑与握柄清楚，但首帧变为共线剑尖相对，不能启动横截刃面抵接，需改为错开角度的刃面拦截。",
+    "time": "2026-10-30T07:40:51.829271"
+  },
+  {
+    "id": "S025",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S025_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-2f374e5d-76b2-4671-a338-ba598562dd33.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "6b9d917abf9f0bf2d7467854a69f85652dc453aa805f89ed6770f30bc2b506f6",
+    "note": "实际查看：白袍左侧右手低剑、墨带右上缺口与开阔空间可读，新月尚未发出，适合启动上挑。",
+    "time": "2026-10-30T07:40:53.789015"
+  },
+  {
+    "id": "S034",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S034_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-a969e1d6-7352-4feb-bc70-0d828ac9364a.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "49c16113523f8a1a64665b29386b590f008c7c97d3b6e15bcf0cffaaed3a5273",
+    "note": "实际查看：白左空中、黑右峰缘，两人和双剑可读，前景山峰遮挡形成空间层次；衣发细线保留。",
+    "time": "2026-10-30T07:40:55.827730"
+  },
+  {
+    "id": "S056",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A05_S056_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-f91614d2-e1dd-422c-95ea-e89bb5318774.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "a37e9c35cfd1a9dcfdcb9e0a60c5d7ef396c51eef39986da931e2ddfa64cfcc5",
+    "note": "实际查看：剑尖未接触、宽窄材质正确，但白隙偏宽，需收至可辨毫厘细隙，保留未碰撞。",
+    "time": "2026-10-30T07:40:57.942978"
+  },
+  {
+    "id": "WPN_COMPARE",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "02_武器资产/WPN_COMPARE_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-46cbdae6-4f48-4dbd-8ceb-49d4eaaf472a.png",
+    "size": [
+      1672,
+      940
+    ],
+    "sha256": "ffd06e1693b465a8679066c8a964c4a9743631ca4abc55e7181d794ca5e60da8",
+    "note": "实际查看：白上黑下完整横置，宽窄、银白与玄铁材质及各自握柄装饰一致；黑剑略长，通过。",
+    "time": "2026-10-30T07:49:33.331154"
+  },
+  {
+    "id": "S001",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A01_S001_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-7ccb0752-fcba-4a4f-b9e4-88d8e905e163.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "57f81640513a3ed832bd55274a8e6bc0d1f35daf6deeb5e238820aa127491e93",
+    "note": "实际查看修订：双主角空手，路人减为少量淡墨远影，左右关系和角色服饰保留；通过。",
+    "time": "2026-10-30T07:54:47.649687"
+  },
+  {
+    "id": "S056",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A05_S056_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-e3a069ba-0c65-4111-9c47-91383e0f7085.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "172301349c1eb73c9982c9a3eca6432a6305bdbf2ecbd2ec3dbe99640bb56ffe",
+    "note": "实际查看修订：两剑尖间白隙已收窄，银白与玄铁尖明确未接触，构图与结构清楚；通过，作为独立终局锚点。",
+    "time": "2026-10-30T07:54:49.720036"
+  },
+  {
+    "id": "S014",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S014_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-acb89abd-2f2e-4e1a-93a3-cb30344a358c.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "d9311e5fa3fc3127426dbb277296b5a34f5bd946bc33189abed346b5bcab046e",
+    "note": "实际查看修订：双剑中段交叉、两手及刃结构完整。采用接触/受力拆镜实现，本镜首帧为刚相抵未施压，后续仅短促受力，避免复杂穿插。",
+    "time": "2026-10-30T08:03:34.236145"
+  },
+  {
+    "id": "END_ANCHOR",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/END_ANCHOR_v01.png",
+    "source": "~/Desktop/设计/墨间双锋_制作/04_分镜首帧/A05_S056_v02.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "172301349c1eb73c9982c9a3eca6432a6305bdbf2ecbd2ec3dbe99640bb56ffe",
+    "note": "复用通过的S056作为独立终局视觉锚点，两剑明确未触。",
+    "time": "2026-10-30T08:03:34.966828"
+  },
+  {
+    "id": "S002",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A01_S002_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-3e29282a-51a9-4bec-b7d3-624054d1e4c4.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "c3d472ca79eadeb8d9d3a0d36bc631228a81297385ca2d794b5f762b462097dc",
+    "note": "实际查看：白靴衣层细节正确，但靴尖朝右，与开场白向左行进相反，需转为左向。",
+    "time": "2026-10-30T08:19:01.964359"
+  },
+  {
+    "id": "S003",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A01_S003_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-722c6489-5619-40fc-910b-e8c5a03c9d40.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "e1ec11d07f9cc1201837723780998a1bbb59b5f6465ba401c45436c156f107d7",
+    "note": "实际查看：黑靴向右、黑灰薄层下摆与石板分离，可启动下一步，结构清楚。",
+    "time": "2026-10-30T08:19:04.124460"
+  },
+  {
+    "id": "S004",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A01_S004_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-dac9ad74-0ec1-4796-a3c9-8467def4bf5a.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "c727c75fbc74b3a4fd29e4d3d57590b2cf35b7700cb246649572c099dbdd98ba",
+    "note": "实际查看：白袍左向三分侧脸，眼眉、白玉冠与游丝清楚，背景分离，通过。",
+    "time": "2026-10-30T08:19:06.161614"
+  },
+  {
+    "id": "S005",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A01_S005_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-8f0feff2-faf8-4496-be4e-9fb960704877.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "e1fa189ccd4674d935818e7891b7287e9818e2d79ed86ef0ee5037ecfb720a62",
+    "note": "实际查看：黑左向右、白右向左，空手接近，双人比例和服装可辨，适合擦肩起始。",
+    "time": "2026-10-30T08:19:08.115105"
+  },
+  {
+    "id": "S006",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A01_S006_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-94b95928-45c2-4036-a992-2d87722fe77a.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "e73624d0e11a0564c1662f97cecd4ba42b32303eb907ae7e928db7b730850f10",
+    "note": "实际查看：错为相向胸腰构图，缺脚步与擦肩后的背向关系，需低机位腰以下白左朝左、黑右朝右。",
+    "time": "2026-10-30T08:19:10.122115"
+  },
+  {
+    "id": "S007",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A01_S007_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-21304046-4d47-4b8b-a311-344c02d22024.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "17d95abe7abb11ca90c3a81102398ed803cf18d73132d15a7305b86fde44190b",
+    "note": "实际查看：擦肩后白左、黑右各朝外，空手与长发冠服一致，适合启动回首。",
+    "time": "2026-10-30T08:19:12.150000"
+  },
+  {
+    "id": "S002",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A01_S002_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-4d08961d-2321-446a-a7ee-df8245c54534.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "004cfb510753bbd6c08e8e60bdeb1daf7b0831afb09da192f3ac876a80732ed9",
+    "note": "实际查看修订：白靴朝左，前脚悬空可启动落步，白衣薄边与靴结构清楚，通过。",
+    "time": "2026-10-30T08:37:53.274911"
+  },
+  {
+    "id": "S006",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A01_S006_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-5fe92c06-ee51-4787-b67d-327e68b5f4b5.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "5c9e926055319b1c982fcb74b2663b669e227c6ced8cd77dba589ea95ae6dfbb",
+    "note": "实际查看修订：腰以下构图，白左靴向左、黑右靴向右，擦肩后背向关系正确且双脚完整。",
+    "time": "2026-10-30T08:37:55.196263"
+  },
+  {
+    "id": "S008",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A01_S008_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-2106818b-3ff8-4875-ba75-05aba3eb2b46.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "3d5a3ff0bd5d1f324662dcbe833fb735c2690b33c088c91c3b50d8e716e10c8a",
+    "note": "实际查看：街边群众太多，和开场少量路人不连续，需减至3个灰墨剪影，保留远处双主角。",
+    "time": "2026-10-30T08:37:57.151125"
+  },
+  {
+    "id": "S009",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A01_S009_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-ba3af197-4b91-4f10-9d63-8481818134ba.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "53b76d7e7ad9eb9622c7adb2e6d4c63a6cb67c7242c939e289da53beae108a67",
+    "note": "实际查看：俯视空街白左黑右，转身定轴关系清楚，无武器与多余人物。",
+    "time": "2026-10-30T08:37:59.045624"
+  },
+  {
+    "id": "S011",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S011_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-2cca4ad0-1614-4e3a-8624-df3a5b09abfd.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "3a1d3fb4606b10ae195e6ccc3087a3bea062a22cde129a6b9168f5539002a4da",
+    "note": "实际查看：黑袍右侧左向、右手低持玄铁直剑，冠服与护腕一致，适合抬剑守位。",
+    "time": "2026-10-30T08:38:00.889342"
+  },
+  {
+    "id": "S012",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S012_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-c9cb801e-c09b-4610-a038-9e8c0fc67810.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "6c0ea4bd215bb2d8fac80c56221a91d53967a0e8a3c51fb87d0c9871735720cd",
+    "note": "实际查看：白袍持剑手已完全伸直且黑袍也直刺，变成动作完成与双尖对峙。需白袍屈肘待刺、黑袍远处低守。",
+    "time": "2026-10-30T08:38:02.906421"
+  },
+  {
+    "id": "S008",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A01_S008_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-9b0cbdbf-b43e-4f73-87f6-4c5d6cb21ea3.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "b4475e9aa76f393f4dec7f4dd9c4721d6ab88bc0f03fce8cc1ff36fc7d3a5c9f",
+    "note": "实际查看修订：仅3名灰墨路人，远处双主角空手，清场前状态可读。",
+    "time": "2026-10-30T09:04:02.566737"
+  },
+  {
+    "id": "S012",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S012_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-da0c176a-52b5-424a-991e-8a592b3e3115.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "3022f39448c9cd2db3b38e4c4854afe35d911e4a525b5381893c9c147e357343",
+    "note": "实际查看修订：白袍右肘收在腰前，银剑未送出，黑袍远处低守，适合启动短点刺。",
+    "time": "2026-10-30T09:04:04.609967"
+  },
+  {
+    "id": "S013",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S013_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-4b4cc3fe-1732-4e0c-bc63-c4315a148080.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "77b4bf0987d148dbc0faab6c888f4131ce51a80e9bcaeffb47b3f3bce11b4732",
+    "note": "实际查看：黑袍右侧斜剑守位、白剑从左接近，刃面尚未接触，能启动横截。",
+    "time": "2026-10-30T09:04:06.711420"
+  },
+  {
+    "id": "S015",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S015_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-6e1d6f3c-437c-4c1b-ba04-27f15ce7a4c1.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "150931ecaac5964dbd919c6d46aa559543320d3b6e90ed79c406fba054ee162d",
+    "note": "实际查看：双剑又变成远距离共线对尖，未延续上一镜X形抵接，需改为近距离刃面相抵后侧移的起势。",
+    "time": "2026-10-30T09:04:08.627809"
+  },
+  {
+    "id": "S016",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S016_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-c93d042a-c29d-4f00-a1db-62844618ec33.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "55a00216cbbe5b19fb2712940878515c09ec22b107ef9c021fcec1dac5a10cb7",
+    "note": "实际查看：白袍左手托在剑刃下方，存在抓刃风险；需左手移离剑刃并放松，其他不改。",
+    "time": "2026-10-30T09:04:10.452729"
+  },
+  {
+    "id": "S017",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S017_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-169910d7-9e6c-4577-bcea-ae4d8191e96b.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "4bbd46cf1922ca94055149224277284d419e47739478120a0b29d9db65004133",
+    "note": "实际查看：白袍屈身持银剑斜撑胸外、右手与装饰清楚，适合继续屈膝蓄力。",
+    "time": "2026-10-30T09:04:12.463684"
+  },
+  {
+    "id": "S015",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S015_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-e6e058a0-ba49-43b6-ae90-03c95dad0a60.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "d1eb822e8ec3a15e73c6263ef363d05dd0c8fe74577c08d7018bc6943c602815",
+    "note": "实际查看修订：双剑中段交叉、左右身份和持手正确，白袍脚步留有侧移空间，接续抵接镜头通过。",
+    "time": "2026-10-30T10:02:06.555243"
+  },
+  {
+    "id": "S018",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S018_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-0ee96300-034f-4014-b586-1a8da6caf69e.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "8cd75f7699144e2f908a39c0e98c3cbccc283c80dd09e34d52d7a28c2b5dd6c8",
+    "note": "实际查看：两人低位屈膝，双剑相抵、脚仍在石板，能够启动借力起跃，衣层结构可读。",
+    "time": "2026-10-30T10:02:08.550315"
+  },
+  {
+    "id": "S019",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S019_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-c91b914f-c5f4-4c20-afb8-34be523b8699.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "11a4badfc45e939509e83596286dd29eb027aa84c2f8d2b5f44b65a6e5139db8",
+    "note": "实际查看：两人已在檐上，白左略高黑右略低、共向右出城，城门与服饰方向连续。",
+    "time": "2026-10-30T10:02:10.514344"
+  },
+  {
+    "id": "S020",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S020_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-e4fa98d2-9ec9-47ff-bda2-87562909de4e.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "feb59d3d3c365c854770747cf8b5a92852901e00cea3387a0d892f3962eaf617",
+    "note": "实际查看：白左黑右在旷野上方，左城右山关系清楚，可继续下降落地；首帧未提前完成落地。",
+    "time": "2026-10-30T10:02:12.794706"
+  },
+  {
+    "id": "S016",
+    "version": 1,
+    "status": "受阻",
+    "actual_visual_review": false,
+    "path": "04_分镜首帧/A02_S016_v01.png",
+    "source": null,
+    "size": null,
+    "sha256": null,
+    "note": "本次请求连接失败，未得到新图；保留原候选（如有），将在下一批正常重试。",
+    "time": "2026-10-30T10:02:13.044496"
+  },
+  {
+    "id": "S021",
+    "version": 0,
+    "status": "受阻",
+    "actual_visual_review": false,
+    "path": "",
+    "source": null,
+    "size": null,
+    "sha256": null,
+    "note": "本次请求连接失败，未得到新图；保留原候选（如有），将在下一批正常重试。",
+    "time": "2026-10-30T10:02:13.248196"
+  },
+  {
+    "id": "S021",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S021_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-5cb31c5b-9d4e-45dc-a12e-838596326761.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "8460a9c7b373edb0eb761938fa686c5f1a6671b8e2f3b215b504ab90c2988727",
+    "note": "中断后找回并实际查看：黑袍右侧持玄铁剑立于身前，脸冠护腕和旷野关系可辨，适合收剑蓄势。",
+    "time": "2026-10-30T10:32:22.558064"
+  },
+  {
+    "id": "S016",
+    "version": 2,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S016_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-1b6bdfa1-7b32-4cfc-a417-2253e4c75996.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "a848794d5406a1bdbcf133346397dd8633dcede22e69f8a84c273701b818799b",
+    "note": "中断后找回并实际查看：白袍左手仍与银剑刃重叠，修复未达到要求；保留候选，不能计为通过。下一次采用左手完全藏于身后或裁出画外的简化机位。",
+    "time": "2026-10-30T10:32:24.470348"
+  },
+  {
+    "id": "S004",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A01_S004_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-4f56b5a5-876f-41a1-85e8-af96561ddd84.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "b9a2f4a22c65327cc51cb61e80395a6da30895eea17b62406abc7bc7a068d80d",
+    "note": "实际查看：身份头向不变，唇色与面颊渐变减弱，纸白淡墨保留眉眼重点；通过。",
+    "time": "2026-10-30T12:47:55.001593"
+  },
+  {
+    "id": "S019",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S019_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-16dfd5b0-aa5f-428c-84d6-9fea1307a9fe.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "3add8d15fa5cd50ab5e3f4744d4153ec912132fc2765a667d237e4a77442366f",
+    "note": "实际查看：前倾屈膝更明确，墨尾向左随衣发拖出，双剑与两人可辨，方向正确；通过。",
+    "time": "2026-10-30T12:47:56.964123"
+  },
+  {
+    "id": "S015",
+    "version": 3,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S015_v03.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-64d265c6-7d16-411f-9dab-811e0aea24c3.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "10fd56e7e1d0bb61cfd1b3c67dd69581d160c2e9b521096fab3a996e4a6e0d45",
+    "note": "实际查看：屈膝前倾与肩胯发力明确，X形接点清楚，仅少量散墨，身份持手稳定；通过。",
+    "time": "2026-10-30T12:47:58.777262"
+  },
+  {
+    "id": "S016",
+    "version": 3,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S016_v03.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-12f18fb2-f31b-4127-b1be-6ba6b0a1114c.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "b343547fbf513155dc525b1b967eb5d65486b1a5d3bd5f6060a0fbb95e542827",
+    "note": "实际查看：白袍左手收至腰后，已不碰刃；右手与双剑结构清楚，局部修复通过。",
+    "time": "2026-10-30T12:48:00.694946"
+  },
+  {
+    "id": "S010",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S010_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-ceef0132-cb49-4624-9ec4-7fa73344ec21.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "0ed4249d615886eb8ebea9d623297781cdde164e7a048ed47387cb597a291790",
+    "note": "实际查看：白袍空手，袖边仅淡墨游丝，无实体剑或鞘，凝剑启动状态通过。",
+    "time": "2026-10-30T12:48:02.722077"
+  },
+  {
+    "id": "S011",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A02_S011_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-9e25d62a-8129-43ce-9ce7-53676d35d733.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "b49c397fb47ec4d32b8aeef8e4e6741e2001403740c4cf1141de1c5f0f3a2fe4",
+    "note": "实际查看：黑袍空手，掌外少量浓墨笔丝，手指可读且无穿掌，凝剑启动状态通过。",
+    "time": "2026-10-30T12:48:04.567268"
+  },
+  {
+    "id": "S022",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S022_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-57742b7f-0427-4b3e-9541-774edb7e924e.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "8bca8cdb41503595a8ed8b16dd0fe0083dc5747ea5f7fd38e79ec694ff36f1ed",
+    "note": "实际查看：黑袍右侧收剑于肩后，重心和宽刃可读，横斩尚未发出。",
+    "time": "2026-10-30T13:35:59.911492"
+  },
+  {
+    "id": "S023",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S023_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-e6963fcd-0d96-4c9e-be83-bf6fffba9cd4.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "116bcc7ae9db70c90687acd76cc4e889b204806f2fa843177e6f2e99469a2380",
+    "note": "实际查看：白袍左侧右手横剑，右方墨波尚远，侧滑有空间，衣层与武器正确。",
+    "time": "2026-10-30T13:36:01.997896"
+  },
+  {
+    "id": "S024",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S024_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-ba5eabec-4260-4957-b67a-3487be5f1fa4.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "1c929e28241080a011a72c4ef9862d5b9d33fe28e2cc81d82db3c0a8c817ed48",
+    "note": "实际查看：地面只有一条浓墨带，缺少狭长白色走廊与上沿缺口，需要重画封场边界。",
+    "time": "2026-10-30T13:36:04.086326"
+  },
+  {
+    "id": "S026",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S026_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-56a47bd0-70a8-411a-9088-48e65c6f51c0.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "e531b74434a2686b9e7b01110043d112df263a7553f7755b72b8b3bedeb634dc",
+    "note": "实际查看：新月误画为天体月牙，缺失正在切开浓墨带的留白切线，需针对修复。",
+    "time": "2026-10-30T13:36:06.073526"
+  },
+  {
+    "id": "S027",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S027_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-c7ac080c-cd14-4258-9f6a-dc9fccdbfebc.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "f59c54e4828ada13ea3fc3e9f74f12766db7d80bdd2bbe42bf4d6a62071a4dcd",
+    "note": "实际查看：未出现墨带开口，白袍伸臂站姿不能读出穿隙前状态，需补开口与蓄步。",
+    "time": "2026-10-30T13:36:08.111361"
+  },
+  {
+    "id": "S028",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S028_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-f38fa950-cc12-4bc2-a340-8f842da06d74.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "1c3855ca102c3e52ccdf4e40af861b36ef682a7544a6925df1c03f7cf4d29831",
+    "note": "实际查看：黑袍变为直刺，未保持横斩末位回收起势，需收肘斜持宽剑。",
+    "time": "2026-10-30T13:36:10.081887"
+  },
+  {
+    "id": "S029",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S029_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-3b07489b-ca3d-4d92-b850-881e376abcc1.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "4c5aacd6ab8c148b01ce4ad6010eb34397676a47ac857a47dc936aa94aa1b768",
+    "note": "实际查看：白剑握柄被画成深色，偏离白玉柄定稿，需局部修复。",
+    "time": "2026-10-30T14:43:12.733354"
+  },
+  {
+    "id": "S030",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S030_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-9201b798-ce9e-4929-8d4d-2ef74dc22a3d.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "dc42805eb95e61f13988b4a933a94e020cc35c2573bbfc49687512bf4d58e59a",
+    "note": "实际查看：黑右坡下、白左高石，右手低剑、山势高差与追击起势清楚。",
+    "time": "2026-10-30T14:43:14.786762"
+  },
+  {
+    "id": "S031",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S031_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-180eed90-aec3-4a60-b380-4e7e9262922f.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "82e1e785bbf71b0ab635c2a428eb4d1b7ce379f079293d6cf7b6a1e74b85741d",
+    "note": "实际查看：背向双人持剑手疑似切换为左手，且朝左眺望偏离向高山进入的起势，需调整机位与持手。",
+    "time": "2026-10-30T14:43:16.714293"
+  },
+  {
+    "id": "S032",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S032_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-1af32e3a-23bd-4ca5-a849-d641bea4bfe6.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "76c8bb76b4f1b92231b04643f67c3b01f833ce1900f3f541454a7e5e3be04f89",
+    "note": "实际查看：左右孤峰小人物与实体剑分离，远景省笔，落足空间明确。",
+    "time": "2026-10-30T14:43:18.924808"
+  },
+  {
+    "id": "S033",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S033_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-6de132ec-b1d3-4114-8c21-aef53256f380.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "37dd5034a0aa49f300bfceb7755b12b9ce273f1f0eaffcdf68cbd8e67beef23c",
+    "note": "实际查看：白左峰缘右手银剑，黑远右峰，姿态可启动向右跃出；衣层发丝保留。",
+    "time": "2026-10-30T14:43:21.314248"
+  },
+  {
+    "id": "S035",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S035_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-d23b9b11-5ed6-44d3-8c56-0d88951df6a2.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "53a921acf4033f5e7716e875c272beec7986fbb77515a032964bd5e289214842",
+    "note": "实际查看：中央山壁形成遮挡，白左黑右与可行绕行高差明确，剑身完整、无多余人物。",
+    "time": "2026-10-30T14:43:23.294547"
+  },
+  {
+    "id": "S036",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S036_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-db2bd703-2d31-49c6-bab9-ce3482acbd15.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "5cfd8770424ec01754513f04bcf6b07bdec84df178df96def030324eaaa30ecf",
+    "note": "实际查看：黑右上肩后蓄剑、白左下守位，高差与斜斩启动关系清楚。",
+    "time": "2026-10-30T16:37:40.789946"
+  },
+  {
+    "id": "S037",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S037_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-153774fe-9e79-440d-87af-b6d56adec83f.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "73655fe2f8bf6ecf4a48c74bddd2afc9995fd510ad36f2c036e0153e73e287c4",
+    "note": "实际查看：白右手握柄、左手扶右腕，重剑从右上接近，正接起势与武器结构可辨。",
+    "time": "2026-10-30T16:37:43.387311"
+  },
+  {
+    "id": "S038",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S038_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-5abc9bea-11ae-4502-8206-174880f984dc.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "91966dcd4bca7635e80d224ec5a2b5cdb0f227a0e9595b9e2be91ba639e47c74",
+    "note": "实际查看：白低黑高、双剑中段受力，白袍腿部留有托开上升余量，身份与衣层清楚。",
+    "time": "2026-10-30T16:37:45.518024"
+  },
+  {
+    "id": "S039",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S039_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-fcda9156-7ecc-4928-918e-f51cc759f741.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "2a4ca332512be201b3aa816079f1d2daed3f72e36152684cf94fad3e07967ff1",
+    "note": "实际查看：黑袍右手宽剑在体外，尚未收至胯侧，可启动收势。",
+    "time": "2026-10-30T16:37:48.199719"
+  },
+  {
+    "id": "S040",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S040_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-027dd808-ae52-4c2a-9327-b05f7598e0d1.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "13ad66592b40b26d99d63ce7eb6493a9ab202d22fb031a6166fbcc1aac7ce73b",
+    "note": "实际查看：黑袍已经完全伸臂，不能作为短直刺起始，需要收肘起势。",
+    "time": "2026-10-30T16:37:50.515472"
+  },
+  {
+    "id": "S041",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S041_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-a364f322-8908-4819-9810-ce422fde24cf.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "7c5da42bf7523b99d165d33104dbe44f7add436296f676cc562bd4a0dba3bbe3",
+    "note": "实际查看：玄铁剑错误地落入白袍另一只手，黑袍缺失，武器归属错误，需重画。",
+    "time": "2026-10-30T16:37:52.829104"
+  },
+  {
+    "id": "S042",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S042_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-72767a26-b50b-4b0f-b1a4-79cc1f27f6e3.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "b908035acc36d0971f5f01fad0e87642ed131074928f7ec3c220329efbd75697",
+    "note": "实际查看：双人各立山缘白左黑右，双剑有空隙，适合启动交错斜挥。",
+    "time": "2026-10-30T17:11:56.242940"
+  },
+  {
+    "id": "S043",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S043_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-e1b6b7f8-90d3-4168-81ca-35457bd615dc.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "42d5842c0fc89c55b253d51dad046f272f3240d8adf70b1db40527952080508b",
+    "note": "实际查看：多出峰顶白袍且切线呈发光光束，需无人、短促纸白斜切线。",
+    "time": "2026-10-30T17:11:58.399764"
+  },
+  {
+    "id": "S044",
+    "version": 1,
+    "status": "审核不通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S044_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-89c18e81-90a5-4d96-b765-f2e147210df1.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "82ce125cce6c31e79e55471358d4bd2960f41a9d0e0d15af07831e2e07d23f3f",
+    "note": "实际查看：山峰未错开成断峰，缺少消墨前的结构状态，需修复。",
+    "time": "2026-10-30T17:12:00.452604"
+  },
+  {
+    "id": "S045",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S045_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-0870d532-66a0-489c-85a4-2e4a5cf635a2.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "ecc53086bb12137492133a4791d9677326c9924c3d3b7cdf0cc4a9c4dfaaaac9",
+    "note": "实际查看：人物白左黑右在山墨上空，尚未完成换海，可由下部山墨延展转换。",
+    "time": "2026-10-30T17:12:02.271439"
+  },
+  {
+    "id": "S046",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A05_S046_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-0682af92-91aa-4c8b-ab34-921ad4f11328.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "cdaef3dd8913b7e1f37b94e7bfb69a9da9334a108a628db1355a30318da82ef2",
+    "note": "实际查看：海上左右小人物、下浓墨上留白，双剑分离，落浪前后姿态可衔接。",
+    "time": "2026-10-30T17:12:04.000507"
+  },
+  {
+    "id": "S047",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A05_S047_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-fec16d34-716a-4e9d-a43c-38ed20805c80.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "555e9e6095153b5b51eaedda1119c09e6d228e868b93d187df4c4b568132c4fb",
+    "note": "实际查看：白袍左侧浪脊低守、右手剑与青玉白穗完整，可缓慢收剑蓄势。",
+    "time": "2026-10-30T17:12:05.813928"
+  },
+  {
+    "id": "S048",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A05_S048_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-85a2b14e-62c1-4767-bd10-fc576925b979.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "5467f17994a9ab633269635180f64a556d6ff47e3cd16ee75c69ead27cedd6c3",
+    "note": "实际查看：黑袍右侧右手低剑，沉重心前状态清楚，无预填拖尾。",
+    "time": "2026-10-30T23:46:35.684577"
+  },
+  {
+    "id": "S049",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A05_S049_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-90f176a3-c31c-48db-b634-0294f743dbe5.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "b01dcc09bd7b9383458c1bba112290ec13e6753f75278c01737dde90e6e6aa80",
+    "note": "实际查看：白左黑右、两端浪脊与中央通道清楚，蓄浪起始可读。",
+    "time": "2026-10-30T23:46:37.352784"
+  },
+  {
+    "id": "S050",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A05_S050_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-7febbeb0-057b-41b8-9978-5646db1c029c.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "974744efbe05f167867b7310066a792024b497af1bd0d7dc13cc6bc2ac81d674",
+    "note": "实际查看：极远景小人物与大留白形成静止停顿，五官省笔。",
+    "time": "2026-10-30T23:46:39.026393"
+  },
+  {
+    "id": "S051",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A05_S051_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-8e6a3aa9-b522-4925-b08d-3467a1cc1086.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "d8db50155b7f78ef21f71dd52f1d47064581b0c9a8110bfbf24a315f0fba4fff",
+    "note": "实际查看：白左右手低剑，屈步启动前姿态与海面分离，能向右加速。",
+    "time": "2026-10-30T23:46:40.640662"
+  },
+  {
+    "id": "S052",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A05_S052_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-a62ff9ea-664f-4775-9a1a-11ebb69ce3ad.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "bde2dc924b12c75efc19fe8ec8c4dbce200809fae0f47a58cefedd3e6cac1ce0",
+    "note": "实际查看：黑右右手低剑，向左加速前准备明确，冠服与玄铁剑一致。",
+    "time": "2026-10-30T23:46:42.323253"
+  },
+  {
+    "id": "S053",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A05_S053_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-876e4c5b-817e-45c6-a215-d04965fd3f45.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "b0fd2f04db3d8f7f88793f8eac06cdeb59895a55b3b2c37f7a2d514c7195713b",
+    "note": "实际查看：白左黑右剑尖仍有距离，海上同轴接近的起始状态清楚。",
+    "time": "2026-10-30T23:46:43.978740"
+  },
+  {
+    "id": "S024",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S024_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-10548d33-7a97-47af-9cb3-597c5a6ad2ef.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "8abf05075159e16bb8bbc05a8720fb678c86257be370ddcb3788118572c79f15",
+    "note": "实际查看修订：两道平行墨带、白走廊与上沿缺口均可读，人物与剑路未被遮挡。",
+    "time": "2026-10-31T00:24:40.772662"
+  },
+  {
+    "id": "S026",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S026_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-4edff736-330f-4838-a4ac-f93a8dc7b8f2.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "ea1543b235fad349b29b107c769655b3cf1c3cbbbe4ab6fdc6368bf795822f63",
+    "note": "实际查看修订：月亮已删除，纸白弧线贴银剑路线触及浓墨薄弱处，人物完整，破口启动状态可读。",
+    "time": "2026-10-31T00:24:42.516852"
+  },
+  {
+    "id": "S027",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S027_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-6f8c586c-1c27-4329-b972-8715c86009f4.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "241241a69f1b28659c5ab3f2613f1ebe1e12b1440df623fa2aba4e5eb9efee5f",
+    "note": "实际查看修订：白袍屈膝前倾右手低剑，墨带明确开口尚未穿过，符合启动状态。",
+    "time": "2026-10-31T00:24:44.131637"
+  },
+  {
+    "id": "S028",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S028_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-2a9278d1-8e21-480d-ad9d-dd84d9768a04.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "9cdf048649b6e64ecd00b15eaad13fe4c529ad7c4b502162408bc043137cdcfe",
+    "note": "实际查看修订：黑袍右肘已收、宽剑斜持身外，白袍左远处低守，可回收到胸前。",
+    "time": "2026-10-31T00:24:45.577689"
+  },
+  {
+    "id": "S054",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A05_S054_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-a2755782-4770-497b-b106-d3e1fc9007ce.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "a49c0d483eaafcfbb538fe9ef10917fcbf158bcc70811ab89f2e93a48295fcc1",
+    "note": "实际查看修订：双人同轴前倾，双剑仍有明确白隙、无接触，面手武器清楚。",
+    "time": "2026-10-31T00:24:47.174072"
+  },
+  {
+    "id": "S055",
+    "version": 1,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A05_S055_v01.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-7b800672-9305-4b81-a5c6-5baf425bfa64.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "c0243e88d072fa7520878b675e06d22d96ec5c63ebac9f721541d9c134cddf69",
+    "note": "实际查看修订：双剑特写保持银白细刃与玄铁宽刃，剑尖未接触且白隙可辨，无爆炸胜负。",
+    "time": "2026-10-31T00:24:48.796465"
+  },
+  {
+    "id": "S029",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S029_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-33343edb-b280-47c6-8365-cf916b436668.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "19330c693451a60d5f2ab84c1d479ce6b1b57a1a66c47569f75b81107cc38256",
+    "note": "实际查看修订：白玉柄已修回浅白，银刃与青玉白穗未改，局部修复通过。",
+    "time": "2026-10-31T01:06:36.240561"
+  },
+  {
+    "id": "S031",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A03_S031_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-1786ddba-9390-4387-8f05-5c4aef900b49.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "8ebe93531ef92162c7db120f6c678a3e13ba23166772b05e75e86db2cb54cc45",
+    "note": "实际查看修订：三分侧向右上高山，白左黑右右手持剑可见，左手空放后方，入山起势通过。",
+    "time": "2026-10-31T01:06:37.715355"
+  },
+  {
+    "id": "S040",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S040_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-3358a562-0290-4e68-8691-ae26ae6537c8.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "fbe7f5952ce273ac6a4d582fa651b585f6aee04182455d6a0462c5a523382ea3",
+    "note": "实际查看修订：黑袍右肘收于胯前、低重心，宽剑未刺出；白袍左侧低守，启动姿态通过。",
+    "time": "2026-10-31T01:06:39.276297"
+  },
+  {
+    "id": "S041",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S041_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-9284355f-a879-4bac-b06e-1b7de714cca5.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "95cb11e5541f1b09c8219aa939e7131e3b2a059ccb069eec685684f9b5dbccee",
+    "note": "实际查看修订：黑剑由右侧黑护腕右手持有，白袍仅右手银剑且左手收后，双剑前部接点清楚，可轻拨卸线；武器归属已修正。",
+    "time": "2026-10-31T01:06:40.974308"
+  },
+  {
+    "id": "S043",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S043_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-b4d2254e-44d2-4110-8289-71a19b79e136.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "0211237dd7fd6ef2a34f1fc7f286cb23df1c6695e2e414c9ff78dd1ba98db031",
+    "note": "实际查看修订：无人山峰与极细无光晕纸白斜线，未提前断开，切峰起始状态通过。",
+    "time": "2026-10-31T01:06:42.754963"
+  },
+  {
+    "id": "S044",
+    "version": 2,
+    "status": "通过",
+    "actual_visual_review": true,
+    "path": "04_分镜首帧/A04_S044_v02.png",
+    "source": "~/.codex/generated_images/01a18938-7080-7050-acac-00ac99575582/exec-bb2064b5-6b38-4603-a177-0425eab73554.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "a75538d8f28c11b8eb24f30d970f42d40ab2e08e7e020d587bbff41f0458f42f",
+    "note": "实际查看修订：峰顶沿斜面明确错开、两主角远处左右小影安全分离，尚未化墨，断峰结构通过。",
+    "time": "2026-10-31T01:06:44.491827"
+  }
+]

@@ -1,0 +1,2561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>马原核心考点逐轮淘汰刷题系统（第2-4章）</title>
+
+  <!-- Google Fonts: Public Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces - Handbook style */
+      --background: #ffffff;
+      --surface-container-low: #f4f6f8;
+      --surface-container: #e8ecef;
+      --surface-container-high: #d8dee4;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #4a5568;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #cbd5e1;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #3b82f6;
+      --tertiary: #1a569e;
+
+      /* Semantics */
+      --positive: #00703c;
+      --positive-container: #dcfce7;
+      --on-positive: #14532d;
+      --error: #d4351c;
+      --error-container: #fee2e2;
+      --on-error: #7f1d1d;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --on-warning: #78350f;
+
+      /* Handbook signature focus ring */
+      --focus: #ffdd00;
+
+      /* Typography Scale */
+      --display-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.4vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.95rem + 0.2vw, 1.15rem);
+      --body-size: clamp(0.92rem, 0.88rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --font-label: 'Public Sans', monospace;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 200ms;
+      --dur-long: 380ms;
+
+      --radius-sm: 3px;
+      --radius-md: 6px;
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      overflow-x: clip;
+      min-height: 100vh;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      background-color: transparent;
+    }
+
+    /* Top Accent Rule (Handbook signature) */
+    .top-navy-stripe {
+      height: 6px;
+      background-color: var(--primary);
+      width: 100%;
+    }
+
+    /* Layout Container */
+    .app-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-md) var(--space-2xl);
+    }
+
+    /* Header */
+    .app-header {
+      border-bottom: 2px solid var(--outline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .badge-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-xs);
+    }
+
+    .tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .tag-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .tag-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .tag-round {
+      background-color: #ffdd00;
+      color: #0b0c0c;
+      font-weight: 800;
+      border-color: #0b0c0c;
+    }
+
+    .tag-eliminated {
+      background-color: var(--positive);
+      color: #ffffff;
+      border-color: var(--positive);
+    }
+
+    .app-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+
+    .app-subtitle {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin-top: 0.2rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      min-height: 40px;
+    }
+
+    .btn:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: #24416f;
+    }
+
+    .btn-sm {
+      min-height: 32px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-guess {
+      background-color: var(--warning-container);
+      border-color: var(--warning);
+      color: var(--on-warning);
+    }
+
+    .btn-guess.is-active {
+      background-color: var(--warning);
+      color: #ffffff;
+      border-color: #78350f;
+      box-shadow: 0 0 0 2px var(--warning);
+    }
+
+    /* Stats Overview Board */
+    .stats-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--radius-sm);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      font-family: var(--font-headline);
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-value.color-green { color: var(--positive); }
+    .stat-value.color-amber { color: var(--warning); }
+    .stat-value.color-red { color: var(--error); }
+
+    /* Filter Toolbar */
+    .toolbar-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      background-color: #ffffff;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-sm);
+      padding: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .toolbar-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      min-width: 60px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .filter-chip {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: all var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-chip:hover {
+      background-color: var(--surface-container);
+    }
+
+    .filter-chip.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Elimination Progress Bar */
+    .progress-section {
+      margin-bottom: var(--space-md);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .progress-fill-eliminated {
+      background-color: var(--positive);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .progress-fill-current {
+      background-color: var(--tertiary);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Main Content Area */
+    .content-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+
+    /* Question Card */
+    .question-card {
+      background-color: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--radius-sm);
+      box-shadow: 3px 3px 0 var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      position: relative;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: 1px dashed var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .card-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .card-number {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      background-color: var(--primary-container);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .chapter-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .type-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .type-badge-single {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+    }
+
+    .type-badge-multi {
+      background-color: #f3e8ff;
+      color: #6b21a8;
+      border: 1px solid #d8b4fe;
+    }
+
+    .question-stem {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Options List */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: var(--space-md);
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--radius-sm);
+      background-color: var(--background);
+      cursor: pointer;
+      transition: all var(--dur-micro) var(--ease-out);
+      user-select: none;
+      position: relative;
+    }
+
+    .option-item:hover:not(.locked) {
+      border-color: var(--primary);
+      background-color: var(--surface-container-low);
+    }
+
+    .option-item.selected:not(.locked) {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+    }
+
+    .option-indicator {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      border: 2px solid var(--outline);
+      border-radius: var(--radius-sm);
+      background-color: #ffffff;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    .option-item.selected .option-indicator {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .option-text {
+      font-size: 0.98rem;
+      line-height: 1.5;
+      flex: 1;
+      color: var(--on-surface);
+    }
+
+    /* Evaluation Styles */
+    .option-item.locked {
+      cursor: default;
+    }
+
+    /* Correct option */
+    .option-item.state-correct {
+      border-color: var(--positive) !important;
+      background-color: var(--positive-container) !important;
+    }
+
+    .option-item.state-correct .option-indicator {
+      background-color: var(--positive) !important;
+      color: #ffffff !important;
+      border-color: var(--positive) !important;
+    }
+
+    /* Wrong chosen option */
+    .option-item.state-wrong {
+      border-color: var(--error) !important;
+      background-color: var(--error-container) !important;
+    }
+
+    .option-item.state-wrong .option-indicator {
+      background-color: var(--error) !important;
+      color: #ffffff !important;
+      border-color: var(--error) !important;
+    }
+
+    /* Missed correct option in multi-choice */
+    .option-item.state-missed {
+      border: 2px dashed var(--positive) !important;
+      background-color: #f0fdf4 !important;
+    }
+
+    .option-item.state-missed .option-indicator {
+      border-color: var(--positive) !important;
+      color: var(--positive) !important;
+    }
+
+    /* Card Controls */
+    .card-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+
+    .actions-left, .actions-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Feedback & Explanation Box */
+    .explanation-panel {
+      margin-top: var(--space-md);
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--outline);
+      overflow: hidden;
+      display: none;
+      animation: fadeIn var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .explanation-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 1rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .explanation-banner.banner-correct {
+      background-color: var(--positive);
+      color: #ffffff;
+    }
+
+    .explanation-banner.banner-wrong {
+      background-color: var(--error);
+      color: #ffffff;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .explanation-content {
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .exp-row {
+      margin-bottom: var(--space-sm);
+    }
+
+    .exp-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-title {
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .exp-highlight {
+      background-color: #fff9c4;
+      padding: 0.1rem 0.3rem;
+      font-weight: 700;
+      border-radius: 2px;
+    }
+
+    .exp-quote-box {
+      border-left: 4px solid var(--tertiary);
+      padding: 0.4rem 0.8rem;
+      background-color: #ffffff;
+      margin-top: 0.3rem;
+      font-size: 0.88rem;
+    }
+
+    /* Guess Tag Notice */
+    .guess-notice-box {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.8rem;
+      background-color: var(--warning-container);
+      border-bottom: 1px solid var(--warning);
+      color: var(--on-warning);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Question Grid Drawer / Sheet */
+    .matrix-modal {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(11, 12, 12, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: var(--space-md);
+    }
+
+    .matrix-dialog {
+      background-color: var(--background);
+      border: 3px solid var(--outline);
+      border-radius: var(--radius-sm);
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 6px 6px 0 var(--primary);
+      overflow: hidden;
+    }
+
+    .matrix-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline);
+      background-color: var(--surface-container-low);
+    }
+
+    .matrix-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .matrix-body {
+      padding: var(--space-md);
+      overflow-y: auto;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-md);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      border: 1px solid var(--outline);
+    }
+
+    .dot-unanswered { background-color: var(--surface-container-low); }
+    .dot-passed { background-color: var(--positive); border-color: var(--positive); }
+    .dot-wrong { background-color: var(--error); border-color: var(--error); }
+    .dot-guessed { background-color: var(--warning); border-color: var(--warning); }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 0.4rem;
+    }
+
+    .matrix-btn {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      border: 2px solid var(--outline);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-container-low);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+
+    .matrix-btn:hover {
+      transform: scale(1.08);
+      z-index: 2;
+    }
+
+    .matrix-btn.current {
+      box-shadow: 0 0 0 3px var(--focus);
+      font-weight: 900;
+    }
+
+    .matrix-btn.state-passed {
+      background-color: var(--positive);
+      color: #ffffff;
+      border-color: var(--positive);
+    }
+
+    .matrix-btn.state-wrong {
+      background-color: var(--error);
+      color: #ffffff;
+      border-color: var(--error);
+    }
+
+    .matrix-btn.state-guessed {
+      background-color: var(--warning);
+      color: #ffffff;
+      border-color: var(--warning);
+    }
+
+    /* Round Complete Modal */
+    .round-modal {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(11, 12, 12, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1100;
+      padding: var(--space-md);
+    }
+
+    .round-dialog {
+      background-color: #ffffff;
+      border: 4px solid var(--outline);
+      border-radius: var(--radius-sm);
+      max-width: 580px;
+      width: 100%;
+      box-shadow: 8px 8px 0 var(--primary);
+      padding: var(--space-lg);
+      text-align: center;
+    }
+
+    .round-dialog-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: var(--primary-container);
+      color: var(--primary);
+    }
+
+    .round-dialog-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .round-dialog-desc {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+    }
+
+    .round-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-xs);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      padding: var(--space-sm);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .round-stat-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .round-stat-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .round-dialog-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    /* Footer / Source Reference */
+    .app-footer {
+      margin-top: var(--space-2xl);
+      border-top: 2px solid var(--outline);
+      padding-top: var(--space-md);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .app-container {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+      }
+      .question-card {
+        padding: var(--space-sm);
+      }
+      .app-title {
+        font-size: 1.4rem;
+      }
+      .card-actions-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .actions-left, .actions-right {
+        justify-content: space-between;
+      }
+      .round-stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Signature Index Stripe -->
+  <div class="top-navy-stripe" aria-hidden="true"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <div class="badge-bar">
+            <span class="tag tag-primary">考研政治·马原必背</span>
+            <span class="tag tag-round" id="roundBadge">第 1 轮全量测验</span>
+            <span class="tag tag-secondary" id="totalMasteryBadge">攻克率 0%</span>
+          </div>
+          <h1 class="app-title">马原核心考点逐轮淘汰刷题系统</h1>
+          <p class="app-subtitle">覆盖第2章（世界的物质性及规律）、第3章（实践与认识）、第4章（人类社会及其规律）</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-sm" onclick="toggleMatrixModal(true)" aria-label="查看题卡">
+            <i data-lucide="layout-grid"></i> 答题卡 (<span id="matrixCounter">0/36</span>)
+          </button>
+          <button class="btn btn-sm" onclick="confirmResetAll()" title="清空进度重新开始">
+            <i data-lucide="rotate-ccw"></i> 重置
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Overview Board -->
+    <section class="stats-board" aria-label="刷题进度概览">
+      <div class="stat-item">
+        <span class="stat-label">当前轮次</span>
+        <span class="stat-value" id="statRoundDisplay">第 1 轮</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">本轮待刷池</span>
+        <span class="stat-value" id="statPoolCount">36 题</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">本轮已做 / 剩余</span>
+        <span class="stat-value"><span id="statDoneCount">0</span> / <span id="statRemainCount">36</span></span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">真正攻克 (已淘汰)</span>
+        <span class="stat-value color-green" id="statEliminatedCount">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">本轮做错 (留存)</span>
+        <span class="stat-value color-red" id="statWrongCount">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">蒙对/存疑 (留存)</span>
+        <span class="stat-value color-amber" id="statGuessedCount">0</span>
+      </div>
+    </section>
+
+    <!-- Elimination Progress Bar -->
+    <div class="progress-section">
+      <div class="progress-meta">
+        <span>全考点彻底过关进度（答对且非蒙题即剔除淘汰）</span>
+        <span id="progressPercentText">0 / 36 (0%)</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+        <div class="progress-fill-eliminated" id="progressFillEliminated" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Filter Toolbar -->
+    <section class="toolbar-container" aria-label="筛选工具栏">
+      <div class="toolbar-row">
+        <span class="toolbar-label">章节范围:</span>
+        <div class="chip-group" id="chapterFilterGroup">
+          <button class="filter-chip active" data-chapter="all" onclick="setChapterFilter('all')">全三章 (36)</button>
+          <button class="filter-chip" data-chapter="2" onclick="setChapterFilter('2')">第二章 物质与规律 (12)</button>
+          <button class="filter-chip" data-chapter="3" onclick="setChapterFilter('3')">第三章 实践与认识 (12)</button>
+          <button class="filter-chip" data-chapter="4" onclick="setChapterFilter('4')">第四章 唯物史观 (12)</button>
+        </div>
+      </div>
+      <div class="toolbar-row">
+        <span class="toolbar-label">题型筛选:</span>
+        <div class="chip-group" id="typeFilterGroup">
+          <button class="filter-chip active" data-type="all" onclick="setTypeFilter('all')">全部题型</button>
+          <button class="filter-chip" data-type="single" onclick="setTypeFilter('single')">单选题 (18)</button>
+          <button class="filter-chip" data-type="multi" onclick="setTypeFilter('multi')">多选题 (18)</button>
+        </div>
+      </div>
+      <div class="toolbar-row">
+        <span class="toolbar-label">练习模式:</span>
+        <div class="chip-group" id="viewModeGroup">
+          <button class="filter-chip active" data-mode="round" onclick="setViewMode('round')">逐轮淘汰测验池</button>
+          <button class="filter-chip" data-mode="wrong" onclick="setViewMode('wrong')">错题本 (<span id="chipWrongCount">0</span>)</button>
+          <button class="filter-chip" data-mode="guessed" onclick="setViewMode('guessed')">蒙对/存疑本 (<span id="chipGuessedCount">0</span>)</button>
+          <button class="filter-chip" data-mode="all" onclick="setViewMode('all')">全库浏览</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content: Question Card -->
+    <main class="content-layout">
+      <article class="question-card" id="questionCardArea">
+        <div id="questionInnerContent">
+          <!-- Top metadata -->
+          <div class="card-top">
+            <div class="card-meta-left">
+              <span class="card-number" id="cardSequenceText">第 1 / 36 题</span>
+              <span class="type-badge type-badge-single" id="cardTypeBadge">单选题</span>
+              <span class="chapter-pill" id="cardChapterText">第二章：世界的物质性及发展规律</span>
+            </div>
+            <div class="card-meta-right">
+              <span class="tag tag-secondary" id="cardMasteryStatus">本轮待答</span>
+            </div>
+          </div>
+
+          <!-- Question Stem -->
+          <div class="question-stem" id="questionStemText">
+            题目加载中...
+          </div>
+
+          <!-- Options Container -->
+          <div class="options-grid" id="optionsContainer">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <div class="card-actions-bar">
+            <div class="actions-left">
+              <button class="btn btn-sm btn-guess" id="guessToggleBtn" onclick="toggleCurrentGuess()" title="如果这道题您把握不大、是靠猜或排除法选对的，点击标记。系统将在下一轮重新为您推送此题！">
+                <i data-lucide="help-circle"></i> <span id="guessBtnLabel">我是猜的 / 把握不大</span>
+              </button>
+              <button class="btn btn-sm btn-primary" id="multiSubmitBtn" style="display: none;" onclick="submitMultiChoiceAnswer()">
+                <i data-lucide="check-circle-2"></i> 确认提交多选
+              </button>
+            </div>
+            <div class="actions-right">
+              <button class="btn btn-sm" id="prevBtn" onclick="navigateQuestion(-1)">
+                <i data-lucide="arrow-left"></i> 上一题
+              </button>
+              <button class="btn btn-sm btn-primary" id="nextBtn" onclick="navigateQuestion(1)">
+                下一题 <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Immediate Explanation Panel -->
+          <section class="explanation-panel" id="explanationPanel" aria-live="polite">
+            <div class="explanation-banner banner-correct" id="expBanner">
+              <div class="banner-left">
+                <i data-lucide="check" id="expBannerIcon"></i>
+                <span id="expBannerTitle">回答正确！</span>
+              </div>
+              <span id="expAnswerCompare">正确答案: A</span>
+            </div>
+
+            <div class="guess-notice-box" id="expGuessNotice" style="display: none;">
+              <i data-lucide="alert-triangle"></i>
+              <span>您已标记此题为【猜的/存疑】。本题在当前轮不会被淘汰，将在下一轮淘汰测验中继续巩固！</span>
+            </div>
+
+            <div class="explanation-content">
+              <div class="exp-row">
+                <div class="exp-title">
+                  <i data-lucide="target"></i> <span id="expKeyPointName">考点定位与考查逻辑</span>
+                </div>
+                <div id="expKeyPointDesc">考点内容解析...</div>
+              </div>
+
+              <div class="exp-row">
+                <div class="exp-title">
+                  <i data-lucide="book-open"></i> <span>命题人思路与选项辨析</span>
+                </div>
+                <div id="expDetailAnalysis">选项详细解析...</div>
+              </div>
+
+              <div class="exp-row" id="expQuoteRow">
+                <div class="exp-title">
+                  <i data-lucide="sparkles"></i> <span>核心背诵金句与真题要旨</span>
+                </div>
+                <div class="exp-quote-box" id="expSummaryQuote">背诵手册原句提分表达</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Safe Empty Card State Container -->
+        <div id="emptyCardState" style="display: none; text-align: center; padding: 3rem 1rem;">
+          <i data-lucide="inbox" style="width: 48px; height: 48px; color: var(--on-surface-variant); margin-bottom: 0.5rem;"></i>
+          <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--primary);">当前筛选条件下暂无题目</h3>
+          <p style="color: var(--on-surface-variant); margin-top: 0.3rem; margin-bottom: 1rem;">您可以切换至“全三章”或“逐轮淘汰测验池”继续作答。</p>
+          <button class="btn btn-primary" onclick="setViewMode('round'); setChapterFilter('all'); setTypeFilter('all');">返回全量淘汰池</button>
+        </div>
+      </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div>依据教育部统考大纲及《马原核心背诵手册（全八章）》第2、3、4章完整内容研制</div>
+      <div>支持逐轮淘汰机制 · 单选/多选全覆盖 · 即时考点透析</div>
+    </footer>
+  </div>
+
+  <!-- Question Grid Modal (答题卡) -->
+  <div class="matrix-modal" id="matrixModal" role="dialog" aria-modal="true" aria-labelledby="matrixTitle">
+    <div class="matrix-dialog">
+      <div class="matrix-header">
+        <div class="matrix-title" id="matrixTitle">答题卡与题号导航</div>
+        <button class="btn btn-sm" onclick="toggleMatrixModal(false)">关闭</button>
+      </div>
+      <div class="matrix-body">
+        <div class="legend-row">
+          <div class="legend-item"><div class="legend-dot dot-unanswered"></div> 未答</div>
+          <div class="legend-item"><div class="legend-dot dot-passed"></div> 真正掌握(淘汰)</div>
+          <div class="legend-item"><div class="legend-dot dot-wrong"></div> 做错(待重练)</div>
+          <div class="legend-item"><div class="legend-dot dot-guessed"></div> 蒙对/存疑(待重练)</div>
+        </div>
+        <div class="matrix-grid" id="matrixBtnGrid">
+          <!-- Populated in JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round Finished Modal (轮次结算与下一轮触发) -->
+  <div class="round-modal" id="roundModal" role="dialog" aria-modal="true" aria-labelledby="roundModalTitle">
+    <div class="round-dialog">
+      <div class="round-dialog-icon">
+        <i data-lucide="award" id="roundDialogIcon"></i>
+      </div>
+      <h2 class="round-dialog-title" id="roundModalTitle">本轮淘汰测验已完成！</h2>
+      <p class="round-dialog-desc" id="roundModalDesc">根据考核结果，以下是您的考点掌握与淘汰统计：</p>
+
+      <div class="round-stats-grid">
+        <div class="round-stat-box">
+          <span class="round-stat-num color-green" id="roundStatEliminated">0</span>
+          <span class="stat-label">真正攻克(直接淘汰)</span>
+        </div>
+        <div class="round-stat-box">
+          <span class="round-stat-num color-red" id="roundStatWrong">0</span>
+          <span class="stat-label">答错题目(留存)</span>
+        </div>
+        <div class="round-stat-box">
+          <span class="round-stat-num color-amber" id="roundStatGuessed">0</span>
+          <span class="stat-label">蒙对/存疑(留存)</span>
+        </div>
+      </div>
+
+      <div class="round-dialog-actions" id="roundDialogActions">
+        <!-- Buttons injected dynamically based on whether all passed -->
+      </div>
+    </div>
+  </div>
+
+  <!-- State persistence shim required tag -->
+  <api-shim></api-shim>
+
+  <script>
+    /* ====================================================================
+       1. QUESTION BANK (36 Core High-Yield Questions across Ch 2, 3, 4)
+       ==================================================================== */
+    const QUESTION_BANK = [
+      /* ---------- CHAPTER 2: 世界的物质性及发展规律 (12 Qs) ---------- */
+      {
+        id: "c2_01",
+        chapter: "2",
+        chapterName: "第二章 世界的物质性及发展规律",
+        type: "single",
+        stem: "恩格斯指出：“全部哲学，特别是近代哲学的重大的基本问题，是思维和存在的关系问题。”关于哲学基本问题及其派别划分的说法，正确的是（ ）",
+        options: [
+          { id: "A", text: "对思维和存在何者为第一性的不同回答，划分了可知论与不可知论" },
+          { id: "B", text: "辩证法与形而上学的根本分歧，在于是否承认思维和存在具有同一性" },
+          { id: "C", text: "对思维和存在有无同一性的不同回答，划分了唯物主义与唯心主义" },
+          { id: "D", text: "辩证法与形而上学的根本分歧，在于是否承认矛盾是事物发展的动力" }
+        ],
+        answer: "D",
+        keyPoint: "【考点定位】第二章·哲学基本问题与哲学派别",
+        analysis: "思维和存在的关系问题是哲学的基本问题。它包含两个方面：第一方面是思维和存在何者为第一性，对这一问题的不同回答划分了唯物主义与唯心主义（A、C选项张冠李戴）；第二方面是思维和存在有无同一性，划分了可知论与不可知论。辩证法与形而上学的根本分歧在于是否承认矛盾是事物发展的动力和源泉（D正确，B错误）。",
+        quote: "【速背金句】何者第一性划唯物唯心；有无同一性划可知不可知。辩证法与形而上学根本分歧：是否承认矛盾是事物发展的动力。"
+      },
+      {
+        id: "c2_02",
+        chapter: "2",
+        chapterName: "第二章 世界的物质性及发展规律",
+        type: "single",
+        stem: "列宁给物质下的经典定义指出：“物质是标志客观实在的哲学范畴。”下列关于物质、运动和时空的表述，正确的是（ ）",
+        options: [
+          { id: "A", text: "客观实在性是物质的存在方式和根本属性" },
+          { id: "B", text: "运动是绝对的，静止是物质运动在一定条件下的稳定状态" },
+          { id: "C", text: "具体物质形态的时空是无限的，整个物质世界的时空是有限的" },
+          { id: "D", text: "社会实践活动是物质的唯一特性" }
+        ],
+        answer: "B",
+        keyPoint: "【考点定位】第二章·物质、运动与时空观",
+        analysis: "客观实在性是物质的“唯一特性”，而运动才是物质的“存在方式和根本属性”（A错误）。物质世界的运动是绝对的，静止是相对的，静止是运动在一定条件下的稳定状态（B正确）。具体物质形态的时空是有限的，整个物质世界的时空才是无限的（C颠倒了）。客观实在性是物质的唯一特性，不能说实践是物质的唯一特性（D错误）。",
+        quote: "【速背金句】客观实在性是物质的唯一特性；运动是物质的存在方式和根本属性；具体有限，整体无限。"
+      },
+      {
+        id: "c2_03",
+        chapter: "2",
+        chapterName: "第二章 世界的物质性及发展规律",
+        type: "single",
+        stem: "当前生成式人工智能与大语言模型迅猛发展，但无论机器如何“拟人化”，都无法真正取代人类意识。从唯物论角度看，这是因为意识（ ）",
+        options: [
+          { id: "A", text: "是人脑特有的机能和客观世界的主观映象，具有自觉能动性与创造性" },
+          { id: "B", text: "能够脱离实践活动直接在自然界中催生现实的物质力量" },
+          { id: "C", text: "只能被动消极地镜像反映客观对象，无法进行超前目的性建构" },
+          { id: "D", text: "纯粹是生物自然界进化的产物，不依赖社会历史交往的产生" }
+        ],
+        answer: "A",
+        keyPoint: "【考点定位】第二章·物质与意识的辩证关系",
+        analysis: "意识是物质世界长期发展的产物，是人脑的机能和属性，是客观世界的主观映象。人工智能只是对人类思维的模拟与算法执行，没有人类的社会性实践和自觉能动性（A正确）。意识的反作用必须通过实践才能转化为改造世界的物质力量，不能直接脱离实践而起作用（B错误）。意识具有目的性、计划性和创造性，并非机械被动反映（C错误）。意识不仅是自然界长期发展的产物，更是社会历史发展的产物（D错误）。",
+        quote: "【速背金句】物质决定意识，意识能动反作用；人脑机能+客观映象；意识只有通过实践才能转化为改造世界的物质力量。"
+      },
+      {
+        id: "c2_04",
+        chapter: "2",
+        chapterName: "第二章 世界的物质性及发展规律",
+        type: "single",
+        stem: "战国李冰父子顺应岷江水势筑成都江堰，使成都平原成为“水旱从人”的天府之国。这一经典工程在哲学上给我们的深刻启示是（ ）",
+        options: [
+          { id: "A", text: "主观能动性的充分发挥可以不受客观物质条件和环境的制约" },
+          { id: "B", text: "尊重客观规律是正确发挥主观能动性的前提" },
+          { id: "C", text: "人不仅能认识和利用规律，还能根据主观需要改变自然规律" },
+          { id: "D", text: "规律的客观性取决于人类实践手段的先进程度" }
+        ],
+        answer: "B",
+        keyPoint: "【考点定位】第二章·客观规律性与主观能动性",
+        analysis: "规律是客观的，不以人的意志为转移。人们既不能创造规律，也不能消灭或改变规律。尊重客观规律是正确发挥主观能动性的前提；只有充分发挥主观能动性，才能正确认识和利用规律（B正确，C错误）。发挥能动性必须依赖一定的物质条件和客观环境，绝不能随心所欲（A错误）。客观规律不依人的实践手段为转移（D错误）。",
+        quote: "【速背金句】尊重客观规律是正确发挥主观能动性的前提；实践是二者统一的基础；改变/创造规律必错！"
+      },
+      {
+        id: "c2_05",
+        chapter: "2",
+        chapterName: "第二章 世界的物质性及发展规律",
+        type: "single",
+        stem: "【真题改编】厄尔尼诺等异常气候波动给全球粮食供应链带来极大扰动。这说明在事物发展的因果联系与趋势中，偶然因素（ ）",
+        options: [
+          { id: "A", text: "是决定事物发展总趋势的根本性因素" },
+          { id: "B", text: "是事物发展过程中完全可有可无的附带现象" },
+          { id: "C", text: "是事物发展过程中不可忽视的重要影响因素" },
+          { id: "D", text: "是事物演变进程中确定不移的终极支配力量" }
+        ],
+        answer: "C",
+        keyPoint: "【考点定位】第二章·联系和发展的基本范畴（必然与偶然）",
+        analysis: "考查2024年统考单选第2题。必然是指事物联系与发展中确定不移的趋势，居于支配地位，决定事物的总方向；偶然是事物发展中不确定的趋势，受必然支配，但偶然是必然的表现形式和补充。偶然因素虽然不决定总趋势（A、D把偶然当成必然，错），但绝非可有可无（B轻视偶然，错），而是不可忽视的影响因素（C正确）。",
+        quote: "【速背金句】必然通过偶然表现并开辟道路；偶然是必然的表现与补充；偶然因素不可忽视，但不能决定总趋势。"
+      },
+      {
+        id: "c2_06",
+        chapter: "2",
+        chapterName: "第二章 世界的物质性及发展规律",
+        type: "single",
+        stem: "毛泽东指出：“事物的性质主要地是由取得支配地位的矛盾的主要方面所规定的。”在观察和处理复杂矛盾时，下列论述正确的是（ ）",
+        options: [
+          { id: "A", text: "主要矛盾决定事物的性质，矛盾主要方面决定事物的发展进程" },
+          { id: "B", text: "主要矛盾在事物发展过程中居支配地位，对事物发展起决定作用" },
+          { id: "C", text: "坚持重点论就意味着把全部精力放在主导方面，次要矛盾可置之不理" },
+          { id: "D", text: "主要矛盾和次要矛盾的界限是绝对不变的，二者不可相互转化" }
+        ],
+        answer: "B",
+        keyPoint: "【考点定位】第二章·两点论与重点论的统一",
+        analysis: "经典命题陷阱：主要矛盾“决定事物发展”，矛盾主要方面“决定事物的性质”（A项颠倒匹配，错）。主要矛盾在复杂事物中居支配地位，对事物发展起决定作用（B正确）。坚持两点论与重点论统一，既抓关键又兼顾次要，不能将重点论演变为一点论（C错）。主要矛盾与次要矛盾在一定条件下可以相互转化（D错）。",
+        quote: "【速背金句】主要矛盾影响发展，矛盾主要方面影响性质；两点论看全面，重点论抓关键；二者在一定条件下相互转化。"
+      },
+      {
+        id: "c2_07",
+        chapter: "2",
+        chapterName: "第二章 世界的物质性及发展规律",
+        type: "multi",
+        stem: "“不谋万世者，不足谋一时；不谋全局者，不足谋一域。”这一古训在唯物辩证法上深刻启示我们（ ）",
+        options: [
+          { id: "A", text: "联系具有普遍性、客观性和多样性，要树立系统整体观念" },
+          { id: "B", text: "事物发展是一个过程，必须用历史的、发展的眼光看问题" },
+          { id: "C", text: "整体居于主导地位，部分必须服从和服务于整体目标" },
+          { id: "D", text: "世界上任何两个具体事物之间都存在着直接的、无条件的联系" }
+        ],
+        answer: ["A", "B", "C"],
+        keyPoint: "【考点定位】第二章·联系与发展的基本特征",
+        analysis: "联系具有普遍性，但具体的联系是有条件的。不能把联系的普遍性理解为任何两个事物之间都有直接、无条件的联系（D偷换概念，错误）。“谋全局”体现整体与局部的系统思维，“谋万世”体现事物发展的过程性与长远眼光，ABC均符合唯物辩证法原理。",
+        quote: "【速背金句】联系具有客观性、普遍性、多样性和条件性；整体居主导，不能脱离具体条件说“任何事物都有直接联系”。"
+      },
+      {
+        id: "c2_08",
+        chapter: "2",
+        chapterName: "第二章 世界的物质性及发展规律",
+        type: "multi",
+        stem: "唯物辩证法的五对基本范畴是把握客观事物本质联系的思维钥匙。下列关于五对范畴的理解，正确的有（ ）",
+        options: [
+          { id: "A", text: "本质决定现象，现象表现本质；真象和假象都客观地表现事物的本质" },
+          { id: "B", text: "假象是客观存在的一种现象，假象并不等于主体的主观错觉" },
+          { id: "C", text: "因果联系具有时间先后性，因此凡是前后相继出现的现象都是因果联系" },
+          { id: "D", text: "现实蕴含着可能，可能在一定物质条件下可以转化为现实" }
+        ],
+        answer: ["A", "B", "D"],
+        keyPoint: "【考点定位】第二章·联系和发展的五对基本范畴",
+        analysis: "因果联系虽然具有时间的先后相继性，但并非所有先后相继的现象都是因果联系（如昼夜交替是前后相继，但白天不是黑夜的原因，C项以偏概全，错误）。真象和假象都是本质的表现，假象是本质在特定条件下的歪曲颠倒表现，但假象是客观的，不等于主观错觉（A、B正确）。现实与可能相互依存、相互转化（D正确）。",
+        quote: "【速背金句】真象假象都表现本质，假象不等于错觉；先后相继不必然是因果；立足现实争取好的可能。"
+      },
+      {
+        id: "c2_09",
+        chapter: "2",
+        chapterName: "第二章 世界的物质性及发展规律",
+        type: "multi",
+        stem: "对立统一规律是唯物辩证法的实质和核心。关于矛盾的同一性与斗争性，下列说法正确的有（ ）",
+        options: [
+          { id: "A", text: "同一性是有条件的、相对的；斗争性是无条件的、绝对的" },
+          { id: "B", text: "同一性不能脱离斗争性而存在，斗争性寓于同一性之中" },
+          { id: "C", text: "“和谐”是矛盾的一种特殊表现形式，和谐并不等于没有矛盾" },
+          { id: "D", text: "事物发展的动力只来自于同一性，斗争性只在事物解体时起消极作用" }
+        ],
+        answer: ["A", "B", "C"],
+        keyPoint: "【考点定位】第二章·矛盾的同一性与斗争性",
+        analysis: "矛盾是事物发展的动力，矛盾的同一性和斗争性相结合共同推动事物发展。不能把斗争性视作消极因素，也不能说发展只来自同一性（D错误）。同一性是有条件的相对的，斗争性是无条件的绝对的；斗争性寓于同一性之中（A、B正确）。和谐是矛盾的一种特殊状态，体现相对平衡，但和谐包含着矛盾（C正确）。",
+        quote: "【速背金句】同一性相对有条件，斗争性绝对无条件；和谐也是矛盾的特殊形式；推动发展二者缺一不可。"
+      },
+      {
+        id: "c2_10",
+        chapter: "2",
+        chapterName: "第二章 世界的物质性及发展规律",
+        type: "multi",
+        stem: "古希腊哲学家公孙龙“白马非马”论的错误在于割裂了共性与个性。在辩证法中，关于矛盾普遍性与特殊性的表述，正确的有（ ）",
+        options: [
+          { id: "A", text: "矛盾普遍性即共性，矛盾特殊性即个性，二者是绝对与相对的关系" },
+          { id: "B", text: "共性寓于个性之中，没有个性就没有共性" },
+          { id: "C", text: "个性包含共性，个性不能完全进入共性" },
+          { id: "D", text: "人类认识的一般过程是由个别到一般，再由一般到个别" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        keyPoint: "【考点定位】第二章·矛盾普遍性与特殊性的辩证关系",
+        analysis: "四项全对。矛盾普遍性与特殊性即共性与个性、绝对与相对的关系。共性寓于个性之中，没有离开个性的单纯共性；个性包含共性，个性比共性更丰富。人类认识路线从个别上升到一般（提炼规律），再从一般回到个别（指导具体实践）。",
+        quote: "【速背金句】普遍性要求一分为二；特殊性要求具体分析；共性寓于个性；认识路线：个别—一般—个别。"
+      },
+      {
+        id: "c2_11",
+        chapter: "2",
+        chapterName: "第二章 世界的物质性及发展规律",
+        type: "multi",
+        stem: "“千里之堤，溃于蚁穴。”关于量变质变规律及其方法论意义，下列理解正确的有（ ）",
+        options: [
+          { id: "A", text: "度是保持事物质的稳定性的数量界限，在实践中要求坚持适度原则" },
+          { id: "B", text: "量变是质变的必要准备，质变是量变的必然结果" },
+          { id: "C", text: "量变必然意味着事物的进步，质变则代表事物的倒退" },
+          { id: "D", text: "量变和质变相互渗透，质变体现并巩固着量变的成果" }
+        ],
+        answer: ["A", "B", "D"],
+        keyPoint: "【考点定位】第二章·量变质变规律",
+        analysis: "量变不必然意味着进步，质变也不必然代表发展。发展是前进上升的运动，倒退的质变不是发展（C错误）。度是量和质的统一，适度原则是防微杜渐的关键；量变是准备，质变是结果，二者相互渗透（A、B、D正确）。",
+        quote: "【速背金句】度是数量界限（适度原则）；量变准备质变，质变是必然结果；量变≠进步，质变≠发展。"
+      },
+      {
+        id: "c2_12",
+        chapter: "2",
+        chapterName: "第二章 世界的物质性及发展规律",
+        type: "multi",
+        stem: "唯物辩证法的否定之否定规律揭示了事物发展的方向和道路。下列关于辩证否定观的认识，正确的有（ ）",
+        options: [
+          { id: "A", text: "辩证否定是事物的自我否定，是事物发展和联系的根本环节" },
+          { id: "B", text: "辩证否定的实质是“扬弃”，即既克服又保留" },
+          { id: "C", text: "否定之否定规律揭示了事物发展的内在动力和源泉" },
+          { id: "D", text: "事物发展的总趋势是前进上升的，道路是迂回曲折的" }
+        ],
+        answer: ["A", "B", "D"],
+        keyPoint: "【考点定位】第二章·否定之否定规律",
+        analysis: "三大规律分工必背：对立统一规律揭示事物发展的“动力和源泉”；量变质变规律揭示发展的“形式和状态”；否定之否定规律揭示发展的“方向和道路”（C项张冠李戴，错误）。辩证否定是自我否定，实质是扬弃；事物呈现波浪式前进、螺旋式上升，体现前进性与曲折性的统一（A、B、D正确）。",
+        quote: "【速背金句】对立统一揭动力；量变质变揭形式；否定之否定揭方向道路；辩证否定实质是扬弃（克服+保留）。"
+      },
+
+      /* ---------- CHAPTER 3: 实践与认识及其发展规律 (12 Qs) ---------- */
+      {
+        id: "c3_01",
+        chapter: "3",
+        chapterName: "第三章 实践与认识及其发展规律",
+        type: "single",
+        stem: "【真题真练】我国北斗导航系统在规模化应用中持续升级，应用场景不断拓展延伸。北斗技术能够不断实现技术迭代与突破的根本动力在于（ ）",
+        options: [
+          { id: "A", text: "科研规程与学术规范的自我完善" },
+          { id: "B", text: "科研专家主观探索意志的不断强化" },
+          { id: "C", text: "科学家认识兴趣与灵感的主导作用" },
+          { id: "D", text: "社会生产与工程实践发展的客观需要" }
+        ],
+        answer: "D",
+        keyPoint: "【考点定位】第三章·实践是认识发展的动力",
+        analysis: "考查2024年统考单选第3题。实践是认识发展的动力。实践的需要不断提出新课题，提供日益完备的认识工具，并推动人脑认识能力提高。A是规范条件，B、C属于主体主观心理因素，都不能替代实践作为根本动力（D正确）。",
+        quote: "【速背金句】实践是认识的来源、动力、目的和唯一检验真理的标准。根本动力永远是社会实践的需要！"
+      },
+      {
+        id: "c3_02",
+        chapter: "3",
+        chapterName: "第三章 实践与认识及其发展规律",
+        type: "single",
+        stem: "“纸上得来终觉浅，绝知此事躬行践。”关于认识与实践的辩证关系，以及知识获得的途径，下列表述正确的是（ ）",
+        options: [
+          { id: "A", text: "实践是认识的唯一来源，直接经验是获取知识的唯一途径" },
+          { id: "B", text: "间接经验是第二性的，因此直接经验必然比间接经验更全面、更可靠" },
+          { id: "C", text: "认识是主体在实践基础上对客体的能动反映，具有反映性与创造性的统一" },
+          { id: "D", text: "由于实践具有局限性，认识外部世界主要依靠头脑先验范畴" }
+        ],
+        answer: "C",
+        keyPoint: "【考点定位】第三章·实践对认识的决定作用与能动反映论",
+        analysis: "实践是认识的唯一源泉，但人们获得认识的途径有两条：直接经验和间接经验（A错误）。不能简单说直接经验必然比间接经验更全面（直接经验往往带有局限，B错误）。马克思主义认识论是能动的革命的反映论，是反映性与创造性的统一（C正确）。先验范畴论是唯心主义先验论（D错误）。",
+        quote: "【速背金句】实践是认识的唯一源泉；获得认识有两条途径（直接经验与间接经验）；反映性与创造性的辩证统一。"
+      },
+      {
+        id: "c3_03",
+        chapter: "3",
+        chapterName: "第三章 实践与认识及其发展规律",
+        type: "single",
+        stem: "【分析题考点】毛泽东强调“没有调查就没有发言权”，但现实中“开展了调查并不等于自发形成科学认识”。要实现由感性认识到理性认识的飞跃，必须具备的思维条件是（ ）",
+        options: [
+          { id: "A", text: "只要搜集足够大量的统计数据，结论就会自动浮现" },
+          { id: "B", text: "运用科学思维方法对感性材料进行“去粗取精、去伪存真、由此及彼、由表及里”的加工" },
+          { id: "C", text: "直接套用既有书本理论范式去裁剪调查所得的实际事实" },
+          { id: "D", text: "依靠非理性直觉与顿悟，彻底摆脱概念判断与逻辑推导" }
+        ],
+        answer: "B",
+        keyPoint: "【考点定位】第三章·感性认识到理性认识的飞跃条件",
+        analysis: "考查2024年统考分析题第34题考点。感性认识上升到理性认识需要两个基本条件：一是勇于实践获取十分丰富且合乎实际的感性材料；二是必须经过理性思考，运用科学思维方法将丰富感性材料加以去粗取精、去伪存真、由此及彼、由表及里的加工制作（B正确）。数据不会自动变成规律（A错），裁剪事实是教条主义（C错），非理性不能取代逻辑（D错）。",
+        quote: "【速背金句】飞跃条件：真实丰富的感性材料 + 科学思维加工（去粗取精、去伪存真、由此及彼、由表及里）。"
+      },
+      {
+        id: "c3_04",
+        chapter: "3",
+        chapterName: "第三章 实践与认识及其发展规律",
+        type: "single",
+        stem: "认识运动是一个辩证发展的过程，包括两次飞跃。辩证唯物主义认识论认为，从认识到实践的第二次飞跃之所以比第一次飞跃更为重要，主要是因为（ ）",
+        options: [
+          { id: "A", text: "第二次飞跃可以使认识一劳永逸地达到终极真理" },
+          { id: "B", text: "认识世界的目的在于改造世界，且理论只有回到实践中才能被检验和发展" },
+          { id: "C", text: "理性认识已经纯粹由思维构造，不需要再顾及客观实际" },
+          { id: "D", text: "实践不需要任何理论指导便能自发实现预期目标" }
+        ],
+        answer: "B",
+        keyPoint: "【考点定位】第三章·认识过程的两次飞跃",
+        analysis: "认识运动包括从实践到认识（第一次飞跃）和从认识到实践（第二次飞跃）。第二次飞跃更为重要，其原因在于：一是认识世界的目的在于改造世界；二是认识的真理性只有在实践中才能得到检验和发展（B正确）。认识没有终极真理（A错），认识源于实践而非纯思维构造（C错），实践必须有理论指导（D错）。",
+        quote: "【速背金句】两次飞跃：实践到认识，认识到实践；第二次飞跃更重要，目的在改造世界且检验发展认识。"
+      },
+      {
+        id: "c3_05",
+        chapter: "3",
+        chapterName: "第三章 实践与认识及其发展规律",
+        type: "single",
+        stem: "实践之所以能够成为检验真理的唯一标准，是由真理的本性和实践的特点决定的。实践能够成为标准的根本特性是（ ）",
+        options: [
+          { id: "A", text: "自觉能动性，能够随人的意愿构建物质实体" },
+          { id: "B", text: "社会历史性，说明每个时代的真理都是主观任意的" },
+          { id: "C", text: "直接现实性，能够把主观认识与客观现实联结起来加以对照" },
+          { id: "D", text: "确定不移性，能够一次性彻底证实人类所有的理论假说" }
+        ],
+        answer: "C",
+        keyPoint: "【考点定位】第三章·实践是检验真理的唯一标准",
+        analysis: "真理的本性是主观和客观相符合。检验真理的标准必须具备能够把主观认识和客观实际联结起来的特性。实践具有直接现实性的特点，它能够把主观的东西变成客观现实，从而使主观认识与客观对象得以对照比较（C正确）。自觉能动性不能脱离客观（A错），真理非主观任意（B错），实践标准是确定性与不确定性的统一，不能一次性穷尽（D错）。",
+        quote: "【速背金句】实践检验真理唯二依据：真理本性（主客符合）+ 实践特点（直接现实性）。"
+      },
+      {
+        id: "c3_06",
+        chapter: "3",
+        chapterName: "第三章 实践与认识及其发展规律",
+        type: "single",
+        stem: "习近平总书记指出：“绿水青山就是金山银山。”我们在生态文明建设中，既要遵循生态自然规律，又要满足人民美好生活需要。这说明成功的实践必须坚持（ ）",
+        options: [
+          { id: "A", text: "价值尺度优先于真理尺度，只要群众满意可以突破自然规律" },
+          { id: "B", text: "真理尺度与价值尺度的辩证统一" },
+          { id: "C", text: "有用即真理的实用主义评价原则" },
+          { id: "D", text: "纯粹的客观真理尺度，排斥任何主体利益与价值诉求" }
+        ],
+        answer: "B",
+        keyPoint: "【考点定位】第三章·真理尺度与价值尺度的统一",
+        analysis: "任何成功的实践都必然是真理尺度和价值尺度的统一。真理尺度要求按客观规律办事（合规律性）；价值尺度要求满足人的合理需要（合目的性）（B正确）。突破规律必遭自然报复（A错）。“有用即真理”是实用主义主观唯心主义观点，不能以“有用”代替“真实”（C错）。实践不可排斥合理价值诉求（D错）。",
+        quote: "【速背金句】真理尺度（合规律）与价值尺度（合目的）统一；科学精神与人文精神统一；不能以“有用”代“真实”。"
+      },
+      {
+        id: "c3_07",
+        chapter: "3",
+        chapterName: "第三章 实践与认识及其发展规律",
+        type: "multi",
+        stem: "实践是全部马克思主义哲学的核心范畴。下列关于实践的特征与基本结构的说法，正确的有（ ）",
+        options: [
+          { id: "A", text: "实践具有客观实在性、自觉能动性和社会历史性三大基本特征" },
+          { id: "B", text: "实践的基本结构包括实践主体、实践客体和实践中介" },
+          { id: "C", text: "物质生产实践是人类最基本的实践活动，构成社会生活的基础" },
+          { id: "D", text: "整个客观物质世界自然地直接构成人类的实践客体" }
+        ],
+        answer: ["A", "B", "C"],
+        keyPoint: "【考点定位】第三章·实践的本质与基本结构",
+        analysis: "客观世界不等于实践客体。只有进入人类实践活动范围、同实践主体发生实际相互作用的客观事物，才成为实践客体。尚未进入人类实践领域的浩瀚宇宙只是客观自然界，不是实践客体（D错误）。实践三大特征和三要素结构是教材最核心规范表达（A、B、C正确）。",
+        quote: "【速背金句】特征：客观实在性、自觉能动性、社会历史性；结构：主体、客体、中介；物质生产实践最基本。"
+      },
+      {
+        id: "c3_08",
+        chapter: "3",
+        chapterName: "第三章 实践与认识及其发展规律",
+        type: "multi",
+        stem: "认识的发展经历感性认识到理性认识的能动过程。下列关于感性认识与理性认识的说法，正确的有（ ）",
+        options: [
+          { id: "A", text: "感性认识反映事物的外部联系和各个方面，形式为感觉、知觉、表象" },
+          { id: "B", text: "理性认识反映事物的内部联系和规律，形式为概念、判断、推理" },
+          { id: "C", text: "理性认识依赖于感性认识，感性认识有待于发展为理性认识" },
+          { id: "D", text: "感性认识和理性认识相互渗透，在现实认识过程中不可分割" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        keyPoint: "【考点定位】第三章·感性认识与理性认识的辩证关系",
+        analysis: "四项全对。感性认识是认识的初级阶段，形式是感觉、知觉、表象；理性认识是认识的高级阶段，形式是概念、判断、推理。感性是理性的基础，理性是感性的升华，二者相互渗透（感性中有理性指导，理性中包含感性材料）。割裂二者会导致唯理论或经验论。",
+        quote: "【速背金句】感性（感觉/知觉/表象）；理性（概念/判断/推理）；相互依赖、相互渗透、辩证统一。"
+      },
+      {
+        id: "c3_09",
+        chapter: "3",
+        chapterName: "第三章 实践与认识及其发展规律",
+        type: "multi",
+        stem: "【真题设问】人类认识受特定历史条件限制，又在世代相传的实践中逐步完善。关于真理的绝对性与相对性，下列理解正确的有（ ）",
+        options: [
+          { id: "A", text: "真理的绝对性在于真理包含与客观对象相符合的客观内容" },
+          { id: "B", text: "真理的相对性在于任何真理在反映对象的深度和广度上都具有有限性" },
+          { id: "C", text: "无数相对真理的总和构成绝对真理，人类认识具有向无限世界的无限接近性" },
+          { id: "D", text: "承认认识的相对性就必然意味着陷入怀疑论与不可知论" }
+        ],
+        answer: ["A", "B", "C"],
+        keyPoint: "【考点定位】第三章·真理的绝对性与相对性",
+        analysis: "考查2025年统考分析题第34题第1问要旨。真理既是绝对的又是相对的。承认相对性并不等于赞成相对主义或怀疑论。相对主义否认真理的客观性，把相对性夸大为绝对；绝对主义把真理凝固化（D错误）。ABC准确阐明了绝对性与相对性的内涵及其统一过程。",
+        quote: "【速背金句】绝对性：客观内容+无限认知；相对性：广度深度有限性；无数相对真理总和构成绝对真理。"
+      },
+      {
+        id: "c3_10",
+        chapter: "3",
+        chapterName: "第三章 实践与认识及其发展规律",
+        type: "multi",
+        stem: "列宁指出：“实践标准实质上决不能完全地证实或驳倒人类的任何表象。”关于实践标准的确定性与不确定性，下列理解正确的有（ ）",
+        options: [
+          { id: "A", text: "确定性在于实践是检验认识真理性的唯一标准，最终能够分清真理与谬误" },
+          { id: "B", text: "不确定性在于某一特定历史阶段的具体实践具有历史局限性" },
+          { id: "C", text: "实践标准的确定性与不确定性是辩证统一的，不能把一次检验绝对化" },
+          { id: "D", text: "因为存在不确定性，所以逻辑证明应作为最终检验真理的独立最高标准" }
+        ],
+        answer: ["A", "B", "C"],
+        keyPoint: "【考点定位】第三章·实践标准的确定性与不确定性",
+        analysis: "逻辑证明是探索真理和论证真理的重要辅助手段，但逻辑证明不能代替实践成为检验真理的标准。经过逻辑证明的结论，归根到底还要接受实践的检验（D错误）。实践标准是确定性与不确定性的统一，ABC项完全符合原理。",
+        quote: "【速背金句】实践是唯一标准（确定性）；当期实践有局限（不确定性）；逻辑证明不能替代实践检验。"
+      },
+      {
+        id: "c3_11",
+        chapter: "3",
+        chapterName: "第三章 实践与认识及其发展规律",
+        type: "multi",
+        stem: "在科学攻关与理论创新中，严密的逻辑推导与科学家的激情、灵感常常相伴而行。关于理性因素与非理性因素的作用，正确的有（ ）",
+        options: [
+          { id: "A", text: "理性因素在认识活动中具有指导、解释和预见的作用" },
+          { id: "B", text: "情感、意志、直觉等非理性因素具有激活、驱动和调控作用" },
+          { id: "C", text: "非理性因素可以脱离理性因素的约束，在认识中起决定性主导作用" },
+          { id: "D", text: "应当重视科学理性，同时发挥非理性因素的积极推动作用" }
+        ],
+        answer: ["A", "B", "D"],
+        keyPoint: "【考点定位】第三章·理性因素与非理性因素",
+        analysis: "在认识过程中，理性因素处于主导地位，非理性因素要受理性因素的指导与调控，不能脱离理性胡思乱想，非理性因素不起决定性主导作用（C错误）。ABD清晰区分了两类因素在认识活动中的具体功能与定位。",
+        quote: "【速背金句】理性因素主导（指导/解释/预见）；非理性因素辅助（激活/驱动/控制）；非理性不能凌驾于理性之上。"
+      },
+      {
+        id: "c3_12",
+        chapter: "3",
+        chapterName: "第三章 实践与认识及其发展规律",
+        type: "multi",
+        stem: "马克思有一句名言：“哲学家们只是用不同的方式解释世界，而问题在于改变世界。”下列关于认识世界与改造世界的表述，正确的有（ ）",
+        options: [
+          { id: "A", text: "认识世界与改造世界相互依赖、相互制约、辩证统一" },
+          { id: "B", text: "改造客观世界与改造主观世界相互促进，改造主观世界包括提高自身认识能力" },
+          { id: "C", text: "实践创新为理论创新提供动力源泉，理论创新为实践创新提供行动指南" },
+          { id: "D", text: "改造世界必须以认识世界为基础，认识世界最终目的在于指导改造世界" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        keyPoint: "【考点定位】第三章·认识世界和改造世界",
+        analysis: "四项全对。认识世界和改造世界是人类创造历史的两种基本活动。认识世界的目的是为了改造世界；改造世界又深化认识。改造客观世界与改造主观世界相互促进。实践创新与理论创新良性互动。",
+        quote: "【速背金句】认识世界为了改造世界；改造客观与改造主观相促进；实践创新是源泉，理论创新是指南。"
+      },
+
+      /* ---------- CHAPTER 4: 人类社会及其发展规律 (12 Qs) ---------- */
+      {
+        id: "c4_01",
+        chapter: "4",
+        chapterName: "第四章 人类社会及其发展规律",
+        type: "single",
+        stem: "在马克思主义产生之前，唯心史观一直统治着思想界。唯物史观与唯心史观的分水岭在于（ ）",
+        options: [
+          { id: "A", text: "是否承认社会历史发展受到地理环境与气候条件的影响" },
+          { id: "B", text: "对社会存在与社会意识何者为第一性、何者起决定作用的不同回答" },
+          { id: "C", text: "是否承认伟大政治家和军事将领在历史剧变中的能动作用" },
+          { id: "D", text: "是否把阶级斗争作为整个人类历史发展的终极根源" }
+        ],
+        answer: "B",
+        keyPoint: "【考点定位】第四章·唯物史观与唯心史观的分水岭",
+        analysis: "马克思主义哲学创立之前，一切历史哲学都是唯心主义的。唯物史观与唯心史观的分水岭，是对“社会存在与社会意识何者为第一性、何者起决定作用”的不同回答（B正确）。唯心史观也承认地理环境影响（A错），也承认历史人物作用（甚至是英雄史观的主角，C错）。阶级斗争仅存在于阶级社会，不是整个人类历史的终极根源（D错）。",
+        quote: "【速背金句】唯物史观与唯心史观分水岭：社会存在与社会意识何者为第一性、何者起决定作用！"
+      },
+      {
+        id: "c4_02",
+        chapter: "4",
+        chapterName: "第四章 人类社会及其发展规律",
+        type: "single",
+        stem: "马克思在《哲学的贫困》中指出：“手推磨产生的是封建主的社会，蒸汽磨产生的是工业资本家的社会。”在生产力系统中，衡量生产力水平的客观尺度和划分社会经济时代的客观依据是（ ）",
+        options: [
+          { id: "A", text: "劳动者的体力与受教育年限" },
+          { id: "B", text: "生产资料所有制的性质与形式" },
+          { id: "C", text: "生产工具的状况及其变革" },
+          { id: "D", text: "自然资源的丰裕程度与开发范围" }
+        ],
+        answer: "C",
+        keyPoint: "【考点定位】第四章·生产力的基本要素",
+        analysis: "生产力三要素包括劳动者、劳动资料和劳动对象。其中，劳动者是生产力中最活跃的因素；生产工具是劳动资料的主要内容，是衡量生产力发展水平的客观尺度，也是区分社会经济时代的客观依据（C正确）。所有制属于生产关系范畴（B错）。",
+        quote: "【速背金句】劳动者是最活跃因素；生产工具是衡量水平的客观尺度、划分时代的客观依据；所有制是最基本生产关系。"
+      },
+      {
+        id: "c4_03",
+        chapter: "4",
+        chapterName: "第四章 人类社会及其发展规律",
+        type: "single",
+        stem: "党中央提出加快发展新质生产力，同时强调必须深化经济体制改革以形成与之相适应的新型生产关系。这体现的历史唯物主义基本规律是（ ）",
+        options: [
+          { id: "A", text: "生产关系可以随意超越生产力发展状况先行调整" },
+          { id: "B", text: "生产关系一定要适合生产力状况的规律" },
+          { id: "C", text: "上层建筑能够直接代替经济基础决定生产力水平" },
+          { id: "D", text: "只要变革所有制关系，生产力就能自发飞速跃升" }
+        ],
+        answer: "B",
+        keyPoint: "【考点定位】第四章·生产力与生产关系的辩证运动",
+        analysis: "生产力决定生产关系，生产关系反作用于生产力。生产关系一定要适合生产力状况的规律，是社会发展的根本规律。新质生产力的提出要求体制改革，正是遵循这一规律通过调整生产关系解放生产力（B正确）。生产关系不能脱离生产力状况任意超越（A错、D错），上层建筑必须通过经济基础反作用于生产力（C错）。",
+        quote: "【速背金句】生产力决定生产关系；生产关系反作用于生产力；改革是社会主义制度的自我完善与发展。"
+      },
+      {
+        id: "c4_04",
+        chapter: "4",
+        chapterName: "第四章 人类社会及其发展规律",
+        type: "single",
+        stem: "关于经济基础与上层建筑的辩证关系，下列说法中符合马克思主义唯物史观的是（ ）",
+        options: [
+          { id: "A", text: "经济基础等同于一个社会积累的全部生产力与物质财富总和" },
+          { id: "B", text: "观念上层建筑包括国家政权、军队、法庭、监狱等组织设施" },
+          { id: "C", text: "国家政权是政治上层建筑的核心" },
+          { id: "D", text: "上层建筑只要为自己的经济基础服务，就必然直接促进社会整体进步" }
+        ],
+        answer: "C",
+        keyPoint: "【考点定位】第四章·经济基础与上层建筑",
+        analysis: "国家政权是政治上层建筑的核心（C正确）。经济基础是指由一定发展阶段生产力决定的“生产关系的总和”，绝不能等同于生产力或物质财富（A经典陷阱，错）。军队法庭国家政权属于“政治上层建筑”，观念上层建筑是意识形态（B张冠李戴，错）。上层建筑是否促进社会发展，归根到底取决于它所服务的经济基础是否适合生产力发展的要求（D错误）。",
+        quote: "【速背金句】经济基础是生产关系总和（≠生产力）；国家政权是政治上层建筑核心；上层建筑反作用看其经济基础是否适应生产力。"
+      },
+      {
+        id: "c4_05",
+        chapter: "4",
+        chapterName: "第四章 人类社会及其发展规律",
+        type: "single",
+        stem: "【辨析核心】唯物史观构建了清晰的社会历史动力体系。在这一动力体系中，社会发展的“根本动力”是（ ）",
+        options: [
+          { id: "A", text: "阶级斗争" },
+          { id: "B", text: "科学技术的单项重大突破" },
+          { id: "C", text: "社会基本矛盾（生产力与生产关系、经济基础与上层建筑的矛盾）" },
+          { id: "D", text: "广大人民群众自发的劳动热情" }
+        ],
+        answer: "C",
+        keyPoint: "【考点定位】第四章·社会历史发展的动力体系精准定位",
+        analysis: "考研政治背诵手册速背表高频陷阱精准辨析：\n①社会发展的“根本动力”：社会基本矛盾（C正确）；\n②社会发展的“最终决定力量”和最基本动力因素：生产力；\n③阶级社会发展的“直接动力”：阶级斗争（A错）；\n④实现社会形态变革的重要途径：社会革命；\n⑤社会制度自我完善的重要动力：改革；\n⑥重要动力与有力杠杆：科技。",
+        quote: "【速背金句】根本动力是基本矛盾；最终决定力量是生产力；直接动力是阶级斗争；首要标志是国家政权转移。"
+      },
+      {
+        id: "c4_06",
+        chapter: "4",
+        chapterName: "第四章 人类社会及其发展规律",
+        type: "single",
+        stem: "【真题改编】习近平总书记指出：“对历史人物的评价，应该放在其所处时代和社会的历史条件下去分析，不能把历史顺境中的成功简单归功于个人，也不能把历史逆境中的挫折简单归咎于个人。”这表明评价历史人物必须（ ）",
+        options: [
+          { id: "A", text: "肯定杰出历史人物与普通人民群众具有完全相同的历史作用" },
+          { id: "B", text: "认识到杰出个人的性格与意志能够随意改变历史发展的基本方向" },
+          { id: "C", text: "认为个人在逆境中的历史作用必然大于在顺境中的历史作用" },
+          { id: "D", text: "坚持历史分析方法和阶级分析方法，从特定历史条件出发作全面具体的评价" }
+        ],
+        answer: "D",
+        keyPoint: "【考点定位】第四章·个人在历史发展中的作用与历史人物评价",
+        analysis: "考查2025年统考单选第3题。评价历史人物必须坚持唯物史观，把历史必然性与个人作用统一起来，坚持历史分析方法和阶级分析方法，从特定历史条件出发客观公正评价（D正确）。A抹平了个体与群众作用的差别；B夸大了个人意志；C做了无条件的荒谬比较。",
+        quote: "【速背金句】历史人物受历史条件制约；不能改变基本趋势，不能代替群众；坚持历史分析方法与阶级分析方法。"
+      },
+      {
+        id: "c4_07",
+        chapter: "4",
+        chapterName: "第四章 人类社会及其发展规律",
+        type: "multi",
+        stem: "社会存在与社会意识是历史唯物主义的核心范畴。下列关于二者辩证关系的表述，正确的有（ ）",
+        options: [
+          { id: "A", text: "物质生产方式是社会历史发展的决定力量，是生产力与生产关系的统一" },
+          { id: "B", text: "社会意识具有相对独立性，与社会存在的发展具有不完全同步性和不平衡性" },
+          { id: "C", text: "社会意识对社会存在具有能动的反作用，是其相对独立性的突出表现" },
+          { id: "D", text: "不论社会意识的形式多么繁复，其内容归根到底都是对社会存在的反映" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        keyPoint: "【考点定位】第四章·社会存在与社会意识的辩证关系",
+        analysis: "四项全对。社会存在决定社会意识，物质生产方式是社会历史发展的决定力量。社会意识具有相对独立性：不完全同步性、历史继承性、各形式相互影响，对社会存在的能动反作用是突出表现。一切社会意识归根到底都是社会存在的反映。",
+        quote: "【速背金句】社会存在决定社会意识；物质生产方式起决定作用；相对独立性突出表现在能动反作用上。"
+      },
+      {
+        id: "c4_08",
+        chapter: "4",
+        chapterName: "第四章 人类社会及其发展规律",
+        type: "multi",
+        stem: "【真题考点】科学技术是第一生产力。当前以数字化、智能化为核心的新兴技术正广泛赋能各行各业。关于科学技术在社会发展中的作用，正确的有（ ）",
+        options: [
+          { id: "A", text: "科学技术能够渗透于劳动者、劳动资料和劳动对象之中并转化为现实生产力" },
+          { id: "B", text: "科技革命能够引起生产方式、生活方式和思维方式的深刻变革" },
+          { id: "C", text: "科学技术具有两面性，正确发挥其造福功能需要合理社会制度的保障" },
+          { id: "D", text: "科学技术本身构成了社会基本矛盾之一，直接决定着国家政权的阶级性质" }
+        ],
+        answer: ["A", "B", "C"],
+        keyPoint: "【考点定位】第四章·科学技术在社会历史发展中的作用",
+        analysis: "社会基本矛盾只有两对：生产力与生产关系的矛盾、经济基础与上层建筑的矛盾。科学技术是重要动力，不是社会基本矛盾，也不直接决定政权阶级性质（D错误）。科学技术是第一生产力，渗透各要素转化为现实生产力，推动生产生活思维方式变革，同时具有两面性，需制度保障科技向善（A、B、C正确）。",
+        quote: "【速背金句】科技是第一生产力，渗透三要素转化为现实力量；推动三方式变革；具有两面性，制度保障是关键。"
+      },
+      {
+        id: "c4_09",
+        chapter: "4",
+        chapterName: "第四章 人类社会及其发展规律",
+        type: "multi",
+        stem: "社会形态更替是人类历史演进的重要规律。下列关于社会形态更替的说法，正确的有（ ）",
+        options: [
+          { id: "A", text: "社会形态是同一定生产力发展阶段相适应的经济基础与上层建筑的统一体" },
+          { id: "B", text: "社会形态更替是统一性与多样性、必然性与历史选择性的辩证统一" },
+          { id: "C", text: "历史上某些民族跨越一种或几种社会形态，否定了五种社会形态发展的必然规律" },
+          { id: "D", text: "一个民族的历史选择必须以客观规律和现实社会条件为基础，不能主观任意选择" }
+        ],
+        answer: ["A", "B", "D"],
+        keyPoint: "【考点定位】第四章·社会形态及其更替规律",
+        analysis: "某些国家或民族在特定历史条件下跨越某种社会形态进入新形态，体现了历史选择性与道路多样性，但整个人类历史发展的总趋势依然是五种社会形态由低级到高级的顺序更替，并没有否定历史必然性（C错误）。社会形态是经济基础和上层建筑的统一；历史选择不能随心所欲（A、B、D正确）。",
+        quote: "【速背金句】社会形态=经济基础+上层建筑；统一性与多样性统一；顺序性与跨越性统一；历史选择绝非任意。"
+      },
+      {
+        id: "c4_10",
+        chapter: "4",
+        chapterName: "第四章 人类社会及其发展规律",
+        type: "multi",
+        stem: "马克思在《关于费尔巴哈的提纲》中指出：“人的本质不是单个人所固有的抽象物，在其现实性上，它是一切社会关系的总和。”这一科学论断揭示了（ ）",
+        options: [
+          { id: "A", text: "人的本质不是先天的、抽象的，而是后天的、具体的" },
+          { id: "B", text: "人的本质是由人的生物自然属性决定的，趋利避害是人类永恒的本性" },
+          { id: "C", text: "人的本质是在具体的历史社会关系（特别是经济关系）中生成和变化的" },
+          { id: "D", text: "必须从现实的社会关系出发去考察和理解具体的人" }
+        ],
+        answer: ["A", "C", "D"],
+        keyPoint: "【考点定位】第四章·唯物史观关于人的本质的界定",
+        analysis: "唯物史观坚决批判资产阶级抽象人性论。人的本质在于其社会属性，而不在于生物自然属性；根本不存在超历史、抽象永恒的“自私利己本性”（B错误）。马克思强调人的本质在其现实性上是一切社会关系的总和，是后天生成的、具体的、历史的，必须立足现实社会关系去考察（A、C、D正确）。",
+        quote: "【速背金句】人的本质在其现实性上是一切社会关系的总和；否定抽象永恒人性；反对“人之初性本私”。"
+      },
+      {
+        id: "c4_11",
+        chapter: "4",
+        chapterName: "第四章 人类社会及其发展规律",
+        type: "multi",
+        stem: "群众史观是唯物史观的基石。唯物史观之所以认定人民群众是历史的创造者，根本原因在于人民群众（ ）",
+        options: [
+          { id: "A", text: "是社会物质财富的创造者" },
+          { id: "B", text: "是社会精神财富的创造者" },
+          { id: "C", text: "是实现社会形态变革的决定力量" },
+          { id: "D", text: "其创造历史的能动活动不受任何既定客观物质条件的制约" }
+        ],
+        answer: ["A", "B", "C"],
+        keyPoint: "【考点定位】第四章·人民群众是历史的创造者",
+        analysis: "唯心史观夸大历史人物作用，陷入英雄史观；唯物史观认为人民群众是历史的创造者。具体表现为三点：物质财富创造者、精神财富创造者、社会变革决定力量（A、B、C正确）。人民群众创造历史的活动必然受一定社会历史条件（经济、政治、文化）的制约，绝非随心所欲（D错误）。",
+        quote: "【速背金句】人民群众是历史创造者：物质财富创造者、精神财富创造者、社会变革决定力量；创造活动受历史条件制约。"
+      },
+      {
+        id: "c4_12",
+        chapter: "4",
+        chapterName: "第四章 人类社会及其发展规律",
+        type: "multi",
+        stem: "中国共产党将马克思主义唯物史观同中国革命、建设和改革具体实际相结合，创立了群众观点和群众路线。下列对应正确的有（ ）",
+        options: [
+          { id: "A", text: "群众观点的核心要求包括人民群众自己解放自己、全心全意为人民服务" },
+          { id: "B", text: "群众观点还要求一切向人民群众负责、虚心向人民群众学习" },
+          { id: "C", text: "群众路线的核心内容是一切为了群众，一切依靠群众" },
+          { id: "D", text: "群众路线的根本工作方法是从群众中来，到群众中去" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        keyPoint: "【考点定位】第四章·群众观点与群众路线的科学内涵",
+        analysis: "四项全对。党的群众观点是：坚信人民群众自己解放自己、全心全意为人民服务、一切向人民群众负责、虚心向人民群众学习。党的群众路线是：一切为了群众，一切依靠群众（核心内容）；从群众中来，到群众中去（领导方法和工作方法）。",
+        quote: "【速背金句】群众观点四句话；群众路线：一切为了群众、一切依靠群众；从群众中来、到群众中去。"
+      }
+    ];
+
+    /* ====================================================================
+       2. APPLICATION STATE MANAGEMENT
+       ==================================================================== */
+    let currentRound = 1;
+    let roundActiveIds = [];     // Array of question IDs in current round pool
+    let activeQuestionIndex = 0; // Index in the currently filtered/displayed list
+    let questionRecords = {};    // Record per question ID
+    let currentMultiSelections = new Set(); // For multi choice selection before submission
+
+    // Filters
+    let currentChapterFilter = "all";
+    let currentTypeFilter = "all";
+    let currentViewMode = "round"; // "round" | "wrong" | "guessed" | "all"
+
+    // Filtered questions list currently on view
+    let currentDisplayList = [];
+
+    /* Initialize questionRecords structure */
+    function initDefaultRecords() {
+      questionRecords = {};
+      QUESTION_BANK.forEach(q => {
+        questionRecords[q.id] = {
+          answered: false,
+          userSelected: null,     // string (single) or array (multi)
+          isCorrect: false,
+          isGuessed: false,       // Marked by user as guess / unconfident
+          roundPassed: null,      // Round number when question was cleanly mastered
+          attemptCount: 0,
+          lastAttemptRound: 1
+        };
+      });
+      currentRound = 1;
+      roundActiveIds = QUESTION_BANK.map(q => q.id);
+    }
+
+    /* ====================================================================
+       3. ROUND-BASED ELIMINATION ENGINE
+       ==================================================================== */
+    function checkRoundCompletion() {
+      // Look at roundActiveIds
+      if (roundActiveIds.length === 0) return;
+
+      const answeredInRound = roundActiveIds.filter(id => questionRecords[id].answered && questionRecords[id].lastAttemptRound === currentRound);
+
+      if (answeredInRound.length === roundActiveIds.length) {
+        // Current round pool is fully answered! Trigger elimination evaluation.
+        showRoundSummaryModal();
+      }
+    }
+
+    function showRoundSummaryModal() {
+      const modal = document.getElementById("roundModal");
+      const title = document.getElementById("roundModalTitle");
+      const desc = document.getElementById("roundModalDesc");
+      const statElim = document.getElementById("roundStatEliminated");
+      const statWr = document.getElementById("roundStatWrong");
+      const statGu = document.getElementById("roundStatGuessed");
+      const actions = document.getElementById("roundDialogActions");
+      const icon = document.getElementById("roundDialogIcon");
+
+      // Calculate this round's stats
+      let cleanlyEliminatedCount = 0;
+      let wrongCount = 0;
+      let guessedCount = 0;
+      let nextRoundPool = [];
+
+      roundActiveIds.forEach(id => {
+        const rec = questionRecords[id];
+        if (rec.isCorrect && !rec.isGuessed) {
+          cleanlyEliminatedCount++;
+          rec.roundPassed = currentRound;
+        } else {
+          // Needs next round
+          nextRoundPool.push(id);
+          if (!rec.isCorrect) {
+            wrongCount++;
+          } else if (rec.isGuessed) {
+            guessedCount++;
+          }
+        }
+      });
+
+      statElim.textContent = cleanlyEliminatedCount;
+      statWr.textContent = wrongCount;
+      statGu.textContent = guessedCount;
+
+      if (nextRoundPool.length === 0) {
+        // ALL PASS!
+        title.textContent = "🎉 恭喜通关！全卷考点彻底攻克！";
+        desc.textContent = `历经 ${currentRound} 轮严谨的淘汰筛选，36 道核心考点已全部扎实掌握（无一遗漏、无一存疑）！`;
+        icon.setAttribute("data-lucide", "check-circle");
+
+        actions.innerHTML = `
+          <button class="btn btn-primary" onclick="restartEntireTest()">
+            <i data-lucide="rotate-ccw"></i> 重新开启全卷完整测验
+          </button>
+          <button class="btn" onclick="toggleMatrixModal(true); toggleRoundModal(false);">
+            <i data-lucide="list"></i> 查看全卷答题卡与解析
+          </button>
+        `;
+      } else {
+        title.textContent = `第 ${currentRound} 轮淘汰完成！`;
+        desc.textContent = `本轮共淘汰 ${cleanlyEliminatedCount} 道完全掌握的考点。共有 ${nextRoundPool.length} 道题目（做错 ${wrongCount} 题，蒙对/存疑 ${guessedCount} 题）需进入第 ${currentRound + 1} 轮继续强化！`;
+        icon.setAttribute("data-lucide", "filter");
+
+        actions.innerHTML = `
+          <button class="btn btn-primary" onclick="startNextRound(${currentRound + 1})">
+            <i data-lucide="zap"></i> 开启第 ${currentRound + 1} 轮淘汰测验 (重练 ${nextRoundPool.length} 题)
+          </button>
+          <button class="btn" onclick="toggleRoundModal(false)">
+            <i data-lucide="eye"></i> 留在此处复盘本轮题目
+          </button>
+        `;
+      }
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+      modal.style.display = "flex";
+    }
+
+    function toggleRoundModal(show) {
+      const modal = document.getElementById("roundModal");
+      modal.style.display = show ? "flex" : "none";
+    }
+
+    function startNextRound(nextRoundNum) {
+      toggleRoundModal(false);
+      currentRound = nextRoundNum;
+
+      // Filter next round pool: only questions that are NOT cleanly eliminated
+      const newPool = [];
+      QUESTION_BANK.forEach(q => {
+        const rec = questionRecords[q.id];
+        if (rec.roundPassed === null) {
+          // Reset answered state for the new round so user attempts it fresh
+          rec.answered = false;
+          rec.userSelected = null;
+          rec.lastAttemptRound = currentRound;
+          // Keep guess flag or reset? User will evaluate again
+          rec.isGuessed = false;
+          newPool.push(q.id);
+        }
+      });
+
+      // Shuffle the remaining questions for better active recall
+      roundActiveIds = shuffleArray(newPool);
+
+      // Switch view mode to round mode
+      currentViewMode = "round";
+      updateViewModeChips();
+
+      activeQuestionIndex = 0;
+      updateDisplayList();
+      renderCurrentQuestion();
+      updateDashboardStats();
+      persistState();
+    }
+
+    function shuffleArray(arr) {
+      const clone = [...arr];
+      for (let i = clone.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [clone[i], clone[j]] = [clone[j], clone[i]];
+      }
+      return clone;
+    }
+
+    function restartEntireTest() {
+      toggleRoundModal(false);
+      initDefaultRecords();
+      currentViewMode = "round";
+      currentChapterFilter = "all";
+      currentTypeFilter = "all";
+      updateFilterChips();
+      activeQuestionIndex = 0;
+      updateDisplayList();
+      renderCurrentQuestion();
+      updateDashboardStats();
+      persistState();
+    }
+
+    /* ====================================================================
+       4. DISPLAY LIST FILTERING & NAVIGATION
+       ==================================================================== */
+    function updateDisplayList() {
+      let list = [];
+
+      if (currentViewMode === "round") {
+        // Pool of current round
+        list = QUESTION_BANK.filter(q => roundActiveIds.includes(q.id));
+      } else if (currentViewMode === "wrong") {
+        // Wrong answers
+        list = QUESTION_BANK.filter(q => questionRecords[q.id].answered && !questionRecords[q.id].isCorrect);
+      } else if (currentViewMode === "guessed") {
+        // Guessed questions
+        list = QUESTION_BANK.filter(q => questionRecords[q.id].answered && questionRecords[q.id].isGuessed);
+      } else {
+        // All 36 questions
+        list = [...QUESTION_BANK];
+      }
+
+      // Apply Chapter filter
+      if (currentChapterFilter !== "all") {
+        list = list.filter(q => q.chapter === currentChapterFilter);
+      }
+
+      // Apply Type filter
+      if (currentTypeFilter !== "all") {
+        list = list.filter(q => q.type === currentTypeFilter);
+      }
+
+      currentDisplayList = list;
+
+      // Adjust index
+      if (activeQuestionIndex >= currentDisplayList.length) {
+        activeQuestionIndex = Math.max(0, currentDisplayList.length - 1);
+      }
+    }
+
+    function setChapterFilter(chapter) {
+      currentChapterFilter = chapter;
+      updateFilterChips();
+      activeQuestionIndex = 0;
+      updateDisplayList();
+      renderCurrentQuestion();
+      updateDashboardStats();
+    }
+
+    function setTypeFilter(type) {
+      currentTypeFilter = type;
+      updateFilterChips();
+      activeQuestionIndex = 0;
+      updateDisplayList();
+      renderCurrentQuestion();
+      updateDashboardStats();
+    }
+
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      updateViewModeChips();
+      activeQuestionIndex = 0;
+      updateDisplayList();
+      renderCurrentQuestion();
+      updateDashboardStats();
+    }
+
+    function updateFilterChips() {
+      document.querySelectorAll("#chapterFilterGroup .filter-chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.chapter === currentChapterFilter);
+      });
+      document.querySelectorAll("#typeFilterGroup .filter-chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.type === currentTypeFilter);
+      });
+    }
+
+    function updateViewModeChips() {
+      document.querySelectorAll("#viewModeGroup .filter-chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.mode === currentViewMode);
+      });
+    }
+
+    function navigateQuestion(delta) {
+      if (currentDisplayList.length === 0) return;
+      const newIndex = activeQuestionIndex + delta;
+      if (newIndex >= 0 && newIndex < currentDisplayList.length) {
+        activeQuestionIndex = newIndex;
+        renderCurrentQuestion();
+      }
+    }
+
+    function jumpToQuestionId(qid) {
+      // Find in currentDisplayList
+      let idx = currentDisplayList.findIndex(q => q.id === qid);
+      if (idx === -1) {
+        // Relax filters if necessary
+        currentChapterFilter = "all";
+        currentTypeFilter = "all";
+        currentViewMode = "all";
+        updateFilterChips();
+        updateViewModeChips();
+        updateDisplayList();
+        idx = currentDisplayList.findIndex(q => q.id === qid);
+      }
+      if (idx !== -1) {
+        activeQuestionIndex = idx;
+        renderCurrentQuestion();
+      }
+      toggleMatrixModal(false);
+    }
+
+    /* ====================================================================
+       5. RENDER QUESTION CARD & INTERACTION
+       ==================================================================== */
+    function renderCurrentQuestion() {
+      const q = currentDisplayList[activeQuestionIndex];
+      const cardArea = document.getElementById("questionCardArea");
+      const expPanel = document.getElementById("explanationPanel");
+      const multiSubmitBtn = document.getElementById("multiSubmitBtn");
+      const guessBtn = document.getElementById("guessToggleBtn");
+
+      if (!q) {
+        // Empty state for this filter
+        cardArea.innerHTML = `
+          <div style="text-align: center; padding: 3rem 1rem;">
+            <i data-lucide="inbox" style="width: 48px; height: 48px; color: var(--on-surface-variant); margin-bottom: 0.5rem;"></i>
+            <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--primary);">当前筛选条件下暂无题目</h3>
+            <p style="color: var(--on-surface-variant); margin-top: 0.3rem; margin-bottom: 1rem;">您可以切换至“全三章”或“逐轮淘汰测验池”继续作答。</p>
+            <button class="btn btn-primary" onclick="setViewMode('round'); setChapterFilter('all'); setTypeFilter('all');">返回全量淘汰池</button>
+          </div>
+        `;
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      const rec = questionRecords[q.id];
+
+      // Update Card Meta
+      document.getElementById("cardSequenceText").textContent = `第 ${activeQuestionIndex + 1} / ${currentDisplayList.length} 题`;
+
+      const typeBadge = document.getElementById("cardTypeBadge");
+      typeBadge.textContent = q.type === "single" ? "单选题" : "多选题";
+      typeBadge.className = `type-badge ${q.type === "single" ? "type-badge-single" : "type-badge-multi"}`;
+
+      document.getElementById("cardChapterText").textContent = q.chapterName;
+
+      // Status pill
+      const statusPill = document.getElementById("cardMasteryStatus");
+      if (rec.roundPassed !== null) {
+        statusPill.textContent = `第${rec.roundPassed}轮已过关`;
+        statusPill.className = "tag tag-eliminated";
+      } else if (rec.answered) {
+        if (!rec.isCorrect) {
+          statusPill.textContent = "待下轮重测(答错)";
+          statusPill.className = "tag";
+          statusPill.style.backgroundColor = "var(--error)";
+          statusPill.style.color = "#ffffff";
+        } else if (rec.isGuessed) {
+          statusPill.textContent = "待下轮重测(蒙对)";
+          statusPill.className = "tag tag-round";
+        }
+      } else {
+        statusPill.textContent = "本轮待答";
+        statusPill.className = "tag tag-secondary";
+        statusPill.style.backgroundColor = "";
+        statusPill.style.color = "";
+      }
+
+      // Stem
+      document.getElementById("questionStemText").textContent = q.stem;
+
+      // Guess Button state
+      if (rec.isGuessed) {
+        guessBtn.classList.add("is-active");
+        document.getElementById("guessBtnLabel").textContent = "已标记为猜的 (待下一轮)";
+      } else {
+        guessBtn.classList.remove("is-active");
+        document.getElementById("guessBtnLabel").textContent = "我是猜的 / 把握不大";
+      }
+
+      // Options
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+
+      currentMultiSelections.clear();
+      if (rec.answered && Array.isArray(rec.userSelected)) {
+        rec.userSelected.forEach(opt => currentMultiSelections.add(opt));
+      }
+
+      q.options.forEach(opt => {
+        const item = document.createElement("div");
+        item.className = "option-item";
+        item.dataset.optionId = opt.id;
+
+        const isLocked = rec.answered;
+        if (isLocked) item.classList.add("locked");
+
+        const isUserSelected = rec.answered && (
+          q.type === "single" ? rec.userSelected === opt.id : (rec.userSelected && rec.userSelected.includes(opt.id))
+        );
+
+        if (isUserSelected) {
+          item.classList.add("selected");
+        }
+
+        // Post-answer coloring
+        if (isLocked) {
+          const isCorrectAnswer = (q.type === "single" && q.answer === opt.id) ||
+                                  (q.type === "multi" && q.answer.includes(opt.id));
+
+          if (isCorrectAnswer) {
+            item.classList.add("state-correct");
+          } else if (isUserSelected && !isCorrectAnswer) {
+            item.classList.add("state-wrong");
+          } else if (q.type === "multi" && isCorrectAnswer && !isUserSelected) {
+            item.classList.add("state-missed");
+          }
+        }
+
+        item.innerHTML = `
+          <div class="option-indicator">${opt.id}</div>
+          <div class="option-text">${opt.text}</div>
+        `;
+
+        if (!isLocked) {
+          item.onclick = function() {
+            if (q.type === "single") {
+              handleSingleChoiceSelect(q.id, opt.id);
+            } else {
+              handleMultiChoiceToggle(opt.id, item);
+            }
+          };
+        }
+
+        optionsContainer.appendChild(item);
+      });
+
+      // Multi-choice submit button visibility
+      if (q.type === "multi" && !rec.answered) {
+        multiSubmitBtn.style.display = "inline-flex";
+        updateMultiSubmitBtnState();
+      } else {
+        multiSubmitBtn.style.display = "none";
+      }
+
+      // Prev / Next button states
+      document.getElementById("prevBtn").disabled = (activeQuestionIndex === 0);
+      document.getElementById("nextBtn").disabled = (activeQuestionIndex === currentDisplayList.length - 1);
+
+      // Explanation Panel
+      if (rec.answered) {
+        showExplanationPanel(q, rec);
+      } else {
+        expPanel.style.display = "none";
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function handleSingleChoiceSelect(qid, selectedOptId) {
+      const q = QUESTION_BANK.find(item => item.id === qid);
+      if (!q) return;
+
+      const rec = questionRecords[qid];
+      rec.answered = true;
+      rec.userSelected = selectedOptId;
+      rec.isCorrect = (selectedOptId === q.answer);
+      rec.attemptCount++;
+      rec.lastAttemptRound = currentRound;
+
+      if (rec.isCorrect && !rec.isGuessed) {
+        rec.roundPassed = currentRound;
+      }
+
+      renderCurrentQuestion();
+      updateDashboardStats();
+      persistState();
+      checkRoundCompletion();
+    }
+
+    function handleMultiChoiceToggle(optId, el) {
+      if (currentMultiSelections.has(optId)) {
+        currentMultiSelections.delete(optId);
+        el.classList.remove("selected");
+      } else {
+        currentMultiSelections.add(optId);
+        el.classList.add("selected");
+      }
+      updateMultiSubmitBtnState();
+    }
+
+    function updateMultiSubmitBtnState() {
+      const btn = document.getElementById("multiSubmitBtn");
+      if (currentMultiSelections.size > 0) {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="check-circle-2"></i> 确认提交 (${currentMultiSelections.size}项)`;
+      } else {
+        btn.disabled = true;
+        btn.innerHTML = `<i data-lucide="check-circle-2"></i> 确认提交 (至少选1项)`;
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function submitMultiChoiceAnswer() {
+      const q = currentDisplayList[activeQuestionIndex];
+      if (!q || q.type !== "multi") return;
+      if (currentMultiSelections.size === 0) return;
+
+      const rec = questionRecords[q.id];
+      const userArr = Array.from(currentMultiSelections).sort();
+      const targetArr = [...q.answer].sort();
+
+      rec.answered = true;
+      rec.userSelected = userArr;
+      rec.isCorrect = (userArr.length === targetArr.length && userArr.every((val, idx) => val === targetArr[idx]));
+      rec.attemptCount++;
+      rec.lastAttemptRound = currentRound;
+
+      if (rec.isCorrect && !rec.isGuessed) {
+        rec.roundPassed = currentRound;
+      }
+
+      renderCurrentQuestion();
+      updateDashboardStats();
+      persistState();
+      checkRoundCompletion();
+    }
+
+    function toggleCurrentGuess() {
+      const q = currentDisplayList[activeQuestionIndex];
+      if (!q) return;
+
+      const rec = questionRecords[q.id];
+      rec.isGuessed = !rec.isGuessed;
+
+      // If already correctly answered, toggling guess changes whether it is passed in this round
+      if (rec.answered && rec.isCorrect) {
+        if (rec.isGuessed) {
+          rec.roundPassed = null; // Can't be passed if guessed
+        } else {
+          rec.roundPassed = currentRound;
+        }
+      }
+
+      renderCurrentQuestion();
+      updateDashboardStats();
+      persistState();
+    }
+
+    function showExplanationPanel(q, rec) {
+      const expPanel = document.getElementById("explanationPanel");
+      const expBanner = document.getElementById("expBanner");
+      const expBannerTitle = document.getElementById("expBannerTitle");
+      const expBannerIcon = document.getElementById("expBannerIcon");
+      const expAnswerCompare = document.getElementById("expAnswerCompare");
+      const expGuessNotice = document.getElementById("expGuessNotice");
+
+      expPanel.style.display = "block";
+
+      const ansFormatted = Array.isArray(q.answer) ? q.answer.join("、") : q.answer;
+      let userAnsFormatted = "未选";
+      if (rec.userSelected) {
+        userAnsFormatted = Array.isArray(rec.userSelected) ? rec.userSelected.join("、") : rec.userSelected;
+      }
+
+      if (rec.isCorrect) {
+        expBanner.className = "explanation-banner banner-correct";
+        expBannerTitle.textContent = "回答正确！";
+        expBannerIcon.setAttribute("data-lucide", "check-circle");
+        expAnswerCompare.textContent = `标准答案：${ansFormatted}`;
+      } else {
+        expBanner.className = "explanation-banner banner-wrong";
+        expBannerTitle.textContent = "回答错误！";
+        expBannerIcon.setAttribute("data-lucide", "x-circle");
+        expAnswerCompare.textContent = `您的选择：${userAnsFormatted} ｜ 正确答案：${ansFormatted}`;
+      }
+
+      // Guessed alert box
+      if (rec.isGuessed) {
+        expGuessNotice.style.display = "flex";
+      } else {
+        expGuessNotice.style.display = "none";
+      }
+
+      document.getElementById("expKeyPointName").textContent = q.keyPoint;
+      document.getElementById("expKeyPointDesc").textContent = `考查模块：${q.chapterName} ｜ 题型：${q.type === "single" ? "单项选择题" : "多项选择题"}`;
+      document.getElementById("expDetailAnalysis").textContent = q.analysis;
+      document.getElementById("expSummaryQuote").textContent = q.quote;
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* ====================================================================
+       6. DASHBOARD & MATRIX STATS UPDATE
+       ==================================================================== */
+    function updateDashboardStats() {
+      const totalQuestions = QUESTION_BANK.length; // 36
+
+      let cleanlyPassedTotal = 0;
+      let wrongTotal = 0;
+      let guessedTotal = 0;
+
+      // Pool stats
+      const poolTotal = roundActiveIds.length;
+      let poolDone = 0;
+      let poolWrong = 0;
+      let poolGuessed = 0;
+
+      QUESTION_BANK.forEach(q => {
+        const rec = questionRecords[q.id];
+        if (rec.roundPassed !== null) {
+          cleanlyPassedTotal++;
+        }
+        if (rec.answered && !rec.isCorrect) {
+          wrongTotal++;
+        }
+        if (rec.answered && rec.isGuessed) {
+          guessedTotal++;
+        }
+
+        // Inside current round pool
+        if (roundActiveIds.includes(q.id) && rec.answered && rec.lastAttemptRound === currentRound) {
+          poolDone++;
+          if (!rec.isCorrect) poolWrong++;
+          if (rec.isGuessed) poolGuessed++;
+        }
+      });
+
+      // Update Header Badges
+      document.getElementById("roundBadge").textContent = `第 ${currentRound} 轮淘汰测验`;
+      const passRate = Math.round((cleanlyPassedTotal / totalQuestions) * 100);
+      document.getElementById("totalMasteryBadge").textContent = `攻克率 ${passRate}%`;
+
+      // Update Stat Boxes
+      document.getElementById("statRoundDisplay").textContent = `第 ${currentRound} 轮`;
+      document.getElementById("statPoolCount").textContent = `${poolTotal} 题`;
+      document.getElementById("statDoneCount").textContent = poolDone;
+      document.getElementById("statRemainCount").textContent = (poolTotal - poolDone);
+      document.getElementById("statEliminatedCount").textContent = cleanlyPassedTotal;
+      document.getElementById("statWrongCount").textContent = poolWrong;
+      document.getElementById("statGuessedCount").textContent = poolGuessed;
+
+      // Progress bar
+      document.getElementById("progressPercentText").textContent = `${cleanlyPassedTotal} / ${totalQuestions} (${passRate}%)`;
+      document.getElementById("progressFillEliminated").style.width = `${passRate}%`;
+      const track = document.getElementById("progressTrack");
+      track.setAttribute("aria-valuenow", passRate);
+
+      // Toolbar chip counts
+      document.getElementById("chipWrongCount").textContent = wrongTotal;
+      document.getElementById("chipGuessedCount").textContent = guessedTotal;
+
+      // Matrix button counter
+      document.getElementById("matrixCounter").textContent = `${cleanlyPassedTotal}/${totalQuestions}`;
+
+      // Refresh Matrix Modal Grid if visible
+      renderMatrixGrid();
+    }
+
+    /* ====================================================================
+       7. QUESTION MATRIX SHEET (答题卡)
+       ==================================================================== */
+    function toggleMatrixModal(show) {
+      const modal = document.getElementById("matrixModal");
+      modal.style.display = show ? "flex" : "none";
+      if (show) {
+        renderMatrixGrid();
+      }
+    }
+
+    function renderMatrixGrid() {
+      const grid = document.getElementById("matrixBtnGrid");
+      grid.innerHTML = "";
+
+      QUESTION_BANK.forEach((q, idx) => {
+        const rec = questionRecords[q.id];
+        const btn = document.createElement("button");
+        btn.className = "matrix-btn";
+        btn.textContent = (idx + 1);
+
+        // Highlight if currently displayed
+        const currentQ = currentDisplayList[activeQuestionIndex];
+        if (currentQ && currentQ.id === q.id) {
+          btn.classList.add("current");
+        }
+
+        // Color state
+        if (rec.roundPassed !== null) {
+          btn.classList.add("state-passed");
+          btn.title = `第${idx + 1}题：已彻底掌握过关 (第${rec.roundPassed}轮淘汰)`;
+        } else if (rec.answered) {
+          if (!rec.isCorrect) {
+            btn.classList.add("state-wrong");
+            btn.title = `第${idx + 1}题：回答错误（待进入下一轮）`;
+          } else if (rec.isGuessed) {
+            btn.classList.add("state-guessed");
+            btn.title = `第${idx + 1}题：答对但标记为猜的（待进入下一轮）`;
+          }
+        } else {
+          btn.title = `第${idx + 1}题：未作答`;
+        }
+
+        btn.onclick = function() {
+          jumpToQuestionId(q.id);
+        };
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function confirmResetAll() {
+      if (confirm("确定要清空所有答题记录与轮次进度，从第 1 轮重新开始吗？")) {
+        restartEntireTest();
+      }
+    }
+
+    /* ====================================================================
+       8. STATE PERSISTENCE (notebookAppApi)
+       ==================================================================== */
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== "function") return;
+      try {
+        const statePayload = {
+          currentRound,
+          roundActiveIds,
+          activeQuestionIndex,
+          questionRecords,
+          currentChapterFilter,
+          currentTypeFilter,
+          currentViewMode
+        };
+        await window.notebookAppApi.setAppState(statePayload);
+      } catch (err) {
+        console.warn("State save skipped:", err);
+      }
+    }
+
+    async function loadSavedState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== "function") return false;
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && saved.questionRecords && Array.isArray(saved.roundActiveIds)) {
+          currentRound = saved.currentRound || 1;
+          roundActiveIds = saved.roundActiveIds;
+          activeQuestionIndex = saved.activeQuestionIndex || 0;
+          questionRecords = saved.questionRecords;
+          currentChapterFilter = saved.currentChapterFilter || "all";
+          currentTypeFilter = saved.currentTypeFilter || "all";
+          currentViewMode = saved.currentViewMode || "round";
+          return true;
+        }
+      } catch (err) {
+        console.warn("State load skipped:", err);
+      }
+      return false;
+    }
+
+    /* ====================================================================
+       9. APP INITIALIZATION
+       ==================================================================== */
+    window.addEventListener("DOMContentLoaded", async function() {
+      initDefaultRecords();
+
+      const restored = await loadSavedState();
+      if (!restored) {
+        // First session: start fresh
+        roundActiveIds = QUESTION_BANK.map(q => q.id);
+      }
+
+      updateFilterChips();
+      updateViewModeChips();
+      updateDisplayList();
+      renderCurrentQuestion();
+      updateDashboardStats();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === "function") {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antigravity 登录问题 · 视频吸收笔记</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1a1d21; --ink2:#4a5057; --ink3:#858c94;
+    --line:#e3e6ea; --blue:#2563eb; --blue-bg:#eef3fe; --amber:#b45309; --amber-bg:#fef6e7;
+    --green:#047857; --green-bg:#e9f7f1; --red:#b42318; --red-bg:#fdecea;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75; font-size:15px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:800px; margin:0 auto; padding:28px 18px 64px;}
+  header{margin-bottom:22px;}
+  .kicker{font-size:12px; letter-spacing:.12em; color:var(--ink3); text-transform:uppercase; margin-bottom:8px;}
+  h1{font-size:23px; line-height:1.4; margin:0 0 12px; letter-spacing:-.01em;}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; font-size:12.5px;}
+  .meta span{background:#eceef1; color:var(--ink2); padding:3px 10px; border-radius:20px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin-bottom:16px;}
+  h2{font-size:16px; margin:0 0 14px; padding-bottom:10px; border-bottom:1px solid var(--line); letter-spacing:-.01em;}
+  h2 .n{display:inline-block; width:22px; height:22px; line-height:22px; text-align:center;
+        background:var(--blue); color:#fff; border-radius:6px; font-size:12px; margin-right:9px; vertical-align:1px;}
+  h3{font-size:14px; margin:18px 0 8px; color:var(--ink);}
+  p{margin:0 0 10px;}
+  ul,ol{margin:0 0 10px; padding-left:20px;}
+  li{margin-bottom:6px;}
+  code{background:#f0f2f5; border:1px solid var(--line); border-radius:4px; padding:1px 5px;
+       font-family:"SF Mono",Menlo,Consolas,monospace; font-size:12.5px; color:#0f172a;}
+  .lead{background:var(--blue-bg); border-left:3px solid var(--blue); border-radius:0 8px 8px 0;
+        padding:13px 16px; font-size:14.5px; color:#17325e; margin:0;}
+  table{width:100%; border-collapse:collapse; font-size:13.5px; margin:6px 0 4px;}
+  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{background:#f7f8fa; font-weight:600; color:var(--ink2); font-size:12.5px; white-space:nowrap;}
+  tr:last-child td{border-bottom:none;}
+  .steps{counter-reset:s; list-style:none; padding:0; margin:0;}
+  .steps>li{counter-increment:s; position:relative; padding:0 0 16px 42px; margin:0;
+            border-left:2px solid var(--line); margin-left:13px;}
+  .steps>li:last-child{border-left-color:transparent; padding-bottom:0;}
+  .steps>li::before{content:counter(s); position:absolute; left:-13px; top:0; width:26px; height:26px;
+            line-height:26px; text-align:center; background:var(--blue); color:#fff;
+            border-radius:50%; font-size:12.5px; font-weight:600;}
+  .st-t{font-weight:600; font-size:14.5px; margin-bottom:3px;}
+  .st-d{color:var(--ink2); font-size:13.5px;}
+  .tag{display:inline-block; font-size:11px; padding:1.5px 7px; border-radius:5px;
+       margin-left:7px; vertical-align:1.5px; font-weight:500;}
+  .tag.req{background:var(--red-bg); color:var(--red);}
+  .tag.opt{background:#eceef1; color:var(--ink3);}
+  .callout{border-radius:9px; padding:13px 16px; font-size:13.5px; margin:12px 0 0;}
+  .callout.warn{background:var(--amber-bg); color:#6d3f06; border-left:3px solid var(--amber);}
+  .callout.ok{background:var(--green-bg); color:#04543c; border-left:3px solid var(--green);}
+  .callout b{display:block; margin-bottom:4px;}
+  .flow{display:flex; flex-direction:column; gap:0; margin:4px 0 0;}
+  .node{background:#fafbfc; border:1px solid var(--line); border-radius:9px; padding:11px 14px; font-size:13.5px;}
+  .node .lb{font-size:11.5px; color:var(--ink3); letter-spacing:.05em; margin-bottom:2px;}
+  .arrow{text-align:center; color:var(--ink3); font-size:15px; line-height:1; padding:7px 0;}
+  details{background:#fafbfc; border:1px solid var(--line); border-radius:10px; padding:0;}
+  summary{cursor:pointer; padding:13px 18px; font-weight:600; font-size:14px; list-style:none;}
+  summary::-webkit-details-marker{display:none;}
+  summary::before{content:"▸ "; color:var(--ink3);}
+  details[open] summary::before{content:"▾ ";}
+  .det-body{padding:0 18px 18px; font-size:13.5px; color:var(--ink2);}
+  .det-body .ts{color:var(--blue); font-family:"SF Mono",Menlo,monospace; font-size:12px; margin-right:6px;}
+  footer{text-align:center; color:var(--ink3); font-size:12px; margin-top:26px;}
+  @media (max-width:520px){
+    .wrap{padding:20px 13px 48px;}
+    .card{padding:16px 15px;}
+    h1{font-size:20px;}
+    body{font-size:14.5px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Video Digest</div>
+    <h1>解决 Antigravity 登录无法跳转教学</h1>
+    <div class="meta">
+      <span>B站 · BV1c6RJBFEAK</span>
+      <span>UP：非洲大鲶鱼精</span>
+      <span>6 分 31 秒</span>
+      <span>本地转写 · 无 Cookie</span>
+    </div>
+  </header>
+
+  <div class="card">
+    <p class="lead"><b>一句话结论：</b>Antigravity 登录卡住是「两件事叠加」——Google 账号关联地区不在支持名单，且 Antigravity 作为独立客户端不走系统代理。所以必须<strong>先改账号地区，再用支持进程分流的代理客户端把 Antigravity 单独拎出来走代理</strong>。</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">1</span>问题诊断</h2>
+    <p>视频作者遇到的两个症状，根因完全不同，不能混为一谈：</p>
+    <table>
+      <thead><tr><th>症状</th><th>根因</th></tr></thead>
+      <tbody>
+        <tr><td>授权成功，但<strong>账号没有跳转</strong></td><td>Antigravity 客户端未走代理，回调请求出不去</td></tr>
+        <tr><td>提示<strong>服务地区受限</strong></td><td>Google 账号的「关联国家 / 地区」被判定为中国区，不在 Antigravity 支持名单内</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn">
+      <b>关键区分</b>
+      只开梯子改不了地区限制 —— 地区绑定的是<strong>账号属性</strong>，不是 IP。反过来，只改地区不解决跳转 —— 客户端本身没走代理。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>方案链路</h2>
+    <p>本质是搭一条「双层代理」通道，让 Antigravity 的流量被强制接管：</p>
+    <div class="flow">
+      <div class="node"><div class="lb">第 1 层 · 你原有的梯子</div>VPN 客户端监听本地端口（视频中为 <code>1080</code>）</div>
+      <div class="arrow">↓ 作为上游</div>
+      <div class="node"><div class="lb">第 2 层 · 代理客户端</div>添加一个 <code>Socks</code> 服务器指向 <code>127.0.0.1:1080</code></div>
+      <div class="arrow">↓ 进程级规则分流</div>
+      <div class="node"><div class="lb">目标</div>按「安装目录 / 进程」把 Antigravity 的流量单独导入该代理</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>操作步骤</h2>
+    <ol class="steps">
+      <li>
+        <div class="st-t">下载 Antigravity 安装包 <span class="tag req">必做</span></div>
+        <div class="st-d">官网选择对应架构（作者用的是 X64）下载 Windows 版。</div>
+      </li>
+      <li>
+        <div class="st-t">下载代理客户端 <span class="tag req">必做</span></div>
+        <div class="st-d">在其 GitHub 仓库的 <code>Releases</code> 页下载。视频录制时为 <code>1.9.7</code>，按需取最新版。</div>
+      </li>
+      <li>
+        <div class="st-t">核对并修改 Google 账号关联地区 <span class="tag req">必做</span></div>
+        <div class="st-d">打开 <strong>隐私权政策 → 服务条款</strong> 页面，查看当前被记录的关联国家 / 地区。若非支持地区，进入「常见问题」提交 <strong>「关联国家 / 地区更改请求」</strong>，选美国 / 日本 / 新加坡。选美国需再选州（作者选佐治亚州，理由填「过去一年搬到此处」，也可选「经常旅行」）。</div>
+      </li>
+      <li>
+        <div class="st-t">安装 Antigravity 并先关闭 <span class="tag req">必做</span></div>
+        <div class="st-d">安装完成后<strong>不要急着登录</strong>，先关掉，等配置配好。</div>
+      </li>
+      <li>
+        <div class="st-t">在代理客户端添加 Socks 服务器 <span class="tag req">必做</span></div>
+        <div class="st-d">名称随意，地址填本地回环 <code>127.0.0.1</code>，端口填<strong>你 VPN 客户端的本地监听端口</strong>（作者为 <code>1080</code>）。</div>
+      </li>
+      <li>
+        <div class="st-t">建规则：把 Antigravity 目录加入进程分流 <span class="tag req">必做</span></div>
+        <div class="st-d">新建配置 → 选「规则」模式 → 添加规则，把 Antigravity 的<strong>安装目录</strong>填进去 → 命名「进程模式」→ 保存。作者强调：规则只加这一个目录就够了。</div>
+      </li>
+      <li>
+        <div class="st-t">启动代理并登录验证 <span class="tag req">必做</span></div>
+        <div class="st-d">启动后打开 Antigravity，界面上出现<strong>速度/流量指示</strong>即说明流量已被接管。登录页可导入 VS Code 配置（没有就直接下一步），完成跳转后能看到模型列表 = 成功。</div>
+      </li>
+    </ol>
+    <div class="callout ok">
+      <b>成功判据</b>
+      ① 代理客户端显示该进程有流量；② 登录能正常跳转；③ Antigravity 内模型列表正常加载。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">4</span>关键参数速查</h2>
+    <table>
+      <thead><tr><th>项目</th><th>值</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>代理类型</td><td><code>Socks</code></td><td>手动添加服务器时选择</td></tr>
+        <tr><td>地址</td><td><code>127.0.0.1</code></td><td>本地回环，指向你自己机器</td></tr>
+        <tr><td>端口</td><td><code>1080</code></td><td><strong>因人而异</strong>，填你 VPN 客户端的本地端口</td></tr>
+        <tr><td>分流方式</td><td>规则 / 进程模式</td><td>只匹配 Antigravity 安装目录</td></tr>
+        <tr><td>可改地区</td><td>美国 / 日本 / 新加坡</td><td>Google 账号关联地区</td></tr>
+        <tr><td>生效时间</td><td>最快 30 分钟，最晚 24 小时</td><td>提交更改请求后</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">5</span>避坑与风险</h2>
+    <ul>
+      <li><strong>改地区是敏感操作。</strong>可能连带影响该 Google 账号下的 Play 商店地区、支付方式、订阅归属。<em>更稳妥的做法是注册一个新 Google 账号专门用于 Antigravity。</em></li>
+      <li><strong>端口号不要照抄 1080。</strong>必须先确认你本机 VPN 客户端实际监听的端口，否则第 5 步一定失败。</li>
+      <li><strong>全程保持梯子开启</strong>，不要中途关闭或切换节点。</li>
+      <li><strong>务必先装好、配好再登录。</strong>顺序错了容易出现状态残留，需卸载重来。</li>
+      <li>安装包与代理客户端都要从<strong>官方 / GitHub Releases</strong> 获取，不要用来路不明的二次打包版本。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">6</span>附：校正文字稿</h2>
+    <details>
+      <summary>展开完整时间轴文字稿（ASR + 人工校正）</summary>
+      <div class="det-body">
+        <p><span class="ts">00:00</span>怎么安装谷歌的〔Antigravity〕软件。因为它最近推出了 Gemini 3 Pro，这个模型非常厉害，大家都说这个模型编程能力非常强，现在很多人都在用，而且这个软件是免费的，所以就摸索了一下给它安装一下。</p>
+        <p><span class="ts">00:20</span>然后遇到了两个问题：一个是〔授权〕成功之后账号没有跳转；另一个就是这个服务〔地区〕受限制。这个受限制是因为你这个关联账户 —— Google 账户 —— 关联的区域不对，可能关联的是一个中国区。</p>
+        <p><span class="ts">00:42</span>接下来演示一下。打开浏览器，先到 Antigravity 安装页，进入官网，点击〔下载〕Windows 版本。我现在的是 X64，你们自己去选择就好了。</p>
+        <p><span class="ts">01:15</span>然后我们再安装那个〔代理客户端〕这个软件。搜索〔…〕，点击打开，在右侧有一个 Releases，点击这个。现在最新的版本是 1.9.7，我们就下载这个就好了，点这里就会下载。</p>
+        <p><span class="ts">01:47</span>这两个软件下载好之后，我们可以再看一下我们的关联账户。点击「隐私权政策」，再点击「服务条款」，看到了吧？我这个是美国，因为我已经改过了。如果你这里能看到你的关联区域，如果不对的话，你就要去更改。</p>
+        <p><span class="ts">02:08</span>在这里「常见问题」〔里点〕这个「关联国家 / 地区更改请求」。你可以选择美国，或者是日本，或者是新加坡，这些都是支持的。如果你选美国的话，你在这里就选一个州就好了。我选的是〔佐治亚州〕，理由是我在过去一年才搬到了这里。你可以选别的，〔比如〕经常旅行。</p>
+        <p><span class="ts">02:35</span>选完之后就提交就好了。然后最快的话就是半个小时就会给你发一个〔通知〕邮件，然后会告诉你这个〔更改〕成功了；〔最〕晚的话就是 24 小时以内。等改完之后，我们的准备工作才能完成。所以你这个账号一定要对，是你谷歌账号来控制的。</p>
+        <p><span class="ts">03:06</span>然后我们去安装。我们先安装这个〔Antigravity〕软件。安装，下一步。〔安装〕完成就打开了，〔但〕就是可以先关闭 —— 因为你那个配置还没配，先关掉吧。</p>
+        <p><span class="ts">03:34</span>你这个全程那个梯子开着就好了，不需要关掉，也不需要切换。双击，这里就打开了。然后我们在这个服务器里边添加〔Socks〕服务器，起一个名字「本地 IP」，然后这个地址就是本地回环地址 127.0.0.1。</p>
+        <p><span class="ts">04:02</span>这个端口的话，你自己看一下你那个 VPN 使用的本地端口，我自己的话是 1080。然后我们再创建一个模式，这里的话，可以选择规则，〔添加〕规则，我们把那个反重力的那个目录填进去就好了。你第一次设置的话，你要去找这个路径，你自己的安装路径，直接选择。</p>
+        <p><span class="ts">04:34</span>这里点击处理一次进程，起个名字「进程模式」，保存。这样规则就配置好了。然后我们在这里起一个配置名「进程模式」，起完名字之后按住 Ctrl 键点这个按钮，点好，保存了。</p>
+        <p><span class="ts">05:00</span>然后我们这里就可以直接启动，已经启动了。然后我们这个时候就可以去打开反重力软件了。我们看到这里有速度了，说明成功了。</p>
+        <p><span class="ts">05:24</span>我用的是 VS Code，所以我把我的配置导进来；如果你们没有的话，你们就直接下一步。这里不用改，下一步。这里就直接登录就好了。按这里就过来了，直接下一步。这里我们就直接成功了，你看这边模型都有了，这就说明我们安装成功了。</p>
+        <p><span class="ts">06:19</span>所以用这个方法的话就非常的简单，规则的话只加个目录就好了。我的教程就到这里，谢谢大家。</p>
+        <p style="margin-top:14px;color:#858c94;font-size:12.5px;">注：原视频无字幕，本稿由 faster-whisper <code>medium</code> 模型本地转写后人工校正专有名词。原始识别结果见 <code>transcript_medium.txt</code>。</p>
+      </div>
+    </details>
+  </div>
+
+  <footer>本笔记由本地转写生成，未使用任何账号凭证 · 教程内容版权归原作者所有</footer>
+
+</div>
+</body>
+</html>

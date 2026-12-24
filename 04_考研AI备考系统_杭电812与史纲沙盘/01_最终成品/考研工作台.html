@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考研工作台 · Kenneth</title>
+<style>
+  :root {
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --line: #e7eaf1;
+    --primary: #6366f1;
+    --primary-2: #8b5cf6;
+    --math: #6366f1;
+    --english: #0ea5e9;
+    --mechanics: #f59e0b;
+    --politics: #ef4444;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 60px; }
+
+  /* ---------- Header ---------- */
+  header {
+    background: linear-gradient(120deg, #4f46e5 0%, #7c3aed 55%, #a855f7 100%);
+    color: #fff;
+    padding: 22px 0 26px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(600px 200px at 80% -20%, rgba(255,255,255,.18), transparent 60%),
+                radial-gradient(500px 180px at 10% 120%, rgba(255,255,255,.12), transparent 60%);
+  }
+  .hwrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo {
+    width: 46px; height: 46px; border-radius: 13px;
+    background: rgba(255,255,255,.16);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 22px; letter-spacing: -1px;
+    backdrop-filter: blur(4px);
+  }
+  .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: .5px; }
+  .brand p { font-size: 12.5px; opacity: .85; margin-top: 2px; }
+  .hright { display: flex; align-items: center; gap: 10px; }
+  .hbtn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.25);
+    padding: 8px 14px; border-radius: 10px; font-size: 13px; cursor: pointer; transition: .15s;
+  }
+  .hbtn:hover { background: rgba(255,255,255,.24); }
+
+  /* ---------- Hero / countdown ---------- */
+  .hero { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 18px; margin-top: -8px; position: relative; z-index: 2; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+
+  .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 22px; }
+  .card h3 { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .5px; display: flex; align-items: center; gap: 7px; margin-bottom: 14px; }
+  .card h3 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+
+  .count-card { background: linear-gradient(135deg, #ffffff, #fafbff); border: 1px solid var(--line); }
+  .count-main { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .count-big { font-size: 64px; font-weight: 900; line-height: 1; color: var(--primary); letter-spacing: -2px; font-variant-numeric: tabular-nums; }
+  .count-big small { font-size: 18px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+  .count-meta { font-size: 13.5px; color: var(--muted); }
+  .count-meta b { color: var(--text); font-weight: 700; }
+  .count-meta .date-chip { display: inline-flex; align-items: center; gap: 4px; background: #eef2ff; color: #4f46e5; padding: 2px 8px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 4px; }
+  .count-sub { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .week-pill { background: #f1f5f9; border-radius: 8px; padding: 5px 11px; font-size: 12.5px; font-weight: 700; color: #334155; }
+  .phase-track { flex: 1; min-width: 220px; display: flex; gap: 5px; }
+  .phase { flex: 1; text-align: center; font-size: 11px; color: var(--muted); background: #f1f5f9; border-radius: 7px; padding: 5px 2px; transition: .2s; white-space: nowrap; }
+  .phase.on { background: linear-gradient(120deg, var(--primary), var(--primary-2)); color: #fff; font-weight: 700; }
+  .phase.done { background: #e7f6ef; color: #0f9d6f; font-weight: 600; }
+
+  .target-list { display: flex; flex-direction: column; gap: 9px; }
+  .target-row { display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
+  .t-sub { width: 8px; height: 8px; border-radius: 3px; flex: none; }
+  .t-name { flex: 1; color: #334155; font-weight: 600; }
+  .t-score { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .total-line { margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; align-items: baseline; justify-content: space-between; }
+  .total-line .lbl { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .total-line .val { font-size: 26px; font-weight: 900; color: var(--primary); }
+
+  .today-card .ring-row { display: flex; align-items: center; gap: 16px; }
+  .today-stats { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .stat { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #334155; }
+  .stat .ic { width: 22px; height: 22px; border-radius: 7px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .stat b { font-weight: 800; }
+
+  /* ---------- Section ---------- */
+  section { margin-top: 30px; }
+  .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+  .sec-head h2 { font-size: 19px; font-weight: 800; letter-spacing: .3px; display: flex; align-items: center; gap: 10px; }
+  .sec-head .sec-icon { width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; }
+  .sec-head .hint { font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- Tasks ---------- */
+  .subj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .subj-grid { grid-template-columns: 1fr; } }
+  .subj-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 18px 14px; border-top: 4px solid var(--sc); display: flex; flex-direction: column; }
+  .subj-head { display: flex; align-items: center; gap: 11px; margin-bottom: 6px; }
+  .subj-av { width: 34px; height: 34px; border-radius: 10px; background: var(--sc); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; flex: none; }
+  .subj-head .nm { font-size: 16px; font-weight: 800; }
+  .subj-head .pct { margin-left: auto; font-size: 12.5px; font-weight: 700; color: var(--sc); }
+  .bar { height: 7px; background: #eef0f6; border-radius: 99px; overflow: hidden; margin: 4px 0 12px; }
+  .bar > i { display: block; height: 100%; background: var(--sc); border-radius: 99px; transition: width .35s ease; }
+
+  .task-list { list-style: none; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .task { display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border-radius: 10px; cursor: pointer; transition: background .15s; }
+  .task:hover { background: #f7f8fc; }
+  .task .cb {
+    width: 20px; height: 20px; border-radius: 6px; border: 2px solid #cbd5e1; flex: none; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center; transition: .15s; color: #fff;
+  }
+  .task.done .cb { background: var(--sc); border-color: var(--sc); }
+  .task .txt { font-size: 14px; color: #334155; flex: 1; transition: .15s; }
+  .task.done .txt { color: #94a3b8; text-decoration: line-through; }
+  .task .del { border: none; background: none; color: #cbd5e1; cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 4px; border-radius: 6px; opacity: 0; transition: .15s; }
+  .task:hover .del { opacity: 1; }
+  .task .open { flex: none; margin-left: 2px; border: 1px solid #e2e8f0; background: #f8fafc; color: #475569; cursor: pointer; font-size: 12px; line-height: 1; padding: 3px 7px; border-radius: 6px; text-decoration: none; white-space: nowrap; transition: .15s; }
+  .task .open:hover { background: #eef2ff; color: #4f46e5; border-color: #c7d2fe; }
+  .task .del:hover { color: #ef4444; background: #fee2e2; }
+
+  .add-row { display: flex; gap: 8px; margin-top: 10px; }
+  .add-row input {
+    flex: 1; border: 1.5px dashed #d6dae4; border-radius: 10px; padding: 9px 12px; font-size: 13.5px;
+    outline: none; background: #fbfcfe; transition: .15s; font-family: inherit;
+  }
+  .add-row input:focus { border-color: var(--sc); background: #fff; }
+  .add-row button {
+    border: none; background: var(--sc); color: #fff; width: 38px; border-radius: 10px; cursor: pointer; font-size: 18px; transition: .15s; flex: none;
+  }
+  .add-row button:hover { filter: brightness(1.08); }
+
+  /* ---------- Chapters ---------- */
+  .ch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .ch-grid { grid-template-columns: 1fr; } }
+  .ch-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+  .ch-list { list-style: none; display: flex; flex-direction: column; }
+  .ch-item { display: flex; align-items: center; gap: 11px; padding: 9px 8px; border-radius: 9px; cursor: pointer; transition: background .15s; border-bottom: 1px solid #f2f4f8; }
+  .ch-item:last-child { border-bottom: none; }
+  .ch-item:hover { background: #f7f8fc; }
+  .ch-status { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 2px solid #cbd5e1; background: #fff; transition: .15s; }
+  .ch-item.s1 .ch-status { border-color: var(--amber); background: var(--amber); }
+  .ch-item.s2 .ch-status { border-color: var(--green); background: var(--green); }
+  .ch-item .ch-name { flex: 1; font-size: 13.5px; color: #334155; }
+  .ch-item.s2 .ch-name { color: #94a3b8; text-decoration: line-through; }
+  .ch-tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; flex: none; }
+  .ch-item.s0 .ch-tag { background: #f1f5f9; color: #64748b; }
+  .ch-item.s1 .ch-tag { background: #fef3c7; color: #b45309; }
+  .ch-item.s2 .ch-tag { background: #d1fae5; color: #047857; }
+  .ch-legend { display: flex; gap: 14px; margin-top: 12px; font-size: 11.5px; color: var(--muted); }
+
+  /* ---------- Toast ---------- */
+  #toast {
+    position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%) translateY(20px);
+    background: #1e293b; color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 13.5px;
+    opacity: 0; pointer-events: none; transition: .25s; z-index: 99; box-shadow: 0 10px 30px rgba(0,0,0,.2);
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  footer { text-align: center; margin-top: 46px; color: #a3adbd; font-size: 12px; }
+  .ring-svg { transform: rotate(-90deg); }
+  .ring-svg .bg { stroke: #eef0f6; }
+  .ring-svg .fg { stroke-linecap: round; transition: stroke-dashoffset .5s ease; }
+
+  html { scroll-behavior: smooth; }
+  body { scroll-padding-top: 62px; }
+
+  /* ---------- Nav ---------- */
+  #topNav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    display: flex; gap: 4px; padding: 9px 20px; overflow-x: auto;
+  }
+  #topNav a {
+    flex: none; text-decoration: none; color: #475569; font-size: 13.5px; font-weight: 600;
+    padding: 7px 14px; border-radius: 99px; transition: .15s; white-space: nowrap;
+  }
+  #topNav a:hover { background: #eef2ff; color: #4f46e5; }
+  #topNav a.active { background: var(--primary); color: #fff; }
+
+  /* ---------- 数学视频 ---------- */
+  .vid-group { margin-bottom: 16px; }
+  .vid-group:last-child { margin-bottom: 4px; }
+  .vid-group h4 { font-size: 14px; font-weight: 800; color: #334155; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  .vid-group h4 .gbar { width: 4px; height: 15px; border-radius: 3px; background: var(--primary); }
+  .vid-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 12px; }
+  .vid-card { background: #fbfcfe; border: 1px solid var(--line); border-radius: 13px; padding: 14px 15px; display: flex; flex-direction: column; gap: 7px; transition: .15s; }
+  .vid-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); background: #fff; }
+  .vid-t { font-size: 14.5px; font-weight: 800; }
+  .vid-meta { font-size: 12.5px; color: var(--muted); }
+  .vid-meta b { color: #4f46e5; font-weight: 700; }
+  .vid-note { font-size: 12px; color: #94a3b8; flex: 1; }
+  .vid-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; background: #fee2e2; color: #dc2626; text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 8px; transition: .15s; }
+  .vid-btn:hover { background: #fecaca; }
+
+  .custom-vid { margin-top: 18px; padding: 14px 16px; background: #fbfcfe; border: 1.5px dashed #d6dae4; border-radius: 13px; }
+  .cv-head { font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 10px; }
+  .cv-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .cv-item { display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
+  .cv-item a { color: #4f46e5; text-decoration: none; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cv-item a:hover { text-decoration: underline; }
+  .cv-del { border: none; background: none; color: #cbd5e1; cursor: pointer; font-size: 17px; line-height: 1; }
+  .cv-del:hover { color: #ef4444; }
+
+  /* ---------- 英语单词 ---------- */
+  .word-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .word-toolbar input { flex: 1; min-width: 200px; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 9px 14px; font-size: 14px; outline: none; font-family: inherit; }
+  .word-toolbar input:focus { border-color: var(--english); }
+  .toggle-btn { border: 1.5px solid #e2e8f0; background: #fff; color: #475569; font-size: 13px; font-weight: 600; padding: 9px 14px; border-radius: 10px; cursor: pointer; transition: .15s; white-space: nowrap; }
+  .toggle-btn.on { background: var(--english); border-color: var(--english); color: #fff; }
+  .word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .word-card { background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 13px 15px 12px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; transition: .15s; position: relative; }
+  .word-card:hover { border-color: var(--english); box-shadow: var(--shadow); }
+  .word-card.mastered { opacity: .45; }
+  .word-card.mastered .word-w { text-decoration: line-through; }
+  .word-w { font-size: 18px; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 8px; padding-right: 22px; }
+  .word-tag { font-size: 10px; font-weight: 800; color: #fff; background: #ef4444; padding: 2px 6px; border-radius: 5px; }
+  .word-ipa { font-size: 12px; color: #0ea5e9; }
+  .word-pos { font-size: 11px; color: #94a3b8; }
+  .word-m { font-size: 14px; color: #334155; font-weight: 600; }
+  .word-hook { font-size: 12px; color: #94a3b8; }
+  .word-m.hide, .word-hook.hide { opacity: 0; }
+  .word-check { position: absolute; top: 12px; right: 12px; width: 19px; height: 19px; border-radius: 6px; border: 2px solid #cbd5e1; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #fff; }
+  .word-card.mastered .word-check { background: var(--green); border-color: var(--green); }
+
+  /* ---------- 政治 ---------- */
+  .pol-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; align-items: start; }
+  @media (max-width: 860px) { .pol-grid { grid-template-columns: 1fr; } }
+  .k-list { display: flex; flex-direction: column; gap: 10px; }
+  .k-card { background: var(--card); border-radius: 12px; border: 1px solid var(--line); padding: 13px 15px; }
+  .k-cat { font-size: 11px; color: #ef4444; font-weight: 700; }
+  .k-title { font-size: 15px; font-weight: 800; margin: 2px 0 8px; }
+  .k-line { font-size: 13px; margin: 4px 0; line-height: 1.55; }
+  .k-line .lb { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 5px; margin-right: 5px; }
+  .lb.wrong { background: #fee2e2; color: #dc2626; }
+  .lb.right { background: #d1fae5; color: #047857; }
+  .k-line.wrongline { color: #94a3b8; text-decoration: line-through; }
+  .k-line.rightline { color: #166534; font-weight: 600; }
+
+  .q-list { display: flex; flex-direction: column; gap: 12px; }
+  .q-card { background: var(--card); border-radius: 12px; border: 1px solid var(--line); padding: 14px 16px; }
+  .q-text { font-size: 14.5px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 6px; }
+  .q-num { display: inline-flex; width: 22px; height: 22px; border-radius: 7px; background: #eef2ff; color: #4f46e5; font-size: 12px; font-weight: 800; align-items: center; justify-content: center; flex: none; margin-top: 1px; }
+  .q-opts { display: flex; flex-direction: column; gap: 7px; }
+  .opt { display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px; border-radius: 9px; border: 1.5px solid #e8ecf3; cursor: pointer; font-size: 13.5px; transition: .12s; }
+  .opt:hover { border-color: var(--primary); background: #f7f8fc; }
+  .opt .ol { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #cbd5e1; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex: none; color: #64748b; }
+  .opt.correct { border-color: var(--green); background: #ecfdf5; }
+  .opt.correct .ol { background: var(--green); border-color: var(--green); color: #fff; }
+  .opt.wrong { border-color: #ef4444; background: #fef2f2; }
+  .opt.wrong .ol { background: #ef4444; border-color: #ef4444; color: #fff; }
+  .q-ex { margin-top: 10px; padding: 9px 12px; background: #f0fdf4; border-radius: 8px; font-size: 12.5px; color: #166534; display: none; }
+  .q-ex.show { display: block; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="brand">
+      <div class="logo">研</div>
+      <div>
+        <h1>考研工作台</h1>
+        <p>杭州电子科技大学 · 机械工程 · Kenneth</p>
+      </div>
+    </div>
+    <div class="hright">
+      <button class="hbtn" id="btnImport" title="导入备份">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        导入
+      </button>
+      <button class="hbtn" id="btnExport" title="导出备份">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg>
+        导出
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav id="topNav">
+  <a href="#sec-countdown" class="active">倒计时</a>
+  <a href="#sec-tasks">当日任务</a>
+  <a href="#sec-chapters">章节进度</a>
+  <a href="#sec-videos">数学视频</a>
+  <a href="#sec-words">英语单词</a>
+  <a href="#sec-politics">政治考点</a>
+  <a href="#sec-sync">同步快照</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- ================= 倒计时 + 目标 + 今日概览 ================= -->
+  <div class="hero" id="sec-countdown">
+    <div class="card count-card">
+      <h3><span class="dot"></span>考研倒计时</h3>
+      <div class="count-main">
+        <div class="count-big" id="countDays">--<small>天</small></div>
+        <div class="count-meta">
+          <div>初试日期：<b id="countDate">2026-12-26</b> <span class="date-chip" id="btnDate">修改</span></div>
+          <div style="margin-top:4px" id="countWeekText">当前为第 -- 周</div>
+          <div style="margin-top:2px" id="countLeftText"></div>
+        </div>
+      </div>
+      <div class="count-sub">
+        <span class="week-pill" id="phasePill">阶段：--</span>
+        <div class="phase-track" id="phaseTrack"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:#f59e0b"></span>目标分数</h3>
+      <div class="target-list" id="targetList"></div>
+      <div class="total-line">
+        <span class="lbl">总分目标</span>
+        <span class="val">300<span style="font-size:14px;font-weight:700;color:#64748b">+</span></span>
+      </div>
+    </div>
+
+    <div class="card today-card">
+      <h3><span class="dot" style="background:#10b981"></span>今日概览</h3>
+      <div class="ring-row">
+        <svg class="ring-svg" width="84" height="84" viewBox="0 0 84 84">
+          <circle class="bg" cx="42" cy="42" r="36" fill="none" stroke-width="9"/>
+          <circle class="fg" id="todayRing" cx="42" cy="42" r="36" fill="none" stroke-width="9" stroke="#6366f1"
+                  stroke-dasharray="226.19" stroke-dashoffset="226.19"/>
+          <text x="42" y="46" text-anchor="middle" font-size="18" font-weight="800" fill="#1e293b" transform="rotate(90 42 42)" id="todayRingTxt">0%</text>
+        </svg>
+        <div class="today-stats">
+          <div class="stat"><span class="ic" style="background:#eef2ff;color:#4f46e5"><b id="stTodo">0</b></span>今日待办任务</div>
+          <div class="stat"><span class="ic" style="background:#e7f6ef;color:#0f9d6f"><b id="stDone">0</b></span>今日已完成</div>
+          <div class="stat"><span class="ic" style="background:#fff1f2;color:#e11d48"><b id="stStreak">0</b></span>连续打卡（天）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 当日任务模块 ================= -->
+  <section id="sec-tasks">
+    <div class="sec-head">
+      <h2><span class="sec-icon" style="background:#eef2ff">📝</span>当日任务 <span style="font-size:13px;font-weight:600;color:#64748b" id="todayLabel"></span></h2>
+      <span class="hint">点击任务前的方框勾选完成 · 每天自动刷新为新的一天</span>
+    </div>
+    <div class="subj-grid" id="taskGrid"></div>
+  </section>
+
+  <!-- ================= 章节进度模块 ================= -->
+  <section id="sec-chapters">
+    <div class="sec-head">
+      <h2><span class="sec-icon" style="background:#fef3c7">📚</span>章节进度</h2>
+      <span class="hint">点击章节切换状态：未开始 → 进行中 → 已完成</span>
+    </div>
+    <div class="ch-grid" id="chGrid"></div>
+  </section>
+
+  <!-- ================= 数学教学视频 ================= -->
+  <section id="sec-videos">
+    <div class="sec-head">
+      <h2><span class="sec-icon" style="background:#fee2e2">🎬</span>数学教学视频</h2>
+      <span class="hint">按章节推荐名师课程 · 点击「去B站观看」在新标签打开搜索</span>
+    </div>
+    <div class="card">
+      <div id="videoList"></div>
+      <div class="custom-vid">
+        <div class="cv-head">🎯 我的视频收藏（可添加你收藏的 B 站 / 慕课视频链接）</div>
+        <ul class="cv-list" id="cvList"></ul>
+        <div class="add-row">
+          <input type="text" id="cvTitle" placeholder="标题，如：李永乐 特征值精讲">
+          <input type="text" id="cvUrl" placeholder="视频链接 https://..." style="flex:2">
+          <button id="btnAddVideo" style="width:auto;padding:0 16px;background:var(--primary)">添加</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 英语背诵单词 ================= -->
+  <section id="sec-words">
+    <div class="sec-head">
+      <h2><span class="sec-icon" style="background:#e0f2fe">🔤</span>英语背诵单词 <span style="font-size:13px;font-weight:600;color:#64748b" id="wordCount"></span></h2>
+      <span class="hint">点击单词卡标记「已掌握」· 可开启自测模式隐藏释义</span>
+    </div>
+    <div id="dailyWordRange" style="font-size:13px;color:#0ea5e9;font-weight:600;margin-bottom:8px"></div>
+    <div class="word-toolbar">
+      <input type="text" id="wordSearch" placeholder="搜索单词或释义…">
+      <button class="toggle-btn" id="btnQuizMode">👁 自测模式</button>
+    </div>
+    <div class="word-grid" id="wordGrid"></div>
+  </section>
+
+  <!-- ================= 政治知识点 + 题库 ================= -->
+  <section id="sec-politics">
+    <div class="sec-head">
+      <h2><span class="sec-icon" style="background:#ffe4e6">🛡️</span>政治 · 知识点 &amp; 题库</h2>
+      <span class="hint">易混考点「正反两面」对照 · 选择题为 AI 依考纲生成，非押题</span>
+    </div>
+    <div class="pol-grid">
+      <div>
+        <h3 style="font-size:14px;font-weight:800;color:#334155;margin:0 0 12px">📌 核心易混考点</h3>
+        <div class="k-list" id="kList"></div>
+      </div>
+      <div>
+        <h3 style="font-size:14px;font-weight:800;color:#334155;margin:0 0 12px">📝 选择题（点击选项作答）</h3>
+        <div class="q-list" id="qList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 同步与项目快照 ================= -->
+  <section id="sec-sync">
+    <div class="sec-head">
+      <h2><span class="sec-icon" style="background:#dcfce7">☁️</span>同步 &amp; 考研计划快照</h2>
+      <span class="hint" id="syncHint">与桌面组件共享「考研工作台数据.json」· 与考研计划项目错题本联动</span>
+    </div>
+    <div class="card">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
+        <button class="hbtn" id="btnSyncRead" style="background:#4f46e5;color:#fff;border:none">📥 读取共享数据</button>
+        <button class="hbtn" id="btnSyncWrite" style="background:#059669;color:#fff;border:none">📤 写入共享数据</button>
+        <span style="font-size:12px;color:#64748b" id="syncStatus">未同步</span>
+      </div>
+      <div style="font-size:12px;color:#64748b;margin-bottom:8px;line-height:1.7">
+        📄 共享文件：<code>考研计划/考研工作台数据.json</code>（组件里点的勾会**自动**写入该文件；工作台点「读取」即可拿到组件数据，点「写入」把工作台改动同步给组件）
+      </div>
+      <div id="snapshotPanel"></div>
+    </div>
+  </section>
+
+  <footer>数据保存在浏览器本地（localStorage）· 可随时「导出」备份 JSON，换设备「导入」即可同步 · 加油，上岸！</footer>
+</div>
+
+<div id="toast"></div>
+<input type="file" id="fileInput" accept="application/json" style="display:none">
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ 配置 ============ */
+  var START_DATE = "2026-08-25";            // 计划起点（第 1 周）
+  var EXAM_DATE_DEFAULT = "2026-12-19";     // 默认初试日期（可修改）
+  var TOTAL_WEEKS = 17;
+
+  var SUBJECTS = [
+    { id:"math",      name:"数学一",   short:"数", color:"#6366f1", target:"80–90",  tips:"高数 60% + 线代 20% + 概率 20%" },
+    { id:"english",   name:"英语一",   short:"英", color:"#0ea5e9", target:"45–50",  tips:"词汇 + 长难句是当前短板" },
+    { id:"mechanics", name:"机械原理", short:"机", color:"#f59e0b", target:"90–100", tips:"专业课，从教材一轮系统过" },
+    { id:"politics",  name:"政治",     short:"政", color:"#ef4444", target:"65–70",  tips:"先抓马原，选择题拉分" }
+  ];
+
+  var CHAPTERS = {
+    math: [
+      { name:"函数、极限与连续", s:1 },
+      { name:"一元函数微分学", s:1 },
+      { name:"一元函数积分学", s:0 },
+      { name:"微分方程", s:0 },
+      { name:"多元函数微分学", s:0 },
+      { name:"多元函数积分学", s:0 },
+      { name:"无穷级数", s:0 },
+      { name:"空间解析几何与向量代数", s:0 },
+      { name:"线性代数", s:1 },
+      { name:"概率论与数理统计", s:0 }
+    ],
+    english: [
+      { name:"考研核心词汇", s:1 },
+      { name:"长难句与语法", s:1 },
+      { name:"阅读理解", s:0 },
+      { name:"完形填空", s:0 },
+      { name:"新题型", s:0 },
+      { name:"翻译", s:0 },
+      { name:"写作（大小作文）", s:0 }
+    ],
+    mechanics: [
+      { name:"机构的结构分析", s:1 },
+      { name:"平面机构的运动分析", s:0 },
+      { name:"平面连杆机构", s:1 },
+      { name:"凸轮机构", s:0 },
+      { name:"齿轮机构", s:1 },
+      { name:"轮系", s:0 },
+      { name:"其他常用机构", s:0 },
+      { name:"机械的平衡", s:0 },
+      { name:"机械的运转及速度波动的调节", s:0 }
+    ],
+    politics: [
+      { name:"马克思主义基本原理", s:1 },
+      { name:"毛泽东思想与中特理论", s:0 },
+      { name:"习近平新时代中国特色社会主义思想概论", s:0 },
+      { name:"中国近现代史纲要", s:0 },
+      { name:"思想道德与法治", s:0 },
+      { name:"形势与政策", s:0 }
+    ]
+  };
+
+  var DEFAULT_TASKS = {
+    math: [
+      { text:"【高数·第09讲/24】导数应用：看课 50min（1.5×速）+ 5 题闭卷做题 60min（可翻速查表，标页码）→ 发我批改", done:false },
+      { text:"【线代】李永乐 第三章 向量（推进中，Kenneth 自定节奏，不催）", done:false },
+      { text:"【高数·以做代记】公式只查不背；旧错题第1–10条搁置，等24讲全过完进真题阶段统一复盘", done:true }
+    ],
+    english: [
+      { text:"循环生词：undermine / scrutinize / deteriorate / counterpart", done:false },
+      { text:"长难句：定位主干（主谓宾）练习", done:false },
+      { text:"新背单词 30 个", done:false }
+    ],
+    mechanics: [
+      { text:"默写自由度公式 F=3n−2P_L−P_H", done:false },
+      { text:"齿轮公式 d=mz、p=πm、d_a=m(z+2)", done:false },
+      { text:"复述曲柄存在条件（杆长 + 机架判定）", done:false }
+    ],
+    politics: [
+      { text:"复测考点：实践是认识的基础（实践第一）", done:false },
+      { text:"通读马原 · 认识论一章", done:false }
+    ]
+  };
+
+  var PHASES = [
+    { name:"基础收尾", end:4 },
+    { name:"强化", end:10 },
+    { name:"真题模拟", end:15 },
+    { name:"考前保温", end:17 }
+  ];
+
+  /* ============ 数学教学视频 ============ */
+  var VIDEO_TOPICS = [
+    { group:"高等数学", items:[
+      { t:"函数、极限与连续", teacher:"汤家凤 / 宋浩", kw:"考研数学 极限与连续 汤家凤", note:"吃透等价无穷小、洛必达、泰勒展开" },
+      { t:"一元微分学", teacher:"汤家凤 / 张宇", kw:"考研数学 导数 微分 张宇", note:"导数定义、中值定理、求导应用" },
+      { t:"一元积分学", teacher:"汤家凤", kw:"考研数学 定积分 不定积分 汤家凤", note:"牛莱公式、换元分部积分是重点" },
+      { t:"微分方程", teacher:"张宇", kw:"考研数学 微分方程 张宇", note:"一阶、二阶常系数齐次/非齐次" }
+    ]},
+    { group:"线性代数", items:[
+      { t:"行列式 / 矩阵", teacher:"李永乐", kw:"考研线代 行列式 矩阵 李永乐", note:"李永乐线代公认最强，建议从头跟" },
+      { t:"向量组 / 线性方程组", teacher:"李永乐", kw:"考研线代 线性方程组 李永乐", note:"秩、基础解系、解的结构" },
+      { t:"特征值 / 二次型", teacher:"李永乐", kw:"考研线代 特征值 二次型 李永乐", note:"相似对角化、正定二次型" }
+    ]},
+    { group:"概率论与数理统计", items:[
+      { t:"随机事件与概率", teacher:"方浩 / 余丙森", kw:"考研概率论 方浩 基础", note:"古典概型、条件概率、全概率与贝叶斯" },
+      { t:"随机变量及分布", teacher:"方浩", kw:"考研概率论 分布 期望 方差", note:"分布函数、数字特征、大数定律" }
+    ]}
+  ];
+
+  /* ============ 英语高频单词（含错题本单词） ============ */
+  var WORDS = [
+    { w:"undermine", ipa:"ˌʌndəˈmaɪn", pos:"v.", m:"削弱；暗中破坏", hook:"under+mine(挖)→从下面挖→削弱", tag:"错题本" },
+    { w:"scrutinize", ipa:"ˈskruːtənaɪz", pos:"v.", m:"仔细检查；审视", hook:"scrut(细看)+ize", tag:"错题本" },
+    { w:"deteriorate", ipa:"dɪˈtɪəriəreɪt", pos:"v.", m:"恶化；变坏", hook:"反义 improve", tag:"错题本" },
+    { w:"counterpart", ipa:"ˈkaʊntəpɑːt", pos:"n.", m:"对应的人/物", hook:"counter(相对)+part", tag:"错题本" },
+    { w:"plausible", ipa:"ˈplɔːzəbl", pos:"adj.", m:"貌似合理的", hook:"已答对，注意拼写" },
+    { w:"abundant", ipa:"əˈbʌndənt", pos:"adj.", m:"丰富的，充裕的", hook:"a+bund(大量)+ant" },
+    { w:"ambiguous", ipa:"æmˈbɪɡjuəs", pos:"adj.", m:"模棱两可的", hook:"ambi(两边)+guous→两边都行" },
+    { w:"anticipate", ipa:"ænˈtɪsɪpeɪt", pos:"v.", m:"预期，预料", hook:"anti(前)+cip(拿)→提前拿" },
+    { w:"apparent", ipa:"əˈpærənt", pos:"adj.", m:"明显的；表面上的", hook:"ap+par(出现)+ent" },
+    { w:"arbitrary", ipa:"ˈɑːbɪtrəri", pos:"adj.", m:"任意的；专断的", hook:"arbit(判断)→随自己判断" },
+    { w:"assess", ipa:"əˈses", pos:"v.", m:"评估；估价", hook:"assess the value 评估价值" },
+    { w:"attribute", ipa:"əˈtrɪbjuːt", pos:"v./n.", m:"归因于；属性", hook:"attribute A to B 把A归于B" },
+    { w:"bias", ipa:"ˈbaɪəs", pos:"n.", m:"偏见；偏向", hook:"be biased against 对…有偏见" },
+    { w:"capacity", ipa:"kəˈpæsəti", pos:"n.", m:"能力；容量", hook:"cap(拿)+acity→能拿多少" },
+    { w:"coincide", ipa:"ˌkəʊɪnˈsaɪd", pos:"v.", m:"同时发生；一致", hook:"co+incid(落)→一起落下" },
+    { w:"compensate", ipa:"ˈkɒmpenseɪt", pos:"v.", m:"补偿，弥补", hook:"compensate for 补偿…" },
+    { w:"comply", ipa:"kəmˈplaɪ", pos:"v.", m:"遵从，服从", hook:"comply with 遵守" },
+    { w:"comprehensive", ipa:"ˌkɒmprɪˈhensɪv", pos:"adj.", m:"全面的，综合的", hook:"com+prehens(抓)+ive→全抓住" },
+    { w:"comprise", ipa:"kəmˈpraɪz", pos:"v.", m:"包含，构成", hook:"be comprised of 由…组成" },
+    { w:"conceive", ipa:"kənˈsiːv", pos:"v.", m:"构想，设想", hook:"con+ceive(拿)→心中拿到想法" },
+    { w:"confine", ipa:"kənˈfaɪn", pos:"v.", m:"限制，局限", hook:"con+fin(边界)→划边界" },
+    { w:"conform", ipa:"kənˈfɔːm", pos:"v.", m:"遵从，符合", hook:"con+form(形状)→同形→一致" },
+    { w:"constitute", ipa:"ˈkɒnstɪtjuːt", pos:"v.", m:"构成，组成", hook:"con+stitut(建立)" },
+    { w:"constrain", ipa:"kənˈstreɪn", pos:"v.", m:"约束，限制", hook:"con+strain(拉紧)" },
+    { w:"contradict", ipa:"ˌkɒntrəˈdɪkt", pos:"v.", m:"反驳；与…矛盾", hook:"contra(反)+dict(说)→反着说" },
+    { w:"controversy", ipa:"ˈkɒntrəvɜːsi", pos:"n.", m:"争议，争论", hook:"contro(反)+vers(转)" },
+    { w:"convey", ipa:"kənˈveɪ", pos:"v.", m:"传达，表达", hook:"convey ideas 表达观点" },
+    { w:"crucial", ipa:"ˈkruːʃl", pos:"adj.", m:"关键的，至关重要的", hook:"cruc(十字)→十字路口→关键" },
+    { w:"cultivate", ipa:"ˈkʌltɪveɪt", pos:"v.", m:"培养；耕作", hook:"cult(耕作)+ivate" },
+    { w:"deduce", ipa:"dɪˈdjuːs", pos:"v.", m:"推断，演绎", hook:"de+duc(引导)→引导出结论" },
+    { w:"demonstrate", ipa:"ˈdemənstreɪt", pos:"v.", m:"证明；演示", hook:"de+monstr(展示)+ate" },
+    { w:"denote", ipa:"dɪˈnəʊt", pos:"v.", m:"表示，意味着", hook:"de+not(标记)" },
+    { w:"derive", ipa:"dɪˈraɪv", pos:"v.", m:"源自；获得", hook:"derive from 来源于" },
+    { w:"diminish", ipa:"dɪˈmɪnɪʃ", pos:"v.", m:"减少，缩小", hook:"di+min(小)+ish" },
+    { w:"distinguish", ipa:"dɪˈstɪŋɡwɪʃ", pos:"v.", m:"区分，辨别", hook:"distinguish A from B" },
+    { w:"distribute", ipa:"dɪˈstrɪbjuːt", pos:"v.", m:"分配，分布", hook:"dis+tribut(给)+e→分给" },
+    { w:"diverse", ipa:"daɪˈvɜːs", pos:"adj.", m:"多样的，不同的", hook:"di+vers(转)→转向各方" },
+    { w:"dominate", ipa:"ˈdɒmɪneɪt", pos:"v.", m:"支配，主导", hook:"domin(主人)+ate" },
+    { w:"eliminate", ipa:"ɪˈlɪmɪneɪt", pos:"v.", m:"消除，排除", hook:"e+limin(门槛)+ate→踢出门槛" },
+    { w:"emerge", ipa:"ɪˈmɜːdʒ", pos:"v.", m:"出现，浮现", hook:"e+merg(沉)→从沉中浮出" },
+    { w:"enhance", ipa:"ɪnˈhɑːns", pos:"v.", m:"增强，提高", hook:"en+hance(高)→变高" },
+    { w:"ensure", ipa:"ɪnˈʃʊə", pos:"v.", m:"确保，保证", hook:"en+sure(确定)" },
+    { w:"equivalent", ipa:"ɪˈkwɪvələnt", pos:"adj./n.", m:"等价的；等价物", hook:"equi(等)+val(值)+ent" },
+    { w:"evaluate", ipa:"ɪˈvæljueɪt", pos:"v.", m:"评估，评价", hook:"e+valu(值)+ate→估值" },
+    { w:"exceed", ipa:"ɪkˈsiːd", pos:"v.", m:"超过，超出", hook:"ex+ceed(走)→走出范围" },
+    { w:"facilitate", ipa:"fəˈsɪlɪteɪt", pos:"v.", m:"促进，使便利", hook:"facil(易)+itate→使变易" },
+    { w:"fluctuate", ipa:"ˈflʌktʃueɪt", pos:"v.", m:"波动，起伏", hook:"fluct(流)+uate→流动不定" },
+    { w:"framework", ipa:"ˈfreɪmwɜːk", pos:"n.", m:"框架，结构", hook:"frame(框架)+work" },
+    { w:"fundamental", ipa:"ˌfʌndəˈmentl", pos:"adj.", m:"基本的，根本的", hook:"fund(基础)+amental" },
+    { w:"hypothesis", ipa:"haɪˈpɒθəsɪs", pos:"n.", m:"假设，假说", hook:"hypo(下)+thesis(放置)→放下前提" }
+  ];
+
+  /* ============ 政治易混考点 ============ */
+  var KNOWLEDGE = [
+    { cat:"马原 · 认识论", k:"实践与认识", wrong:"认识是实践的基础", right:"实践是认识的基础（来源/动力/检验标准/目的），认识反作用于实践，实践第一" },
+    { cat:"马原 · 唯物论", k:"物质与意识", wrong:"意识决定物质", right:"物质决定意识，意识是物质的反映；意识具有能动反作用" },
+    { cat:"马原 · 辩证法", k:"矛盾普遍性与特殊性", wrong:"普遍性等于特殊性", right:"普遍性寓于特殊性之中（共性寓于个性），特殊性包含普遍性" },
+    { cat:"马原 · 辩证法", k:"主要矛盾与次要矛盾", wrong:"次要矛盾不重要", right:"主要矛盾起决定作用，要抓主要矛盾、统筹兼顾次要矛盾" },
+    { cat:"马原 · 辩证法", k:"量变与质变", wrong:"量变必然立即引起质变", right:"量变是质变的必要准备，质变是量变的必然结果" },
+    { cat:"马原 · 辩证法", k:"否定之否定", wrong:"辩证否定 = 全盘否定", right:"辩证否定是事物自身的否定，实质是「扬弃」（既克服又保留）" },
+    { cat:"马原 · 认识论", k:"认识的两次飞跃", wrong:"第二次飞跃是感性到理性", right:"第一次：实践→认识（感性到理性）；第二次：认识→实践（更重要）" },
+    { cat:"马原 · 历史观", k:"社会存在与社会意识", wrong:"社会意识决定社会存在", right:"社会存在决定社会意识，社会意识具有相对独立性并反作用" },
+    { cat:"马原 · 历史观", k:"生产力与生产关系", wrong:"生产关系决定生产力", right:"生产力决定生产关系，生产关系反作用于生产力" },
+    { cat:"马原 · 真理观", k:"真理", wrong:"真理是主观的", right:"真理是客观的、具体的、有条件的；实践是检验真理的唯一标准" }
+  ];
+
+  /* ============ 政治选择题（AI 依考纲生成，非押题） ============ */
+  var QUIZ = [
+    { q:"认识的第一次飞跃是指（ ）", opts:["从感性认识到理性认识","从理性认识到实践","从实践到实践","从认识到认识"], a:0, ex:"第一次飞跃：实践→认识，即感性认识上升到理性认识；第二次飞跃是认识到实践。" },
+    { q:"辩证否定的实质是（ ）", opts:["全盘否定","全盘肯定","扬弃","简单循环"], a:2, ex:"辩证否定是事物自身的否定，实质是「扬弃」——既克服又保留。" },
+    { q:"事物发展的根本动力是（ ）", opts:["外部矛盾","内部矛盾","量变","质变"], a:1, ex:"矛盾（内部矛盾）是事物发展的根本动力和源泉。" },
+    { q:"关于量变与质变，正确的是（ ）", opts:["量变是质变的必然结果","质变是量变的必要准备","量变是质变的必要准备，质变是量变的必然结果","二者无关系"], a:2, ex:"量变是质变的必要准备，质变是量变的必然结果。" },
+    { q:"社会历史观的基本问题是（ ）", opts:["物质与意识","社会存在与社会意识","生产力与生产关系","经济基础与上层建筑"], a:1, ex:"社会历史观的基本问题是社会存在与社会意识的关系问题。" },
+    { q:"生产力中最活跃的因素是（ ）", opts:["劳动资料","劳动对象","劳动者","科学技术"], a:2, ex:"劳动者是生产力中最活跃的因素（科学技术是第一生产力，但最活跃因素是劳动者）。" },
+    { q:"真理是（ ）", opts:["主观的","客观的","一成不变的","不可知的"], a:1, ex:"真理是客观的，同时是具体的、有条件的；实践是检验真理的唯一标准。" },
+    { q:"矛盾的两个基本属性是（ ）", opts:["同一性和斗争性","普遍性和特殊性","主要和次要","绝对和相对"], a:0, ex:"矛盾的两种基本属性是同一性和斗争性。" },
+    { q:"马克思主义中国化时代化的最新成果是（ ）", opts:["邓小平理论","“三个代表”重要思想","科学发展观","习近平新时代中国特色社会主义思想"], a:3, ex:"习近平新时代中国特色社会主义思想是马克思主义中国化时代化的最新成果。" },
+    { q:"新时代我国社会主要矛盾是（ ）", opts:["人民日益增长的物质文化需要同落后的社会生产之间的矛盾","人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾","生产力与生产关系的矛盾","经济基础与上层建筑的矛盾"], a:1, ex:"新时代主要矛盾：人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾。" },
+    { q:"实践是检验真理的（ ）", opts:["唯一标准","主要标准","来源之一","目的之一"], a:0, ex:"实践是检验真理的唯一标准。" },
+    { q:"意识的本质是（ ）", opts:["人脑的分泌物","客观存在的主观映象","独立于物质的实体","与物质无关的精神"], a:1, ex:"意识是人脑的机能，是客观存在的主观映象。" }
+  ];
+
+  /* ============ 状态 ============ */
+  var KEY = "kyWorkbench.v1";
+  var state = load();
+  var today = todayStr();
+
+  function defaultState(){
+    var chapters = {};
+    SUBJECTS.forEach(function(sub){
+      chapters[sub.id] = CHAPTERS[sub.id].map(function(c){ return c.s; });
+    });
+    var tasks = {};
+    SUBJECTS.forEach(function(sub){
+      tasks[sub.id] = (DEFAULT_TASKS[sub.id] || []).map(function(t, i){
+        return { id: sub.id + "-" + Date.now() + "-" + i, text: t.text, done: t.done };
+      });
+    });
+    return {
+      examDate: EXAM_DATE_DEFAULT,
+      chapters: chapters,
+      tasks: tasks,
+      lastDate: today,
+      history: {},
+      wordsMastered: {},
+      dailyWords: [],
+      dailyRange: "",
+      dailyMastered: {},
+      quiz: {},
+      videos: [],
+      widgetQuiz: null,
+      project: null,
+      lastSharedRead: ""
+    };
+  }
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        // 合并默认，防止结构升级缺字段
+        var d = defaultState();
+        s.examDate = s.examDate || d.examDate;
+        s.chapters = s.chapters || d.chapters;
+        s.tasks = s.tasks || d.tasks;
+        s.lastDate = s.lastDate || d.lastDate;
+        s.history = s.history || {};
+        s.wordsMastered = s.wordsMastered || {};
+        s.dailyWords = Array.isArray(s.dailyWords) ? s.dailyWords : [];
+        s.dailyRange = s.dailyRange || "";
+        s.dailyMastered = s.dailyMastered || {};
+        s.quiz = s.quiz || {};
+        s.videos = s.videos || [];
+        s.widgetQuiz = (typeof s.widgetQuiz === "number") ? s.widgetQuiz : null;
+        s.project = s.project || null;
+        s.lastSharedRead = s.lastSharedRead || "";
+        return s;
+      }
+    } catch(e){}
+    return defaultState();
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+  /* ============ 工具 ============ */
+  function todayStr(){
+    var d = new Date();
+    var m = ("0"+(d.getMonth()+1)).slice(-2);
+    var day = ("0"+d.getDate()).slice(-2);
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+  function parseDate(s){ var p = s.split("-"); return new Date(p[0], p[1]-1, p[2]); }
+  function daysBetween(a, b){ return Math.round((b - a) / 86400000); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  /* ============ 每日刷新 ============ */
+  function maybeNewDay(){
+    if (state.lastDate === today) return;
+    // 归档昨日完成数
+    var done = countAllDone();
+    state.history[state.lastDate] = done;
+    // 重置今日任务
+    SUBJECTS.forEach(function(sub){
+      (state.tasks[sub.id] || []).forEach(function(t){ t.done = false; });
+    });
+    state.lastDate = today;
+    save();
+  }
+
+  function countAllDone(){
+    var n = 0;
+    SUBJECTS.forEach(function(sub){
+      (state.tasks[sub.id] || []).forEach(function(t){ if (t.done) n++; });
+    });
+    return n;
+  }
+
+  function calcStreak(){
+    var streak = 0;
+    var d = parseDate(today);
+    // 今天还没完成任何任务时，从昨天开始算
+    if (!(state.history[today] > 0)) d.setDate(d.getDate() - 1);
+    while (true) {
+      var k = fmt(d);
+      if ((state.history[k] || 0) > 0) { streak++; d.setDate(d.getDate() - 1); }
+      else break;
+    }
+    return streak;
+  }
+  function fmt(d){ var m=("0"+(d.getMonth()+1)).slice(-2), day=("0"+d.getDate()).slice(-2); return d.getFullYear()+"-"+m+"-"+day; }
+
+  /* ============ 倒计时渲染 ============ */
+  function renderCountdown(){
+    var start = parseDate(START_DATE);
+    var exam = parseDate(state.examDate);
+    var now0 = parseDate(today);
+    var days = daysBetween(now0, exam);
+    var week = Math.max(1, Math.min(TOTAL_WEEKS, Math.floor(daysBetween(start, now0) / 7) + 1));
+
+    document.getElementById("countDays").innerHTML = (days >= 0 ? days : 0) + "<small>天</small>";
+    document.getElementById("countDate").textContent = state.examDate;
+    document.getElementById("countWeekText").textContent = "当前为第 " + week + " 周 / 共 " + TOTAL_WEEKS + " 周";
+    var leftWeeks = Math.max(0, Math.ceil(days / 7));
+    document.getElementById("countLeftText").textContent = "剩余约 " + leftWeeks + " 周 · " + days + " 天";
+
+    // 阶段
+    var phaseIdx = 0;
+    for (var i=0;i<PHASES.length;i++){ if (week <= PHASES[i].end) { phaseIdx = i; break; } }
+    document.getElementById("phasePill").textContent = "阶段：" + PHASES[phaseIdx].name;
+
+    var track = document.getElementById("phaseTrack");
+    track.innerHTML = "";
+    PHASES.forEach(function(p, idx){
+      var cls = idx === phaseIdx ? "phase on" : (idx < phaseIdx ? "phase done" : "phase");
+      var el = document.createElement("div");
+      el.className = cls;
+      el.textContent = p.name;
+      track.appendChild(el);
+    });
+  }
+
+  /* ============ 目标分数 ============ */
+  function renderTargets(){
+    var list = document.getElementById("targetList");
+    list.innerHTML = "";
+    SUBJECTS.forEach(function(sub){
+      var row = document.createElement("div");
+      row.className = "target-row";
+      row.innerHTML = '<span class="t-sub" style="background:'+sub.color+'"></span>' +
+                      '<span class="t-name">'+esc(sub.name)+'</span>' +
+                      '<span class="t-score" style="color:'+sub.color+'">'+esc(sub.target)+'</span>';
+      list.appendChild(row);
+    });
+  }
+
+  /* ============ 今日概览 ============ */
+  function renderOverview(){
+    var total = 0, done = 0;
+    SUBJECTS.forEach(function(sub){
+      (state.tasks[sub.id]||[]).forEach(function(t){ total++; if(t.done) done++; });
+    });
+    document.getElementById("stTodo").textContent = total;
+    document.getElementById("stDone").textContent = done;
+    document.getElementById("stStreak").textContent = calcStreak();
+
+    var pct = total ? Math.round(done / total * 100) : 0;
+    var C = 226.19;
+    document.getElementById("todayRing").style.strokeDashoffset = C - (C * pct / 100);
+    document.getElementById("todayRingTxt").textContent = pct + "%";
+  }
+
+  /* ============ 当日任务渲染 ============ */
+  function renderTasks(){
+    var d = parseDate(today);
+    var wd = "日一二三四五六"[d.getDay()];
+    document.getElementById("todayLabel").textContent = "（" + (d.getMonth()+1) + "月" + d.getDate() + "日 · 周" + wd + "）";
+
+    var grid = document.getElementById("taskGrid");
+    grid.innerHTML = "";
+    SUBJECTS.forEach(function(sub){
+      var tasks = state.tasks[sub.id] || [];
+      var done = tasks.filter(function(t){ return t.done; }).length;
+      var pct = tasks.length ? Math.round(done / tasks.length * 100) : 0;
+
+      var card = document.createElement("div");
+      card.className = "subj-card";
+      card.style.setProperty("--sc", sub.color);
+      card.setAttribute("data-sub", sub.id);
+
+      var h = '<div class="subj-head">' +
+                '<div class="subj-av">'+sub.short+'</div>' +
+                '<div class="nm">'+esc(sub.name)+'</div>' +
+                '<div class="pct">'+done+'/'+tasks.length+' · '+pct+'%</div>' +
+              '</div>' +
+              '<div class="bar"><i style="width:'+pct+'%"></i></div>' +
+              '<ul class="task-list">';
+      var items = "";
+      tasks.forEach(function(t){
+        var linkBtn = t.link ? '<a class="open" href="'+esc(t.link)+'" target="_blank" title="打开当日资料">📂 资料</a>' : '';
+        items += '<li class="task'+(t.done?' done':'')+'" data-id="'+t.id+'">' +
+                   '<span class="cb">'+(t.done?'✓':'')+'</span>' +
+                   '<span class="txt">'+esc(t.text)+'</span>' +
+                   linkBtn +
+                   '<button class="del" data-del="'+t.id+'" title="删除">×</button>' +
+                 '</li>';
+      });
+      h += (items || '<li style="color:#94a3b8;font-size:13px;padding:8px 10px">今天暂无任务，点击下方添加</li>');
+      h += '</ul>' +
+           '<div class="add-row">' +
+             '<input type="text" placeholder="添加 '+sub.name+' 任务，回车确认" data-add-input="'+sub.id+'">' +
+             '<button data-add="'+sub.id+'" title="添加">+</button>' +
+           '</div>';
+      card.innerHTML = h;
+      grid.appendChild(card);
+    });
+  }
+
+  /* ============ 章节进度渲染 ============ */
+  function renderChapters(){
+    var grid = document.getElementById("chGrid");
+    grid.innerHTML = "";
+    SUBJECTS.forEach(function(sub){
+      var arr = state.chapters[sub.id] || [];
+      var names = CHAPTERS[sub.id].map(function(c){ return c.name; });
+      var done = arr.filter(function(s){ return s===2; }).length;
+      var progress = arr.filter(function(s){ return s>0; }).length;
+      var pct = names.length ? Math.round(progress / names.length * 100) : 0;
+
+      var card = document.createElement("div");
+      card.className = "ch-card";
+      card.style.setProperty("--sc", sub.color);
+
+      var h = '<div class="subj-head">' +
+                '<div class="subj-av" style="background:'+sub.color+'">'+sub.short+'</div>' +
+                '<div class="nm">'+esc(sub.name)+'</div>' +
+                '<div class="pct" style="color:'+sub.color+'">'+pct+'%</div>' +
+              '</div>' +
+              '<div class="bar"><i style="width:'+pct+'%;background:'+sub.color+'"></i></div>' +
+              '<div style="font-size:11.5px;color:#94a3b8;margin:0 0 4px">'+esc(sub.tips)+' · 已完成 '+done+'/'+names.length+' 章</div>' +
+              '<ul class="ch-list">';
+      names.forEach(function(nm, i){
+        var s = arr[i] || 0;
+        var tag = s===0 ? "未开始" : (s===1 ? "进行中" : "已完成");
+        h += '<li class="ch-item s'+s+'" data-sub="'+sub.id+'" data-idx="'+i+'">' +
+               '<span class="ch-status"></span>' +
+               '<span class="ch-name">'+esc(nm)+'</span>' +
+               '<span class="ch-tag">'+tag+'</span>' +
+             '</li>';
+      });
+      h += '</ul><div class="ch-legend"><span>● 未开始</span><span style="color:#b45309">● 进行中</span><span style="color:#047857">● 已完成</span></div>';
+      card.innerHTML = h;
+      grid.appendChild(card);
+    });
+  }
+
+  /* ============ 事件 ============ */
+  document.addEventListener("click", function(e){
+    // 删除任务（须先于勾选判断，因删除按钮位于任务项内部）
+    if (e.target.closest("[data-del]")) {
+      var did = e.target.closest("[data-del]").dataset.del;
+      SUBJECTS.forEach(function(sub){
+        var arr = state.tasks[sub.id] || [];
+        var idx = arr.findIndex(function(x){ return x.id === did; });
+        if (idx >= 0) arr.splice(idx, 1);
+      });
+      save(); renderTasks(); renderOverview();
+      return;
+    }
+    // 任务勾选
+    var t = e.target.closest(".task");
+    if (t && t.dataset.id) {
+      var id = t.dataset.id;
+      var found = findTask(id);
+      if (found) {
+        found.t.done = !found.t.done;
+        save();
+        // 实时更新今日历史，保证连续打卡即时准确
+        state.history[today] = countAllDone();
+        save();
+        renderTasks(); renderOverview();
+      }
+      return;
+    }
+    // 添加任务
+    if (e.target.closest("[data-add]")) {
+      var sid = e.target.closest("[data-add]").dataset.add;
+      addTask(sid);
+      return;
+    }
+    // 章节切换
+    var ch = e.target.closest(".ch-item");
+    if (ch && ch.dataset.idx !== undefined) {
+      var sub = ch.dataset.sub, idx = parseInt(ch.dataset.idx, 10);
+      var arr = state.chapters[sub] || [];
+      arr[idx] = ((arr[idx] || 0) + 1) % 3;
+      save(); renderChapters(); renderOverview();
+      return;
+    }
+    // 单词掌握切换
+    var wc = e.target.closest("[data-word]");
+    if (wc) {
+      var wi = parseInt(wc.dataset.word, 10);
+      var useDaily = state.dailyWords && state.dailyWords.length;
+      if (useDaily) {
+        state.dailyMastered = state.dailyMastered || {};
+        state.dailyMastered[wi] = !state.dailyMastered[wi];
+      } else {
+        state.wordsMastered[wi] = !state.wordsMastered[wi];
+      }
+      save(); renderWords();
+      return;
+    }
+    // 选择题作答
+    var opt = e.target.closest(".opt");
+    if (opt && opt.dataset.q !== undefined) {
+      var qi = parseInt(opt.dataset.q, 10);
+      var oi = parseInt(opt.dataset.i, 10);
+      var qq = QUIZ[qi];
+      state.quiz[qi] = { r: (oi === qq.a ? "r" : "w"), pick: oi };
+      save(); renderPolitics();
+      return;
+    }
+    // 删除收藏视频
+    if (e.target.closest("[data-vdel]")) {
+      var vi = parseInt(e.target.closest("[data-vdel]").dataset.vdel, 10);
+      state.videos.splice(vi, 1);
+      save(); renderCustomVideos();
+      return;
+    }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Enter" && e.target.matches("[data-add-input]")) {
+      addTask(e.target.dataset.addInput);
+    }
+  });
+
+  function findTask(id){
+    for (var i=0;i<SUBJECTS.length;i++){
+      var arr = state.tasks[SUBJECTS[i].id] || [];
+      for (var j=0;j<arr.length;j++) if (arr[j].id === id) return { t: arr[j] };
+    }
+    return null;
+  }
+  function addTask(sid){
+    var input = document.querySelector('[data-add-input="'+sid+'"]');
+    var val = input ? input.value.trim() : "";
+    if (!val) return;
+    state.tasks[sid] = state.tasks[sid] || [];
+    state.tasks[sid].push({ id: sid + "-" + Date.now(), text: val, done: false });
+    if (input) input.value = "";
+    save(); renderTasks(); renderOverview();
+    toast("已添加任务");
+  }
+
+  /* ============ 单词 / 视频 / 导航事件 ============ */
+  document.getElementById("btnQuizMode").addEventListener("click", function(){
+    wordQuizMode = !wordQuizMode;
+    this.classList.toggle("on", wordQuizMode);
+    this.textContent = wordQuizMode ? "👁 显示释义" : "👁 自测模式";
+    renderWords();
+  });
+  document.getElementById("wordSearch").addEventListener("input", function(){ renderWords(); });
+
+  document.getElementById("btnAddVideo").addEventListener("click", function(){
+    var t = document.getElementById("cvTitle").value.trim();
+    var u = document.getElementById("cvUrl").value.trim();
+    if (!t || !u) { toast("请填写标题和链接"); return; }
+    if (!/^https?:\/\//.test(u)) { toast("链接需以 http(s):// 开头"); return; }
+    state.videos.push({ title: t, url: u });
+    save(); renderCustomVideos();
+    document.getElementById("cvTitle").value = "";
+    document.getElementById("cvUrl").value = "";
+    toast("已添加视频");
+  });
+
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll("#topNav a"));
+  navLinks.forEach(function(a){
+    a.addEventListener("click", function(){
+      navLinks.forEach(function(x){ x.classList.remove("active"); });
+      a.classList.add("active");
+    });
+  });
+
+  /* ============ 倒计时日期修改 ============ */
+  document.getElementById("btnDate").addEventListener("click", function(){
+    var v = prompt("请输入考研初试日期（格式 YYYY-MM-DD）：", state.examDate);
+    if (v && /^\d{4}-\d{2}-\d{2}$/.test(v.trim())) {
+      state.examDate = v.trim();
+      save(); renderCountdown();
+      toast("初试日期已更新为 " + state.examDate);
+    } else if (v) {
+      toast("日期格式不正确，请用 YYYY-MM-DD");
+    }
+  });
+
+  /* ============ 导出 / 导入 ============ */
+  document.getElementById("btnExport").addEventListener("click", function(){
+    var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "考研工作台备份-" + today + ".json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast("已导出备份 JSON");
+  });
+  document.getElementById("btnImport").addEventListener("click", function(){
+    document.getElementById("fileInput").click();
+  });
+  document.getElementById("fileInput").addEventListener("change", function(e){
+    var f = e.target.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try {
+        var obj = JSON.parse(reader.result);
+        state = Object.assign(load(), obj);
+        save(); renderAll();
+        toast("导入成功");
+      } catch(err){ toast("导入失败：文件格式错误"); }
+    };
+    reader.readAsText(f);
+    e.target.value = "";
+  });
+
+  /* ============ Toast ============ */
+  var toastTimer = null;
+  function toast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2200);
+  }
+
+  /* ============ 数学视频渲染 ============ */
+  function renderMathVideos(){
+    var el = document.getElementById("videoList");
+    var html = "";
+    VIDEO_TOPICS.forEach(function(g){
+      html += '<div class="vid-group"><h4><span class="gbar"></span>'+esc(g.group)+'</h4><div class="vid-grid">';
+      g.items.forEach(function(v){
+        var url = "https://search.bilibili.com/all?keyword=" + encodeURIComponent(v.kw);
+        html += '<div class="vid-card">' +
+                  '<div class="vid-t">'+esc(v.t)+'</div>' +
+                  '<div class="vid-meta">推荐：<b>'+esc(v.teacher)+'</b></div>' +
+                  '<div class="vid-note">'+esc(v.note)+'</div>' +
+                  '<a class="vid-btn" href="'+url+'" target="_blank" rel="noopener">去B站观看 ↗</a>' +
+                '</div>';
+      });
+      html += '</div></div>';
+    });
+    el.innerHTML = html;
+    renderCustomVideos();
+  }
+  function renderCustomVideos(){
+    var ul = document.getElementById("cvList");
+    ul.innerHTML = "";
+    (state.videos||[]).forEach(function(v, i){
+      var li = document.createElement("li");
+      li.className = "cv-item";
+      var a = document.createElement("a");
+      a.href = v.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = v.title;
+      var btn = document.createElement("button");
+      btn.className = "cv-del"; btn.textContent = "×"; btn.title = "删除";
+      btn.setAttribute("data-vdel", i);
+      li.appendChild(a); li.appendChild(btn);
+      ul.appendChild(li);
+    });
+  }
+
+  /* ============ 英语单词渲染 ============ */
+  var wordQuizMode = false;
+  function renderWords(){
+    var grid = document.getElementById("wordGrid");
+    var q = (document.getElementById("wordSearch").value || "").trim().toLowerCase();
+    var useDaily = state.dailyWords && state.dailyWords.length;
+    var list = useDaily ? state.dailyWords : WORDS;
+    var masteredMap = useDaily ? state.dailyMastered : state.wordsMastered;
+    var mastered = 0;
+    list.forEach(function(_, i){ if (masteredMap[i]) mastered++; });
+    var html = "";
+    list.forEach(function(w, i){
+      var m = masteredMap[i];
+      if (q) {
+        var hay = (w.w + " " + w.m + " " + (w.pos||"")).toLowerCase();
+        if (hay.indexOf(q) < 0) return;
+      }
+      html += '<div class="word-card'+(m?' mastered':'')+'" data-word="'+i+'">' +
+                '<span class="word-check">'+(m?'✓':'')+'</span>' +
+                '<div class="word-w">'+esc(w.w)+(w.tag?' <span class="word-tag">'+esc(w.tag)+'</span>':'')+'</div>' +
+                (w.ipa ? '<div class="word-ipa">/'+esc(w.ipa)+'/</div>' : '') +
+                '<div class="word-pos">'+esc(w.pos||'')+'</div>' +
+                '<div class="word-m'+(wordQuizMode?' hide':'')+'">'+esc(w.m)+'</div>' +
+                (w.hook ? '<div class="word-hook'+(wordQuizMode?' hide':'')+'">💡 '+esc(w.hook)+'</div>' : '') +
+              '</div>';
+    });
+    grid.innerHTML = html || '<div style="color:#94a3b8;font-size:13px;grid-column:1/-1;padding:20px;text-align:center">没有匹配的单词</div>';
+    var countEl = document.getElementById("wordCount");
+    if (countEl) countEl.textContent = "（已掌握 "+mastered+"/"+list.length+"）";
+    var rangeEl = document.getElementById("dailyWordRange");
+    if (rangeEl) rangeEl.textContent = useDaily ? ("今日：" + state.dailyRange) : "";
+  }
+
+  /* ============ 政治渲染 ============ */
+  function renderPolitics(){
+    var kl = document.getElementById("kList");
+    kl.innerHTML = "";
+    KNOWLEDGE.forEach(function(k){
+      var d = document.createElement("div");
+      d.className = "k-card";
+      d.innerHTML = '<div class="k-cat">'+esc(k.cat)+'</div>' +
+                    '<div class="k-title">'+esc(k.k)+'</div>' +
+                    '<div class="k-line wrongline"><span class="lb wrong">✗ 易错</span>'+esc(k.wrong)+'</div>' +
+                    '<div class="k-line rightline"><span class="lb right">✓ 正确</span>'+esc(k.right)+'</div>';
+      kl.appendChild(d);
+    });
+
+    var ql = document.getElementById("qList");
+    ql.innerHTML = "";
+    var letters = ["A","B","C","D"];
+    QUIZ.forEach(function(q, qi){
+      var st = state.quiz[qi];
+      var d = document.createElement("div");
+      d.className = "q-card";
+      var opts = "";
+      q.opts.forEach(function(o, oi){
+        var cls = "opt";
+        if (st) {
+          if (oi === q.a) cls += " correct";
+          else if (st.r === "w" && oi === st.pick) cls += " wrong";
+        }
+        opts += '<div class="opt '+cls+'" data-q="'+qi+'" data-i="'+oi+'">' +
+                  '<span class="ol">'+letters[oi]+'</span><span>'+esc(o)+'</span>' +
+                '</div>';
+      });
+      d.innerHTML = '<div class="q-text"><span class="q-num">'+(qi+1)+'</span><span>'+esc(q.q)+'</span></div>' +
+                    '<div class="q-opts">'+opts+'</div>' +
+                    '<div class="q-ex'+(st?' show':'')+'">✔ '+esc(q.ex)+'</div>';
+      ql.appendChild(d);
+    });
+  }
+
+  /* ============ 共享数据同步（工作台 ↔ 桌面组件 ↔ 项目文件） ============ */
+  function buildSharedPayload(){
+    var flat = [];
+    SUBJECTS.forEach(function(sub){
+      (state.tasks[sub.id] || []).forEach(function(t){
+        flat.push({ sub: sub.short, color: sub.color, text: t.text, done: !!t.done, link: t.link || "" });
+      });
+    });
+    var words = (typeof WORDS !== "undefined" ? WORDS : []).slice(0,5).map(function(w, i){
+      return { w: w.w, m: w.m, mastered: !!state.wordsMastered[i] };
+    });
+    var progress = SUBJECTS.map(function(sub){
+      var arr = state.chapters[sub.id] || [];
+      var started = arr.filter(function(s){ return s > 0; }).length;
+      return { sub: sub.name, color: sub.color, total: arr.length, done: started };
+    });
+    return {
+      version: 1,
+      tasks: flat,
+      words: words,
+      progress: progress,
+      quiz: { picked: state.widgetQuiz },
+      project: state.project || null,
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  function applySharedPayload(p){
+    if (!p) return;
+    if (Array.isArray(p.tasks)) {
+      // 用共享数据完整替换当日任务（含 link 跳转字段，由 Sam 接管任务内容）
+      SUBJECTS.forEach(function(sub){
+        var theirs = p.tasks.filter(function(t){ return t.sub === sub.short; });
+        state.tasks[sub.id] = theirs.map(function(t, i){
+          return {
+            id: sub.id + "-" + Date.now() + "-" + i,
+            text: t.text || "",
+            done: !!t.done,
+            link: t.link || ""
+          };
+        });
+      });
+    }
+    if (Array.isArray(p.words) && p.words.length) {
+      var newRange = p.dailyWordRange || "";
+      var isNewDay = newRange && newRange !== (state.dailyRange || "");
+      state.dailyWords = p.words.map(function(w){ return { w:w.w, m:w.m||"", pos:w.pos||"", ipa:w.ipa||"", hook:w.hook||"", tag:w.tag||"" }; });
+      state.dailyRange = newRange;
+      if (isNewDay) {
+        state.dailyMastered = {};
+        p.words.forEach(function(w, i){ if (w.mastered) state.dailyMastered[i] = true; });
+      }
+    }
+    if (p.quiz) state.widgetQuiz = (typeof p.quiz.picked === "number") ? p.quiz.picked : null;
+    if (p.project) state.project = p.project;
+    state.lastSharedRead = new Date().toLocaleString("zh-CN");
+    save();
+    renderAll();
+    renderSyncPanel();
+  }
+
+  function renderSyncPanel(){
+    var el = document.getElementById("snapshotPanel");
+    var st = document.getElementById("syncStatus");
+    if (state.lastSharedRead) st.textContent = "上次读取： " + state.lastSharedRead;
+    var p = state.project;
+    if (!p || !p.mistakes) {
+      el.innerHTML = '<div style="color:#94a3b8;font-size:12.5px;padding:8px 0">尚未读取到考研计划快照 —— 点上方「读取共享数据」，或让我扫描错题本后再同步。</div>';
+      return;
+    }
+    var names = { math:"数学一", english:"英语一", mechanics:"机械原理", politics:"政治" };
+    var colors = { math:"#6366f1", english:"#0ea5e9", mechanics:"#f59e0b", politics:"#ef4444" };
+    var html = '<div style="font-size:13px;font-weight:800;color:#334155;margin-bottom:8px">📚 错题本快照（最后扫描：' + esc(p.lastScan || "—") + '）</div>' +
+               '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px">';
+    Object.keys(names).forEach(function(k){
+      var rows = (p.mistakes[k] || []).slice(0, 6);
+      html += '<div style="border:1px solid #e7eaf1;border-radius:10px;padding:10px 12px">' +
+              '<div style="font-size:12.5px;font-weight:800;color:' + colors[k] + ';margin-bottom:4px">' + names[k] + ' · ' + rows.length + ' 条</div>';
+      rows.forEach(function(r){
+        var topic = r[2] || r[1] || "—";
+        html += '<div style="font-size:11.5px;color:#64748b;line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">· ' + esc(String(topic)) + '</div>';
+      });
+      html += '</div>';
+    });
+    html += '</div>';
+    el.innerHTML = html;
+  }
+
+  function readSharedJSON(){
+    if (window.showOpenFilePicker) {
+      return window.showOpenFilePicker({ types: [{ description: "JSON", accept: { "application/json": [".json"] } }] })
+        .then(function(handles){ return handles[0].getFile(); })
+        .then(function(file){ return file.text(); })
+        .catch(function(e){ if (e && e.name === "AbortError") return null; return null; });
+    }
+    return new Promise(function(resolve){
+      var inp = document.createElement("input");
+      inp.type = "file"; inp.accept = ".json,application/json";
+      inp.style.display = "none"; document.body.appendChild(inp);
+      inp.addEventListener("change", function(){
+        var f = inp.files && inp.files[0];
+        if (!f) return resolve(null);
+        var r = new FileReader();
+        r.onload = function(){ resolve(r.result); };
+        r.readAsText(f);
+      });
+      inp.click();
+    });
+  }
+
+  function writeSharedJSON(json){
+    if (window.showSaveFilePicker) {
+      window.showSaveFilePicker({ suggestedName: "考研工作台数据.json", types: [{ description: "JSON", accept: { "application/json": [".json"] } }] })
+        .then(function(handle){
+          return handle.createWritable().then(function(w){ return w.write(json).then(function(){ return w.close(); }); });
+        })
+        .then(function(){ toast("已写入共享数据文件"); })
+        .catch(function(){});
+    } else {
+      var blob = new Blob([json], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "考研工作台数据.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast("已下载，请保存为 考研工作台数据.json 覆盖原文件");
+    }
+  }
+
+  document.getElementById("btnSyncRead").addEventListener("click", function(){
+    readSharedJSON().then(function(json){
+      if (!json) return;
+      try { applySharedPayload(JSON.parse(json)); toast("已读取共享数据"); }
+      catch(e){ toast("读取失败：文件格式错误"); }
+    });
+  });
+  document.getElementById("btnSyncWrite").addEventListener("click", function(){
+    writeSharedJSON(JSON.stringify(buildSharedPayload(), null, 2));
+  });
+
+  /* ============ 启动 ============ */
+  function renderAll(){
+    renderCountdown();
+    renderTargets();
+    renderOverview();
+    renderTasks();
+    renderChapters();
+    renderMathVideos();
+    renderWords();
+    renderPolitics();
+    renderSyncPanel();
+  }
+
+  maybeNewDay();
+  renderAll();
+})();
+</script>
+</body>
+</html>

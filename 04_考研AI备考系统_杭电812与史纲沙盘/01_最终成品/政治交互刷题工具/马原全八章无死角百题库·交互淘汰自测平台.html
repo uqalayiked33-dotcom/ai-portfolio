@@ -1,0 +1,3274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>2027考研政治《马原核心背诵手册》全八章纯点选逐轮淘汰刷题系统</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --warning: #b25e02;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Tool scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier Masthead */
+    .masthead {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.05em;
+    }
+    .masthead-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .masthead-lede {
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    /* Round Banner & Elimination Controller */
+    .round-controller {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .round-info-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .round-badge {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.15rem 0.45rem;
+      border-radius: 2px;
+    }
+    .round-desc {
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      margin: 0;
+    }
+    .round-actions {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      min-height: 40px;
+    }
+    .btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: #2b2d30;
+      border-color: #2b2d30;
+    }
+    .btn-gold {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: #d19e04;
+      font-weight: 700;
+    }
+    .btn-gold:hover {
+      background-color: #e0a700;
+    }
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .btn-outline:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-danger {
+      background-color: transparent;
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .btn-danger:hover {
+      background-color: #fef3f2;
+    }
+    .btn-sm {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+      min-height: 32px;
+    }
+
+    /* Metric Bar */
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: var(--space-sm);
+    }
+    .metric-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .metric-card.highlight {
+      border-color: var(--primary-container);
+      background-color: #fefbf0;
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .metric-sub {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Navigation & Filter Bar */
+    .filter-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .filter-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin-right: var(--space-xs);
+      min-width: 60px;
+    }
+    .chip {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.3rem 0.65rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chip:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .chip.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .chip-gold.active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: #d19e04;
+    }
+
+    /* Question Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Question Container */
+    .question-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .q-tags {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.18rem 0.45rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+    .tag-single {
+      background-color: #e3edf2;
+      color: var(--secondary);
+    }
+    .tag-multi {
+      background-color: #f3e8ff;
+      color: #6929c4;
+    }
+    .tag-priority-a {
+      background-color: #fef3f2;
+      color: var(--error);
+      border: 1px solid #fedf89;
+    }
+    .tag-chapter {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Guess / Uncertain Toggle Button (Core Feature) */
+    .guess-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.35rem 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .guess-toggle-btn:hover {
+      background-color: #fefbf0;
+      border-color: #d19e04;
+    }
+    .guess-toggle-btn.is-guessed {
+      background-color: var(--primary-container);
+      border-color: #c99300;
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 1px #c99300;
+    }
+
+    .question-stem {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+    .question-stem mark {
+      background-color: #fffae0;
+      padding: 0.1rem 0.3rem;
+      border-radius: 2px;
+      font-weight: 700;
+    }
+
+    /* Options Stack */
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: 0.85rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: var(--space-sm);
+      align-items: start;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      flex-shrink: 0;
+    }
+
+    /* Selected state for multi-choice before lock-in */
+    .option-btn.selected-pending {
+      border-color: var(--secondary);
+      background-color: #f1f8fa;
+    }
+    .option-btn.selected-pending .option-letter {
+      background-color: var(--secondary);
+      color: #ffffff;
+      border-color: var(--secondary);
+    }
+
+    /* Locked Answer Statuses */
+    .option-btn.correct-choice {
+      border-color: var(--positive);
+      background-color: #f2f9f5;
+    }
+    .option-btn.correct-choice .option-letter {
+      background-color: var(--positive);
+      color: #ffffff;
+      border-color: var(--positive);
+    }
+    .option-btn.wrong-choice {
+      border-color: var(--error);
+      background-color: #fef3f2;
+    }
+    .option-btn.wrong-choice .option-letter {
+      background-color: var(--error);
+      color: #ffffff;
+      border-color: var(--error);
+    }
+    .option-btn.missed-choice {
+      border-color: var(--warning);
+      border-style: dashed;
+      background-color: #fff9f2;
+    }
+    .option-btn.missed-choice .option-letter {
+      background-color: var(--warning);
+      color: #ffffff;
+      border-color: var(--warning);
+    }
+
+    .multi-submit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) 0;
+      border-top: 1px solid var(--outline-variant);
+      gap: var(--space-sm);
+    }
+
+    /* Instant Feedback Box */
+    .feedback-panel {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-top: var(--space-xs);
+      animation: fadeIn var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .feedback-panel.pass {
+      background-color: #f2f9f5;
+      border: 1px solid #b7dfca;
+    }
+    .feedback-panel.pass-guessed {
+      background-color: #fefbf0;
+      border: 1.5px solid #d19e04;
+    }
+    .feedback-panel.fail {
+      background-color: #fef3f2;
+      border: 1px solid #fecdca;
+    }
+    .fb-status-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: var(--space-xs);
+    }
+    .pass .fb-status-title { color: var(--positive); }
+    .pass-guessed .fb-status-title { color: var(--tertiary); }
+    .fail .fb-status-title { color: var(--error); }
+
+    .fb-answer-summary {
+      font-size: 0.875rem;
+      margin-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .fb-analysis-block {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-sm);
+      font-size: 0.875rem;
+      line-height: 1.55;
+    }
+    .fb-section-title {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+    .fb-mnemonic {
+      background-color: #fffde6;
+      border-left: 3px solid #f2b705;
+      padding: 0.4rem 0.6rem;
+      font-weight: 600;
+      color: #553c02;
+      margin-top: 0.4rem;
+      border-radius: 2px;
+      font-size: 0.8125rem;
+    }
+
+    /* Workspace Navigation Controls */
+    .card-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    /* Sidebar / Answer Sheet Drawer */
+    .sheet-sidebar {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      position: sticky;
+      top: var(--space-md);
+    }
+    .sheet-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+    .sheet-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+    .sheet-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+    .dot-unanswered { background-color: var(--surface-container-high); border: 1px solid var(--outline-variant); }
+    .dot-mastered { background-color: var(--positive); }
+    .dot-wrong { background-color: var(--error); }
+    .dot-guessed { background-color: var(--primary-container); }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.35rem;
+      max-height: 480px;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+    .q-cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      position: relative;
+    }
+    .q-cell:hover {
+      border-color: var(--outline);
+    }
+    .q-cell.active-cell {
+      outline: 2px solid var(--secondary);
+      outline-offset: 1px;
+      font-weight: 700;
+    }
+    .q-cell.cell-mastered {
+      background-color: #eaf5ee;
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .q-cell.cell-wrong {
+      background-color: #fef0ef;
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .q-cell.cell-guessed {
+      background-color: #fff9e0;
+      border-color: #d19e04;
+      color: #704d00;
+    }
+    .q-cell.cell-guessed::after {
+      content: '★';
+      position: absolute;
+      top: -3px;
+      right: 1px;
+      font-size: 8px;
+      color: #966b02;
+    }
+
+    /* Modal / Round Clearance Banner */
+    .round-summary-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(23, 24, 26, 0.6);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      backdrop-filter: blur(2px);
+    }
+    .round-summary-modal.show {
+      display: flex;
+    }
+    .modal-box {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      max-width: 580px;
+      width: 100%;
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      animation: modalSlide var(--dur-short) var(--ease-out);
+    }
+    @keyframes modalSlide {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: 0.65rem 1rem;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 900;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Round History Drawer / Log */
+    .round-history-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      margin-top: var(--space-xs);
+    }
+    .history-table th, .history-table td {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: 0.45rem 0.6rem;
+      text-align: left;
+    }
+    .history-table th {
+      font-family: var(--font-label);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      background-color: var(--surface-container);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .sheet-sidebar {
+        position: static;
+        order: 2;
+      }
+      .round-controller {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .question-card {
+        padding: var(--space-md);
+      }
+      .metric-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .q-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-grid">
+  <!-- Masthead Header -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <div class="dossier-pill">
+        <span>2027 考研政治·马原全景冲刺</span>
+      </div>
+      <div class="dossier-meta">
+        <span>教育部大纲八章核心考点·逐轮错题淘汰系统</span>
+      </div>
+    </div>
+    <h1 class="masthead-title">《马克思主义基本原理》纯点选无死角刷题系统</h1>
+    <p class="masthead-lede">覆盖唯物论、辩证法、认识论、唯物史观、政治经济学与科学社会主义全8章 · 逐轮淘汰薄弱考点直到100%全斩杀</p>
+  </header>
+
+  <!-- Round Elimination Controller Banner -->
+  <section class="round-controller" aria-label="淘汰刷题控制台">
+    <div>
+      <div class="round-info-title">
+        <span class="round-badge" id="currentRoundBadge">第 1 轮</span>
+        <span id="roundModeTitle">全量摸底冲刺</span>
+      </div>
+      <p class="round-desc" id="roundDescText">正在进行全量 76 道核心试题摸底。答题时标记“我是猜的”，即使蒙对也将在结算时纳入下一轮错题继续消灭！</p>
+    </div>
+    <div class="round-actions">
+      <button type="button" class="btn btn-gold" id="btnFinishRound" onclick="finishCurrentRound()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        结算本轮 / 进入下一轮淘汰
+      </button>
+      <button type="button" class="btn btn-outline" id="btnResetAll" onclick="confirmResetAll()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><polyline points="23 20 23 14 17 14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg>
+        重新开始摸底
+      </button>
+    </div>
+  </section>
+
+  <!-- Metrics Row -->
+  <section class="metric-row" aria-label="实时刷题统计">
+    <div class="metric-card">
+      <span class="metric-label">本轮题量</span>
+      <span class="metric-value" id="statRoundTotal">76</span>
+      <span class="metric-sub">当前轮次总待练题</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">本轮已做 / 剩余</span>
+      <span class="metric-value" id="statAnsweredRatio">0 / 76</span>
+      <span class="metric-sub" id="statRemainingSub">待刷: 76 题</span>
+    </div>
+    <div class="metric-card highlight">
+      <span class="metric-label">真掌握（已斩杀）</span>
+      <span class="metric-value" id="statMasteredCount" style="color: var(--positive);">0</span>
+      <span class="metric-sub">答对且非蒙猜</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">薄弱待淘汰</span>
+      <span class="metric-value" id="statWeakCount" style="color: var(--error);">0</span>
+      <span class="metric-sub">错题 + 蒙猜对题</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">“我是猜的”标记</span>
+      <span class="metric-value" id="statGuessedCount" style="color: var(--tertiary);">0</span>
+      <span class="metric-sub">严防虚假掌握</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">综合正答率</span>
+      <span class="metric-value" id="statAccuracy">0%</span>
+      <span class="metric-sub">已作答题目正确率</span>
+    </div>
+  </section>
+
+  <!-- Filter & Chapter Navigation -->
+  <section class="filter-panel" aria-label="章节与题型筛选">
+    <div class="filter-group">
+      <span class="filter-label">章节分类</span>
+      <button type="button" class="chip active" data-chapter="all" onclick="setChapterFilter('all')">全八章合辑</button>
+      <button type="button" class="chip" data-chapter="1" onclick="setChapterFilter('1')">第1章 导论</button>
+      <button type="button" class="chip" data-chapter="2" onclick="setChapterFilter('2')">第2章 唯物论与辩证法</button>
+      <button type="button" class="chip" data-chapter="3" onclick="setChapterFilter('3')">第3章 认识论</button>
+      <button type="button" class="chip" data-chapter="4" onclick="setChapterFilter('4')">第4章 唯物史观</button>
+      <button type="button" class="chip" data-chapter="5" onclick="setChapterFilter('5')">第5章 资本主义本质与规律</button>
+      <button type="button" class="chip" data-chapter="6" onclick="setChapterFilter('6')">第6章 资本主义发展及趋势</button>
+      <button type="button" class="chip" data-chapter="7" onclick="setChapterFilter('7')">第7章 科学社会主义</button>
+      <button type="button" class="chip" data-chapter="8" onclick="setChapterFilter('8')">第8章 共产主义崇高理想</button>
+    </div>
+    <div class="filter-group" style="margin-top: var(--space-xs);">
+      <span class="filter-label">状态筛选</span>
+      <button type="button" class="chip active" data-status="all" onclick="setStatusFilter('all')">本轮全部题目</button>
+      <button type="button" class="chip" data-status="unanswered" onclick="setStatusFilter('unanswered')">仅看未答题</button>
+      <button type="button" class="chip" data-status="weak" onclick="setStatusFilter('weak')">仅看待淘汰薄弱题 (错题+猜对)</button>
+      <button type="button" class="chip" data-status="guessed" onclick="setStatusFilter('guessed')">标记为“我是猜的”</button>
+      <button type="button" class="chip" data-status="mastered" onclick="setStatusFilter('mastered')">已彻底斩杀掌握</button>
+    </div>
+  </section>
+
+  <!-- Question Workspace & Sidebar Answer Sheet -->
+  <main class="workspace-grid">
+    <!-- Active Question Card -->
+    <article class="question-card" id="questionCard" aria-live="polite">
+      <div class="question-header">
+        <div class="q-tags">
+          <span class="tag tag-chapter" id="qChapterTag">第2章 唯物论与辩证法</span>
+          <span class="tag tag-single" id="qTypeTag">单选题 (1分)</span>
+          <span class="tag tag-priority-a" id="qPriorityTag">A级考点</span>
+          <span class="dossier-meta" id="qIndexText">题目 1 / 76</span>
+        </div>
+        <!-- Guess Toggle Button -->
+        <button type="button" class="guess-toggle-btn" id="guessToggleBtn" onclick="toggleGuessFlag()" title="点击标记：即使用户蒙对了，结算时依然会视同薄弱题进入下一轮继续巩固！">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <span id="guessBtnText">🤔 我是猜的 / 蒙对标记</span>
+        </button>
+      </div>
+
+      <!-- Question Stem -->
+      <div class="question-stem" id="qStem">
+        正在载入考点试题...
+      </div>
+
+      <!-- Options List -->
+      <div class="options-stack" id="qOptionsStack" role="group" aria-label="选项列表">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Multi-choice Submit Bar (Only for Multi) -->
+      <div class="multi-submit-bar" id="multiSubmitBar" style="display: none;">
+        <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">
+          💡 多选题支持多项点选，点击选项勾选，确定无误后点击右侧按钮立即核对
+        </span>
+        <button type="button" class="btn btn-primary" id="btnConfirmMulti" onclick="submitMultiAnswer()">
+          确认提交多选作答
+        </button>
+      </div>
+
+      <!-- Feedback & Deep Explanation Panel -->
+      <div class="feedback-panel" id="feedbackPanel" style="display: none;">
+        <div class="fb-status-title">
+          <span id="fbResultText">✓ 回答正确</span>
+          <span class="dossier-pill" id="fbDossierTag" style="font-size: 0.7rem;">考点剖析</span>
+        </div>
+        <div class="fb-answer-summary" id="fbAnswerSummary">
+          正确答案：<strong>B</strong>，您的选择：<strong>B</strong>
+        </div>
+        <div class="fb-analysis-block">
+          <div class="fb-section-title">【命题要旨与考点精解】</div>
+          <div id="fbExplanationText">解析内容</div>
+          <div class="fb-section-title" style="margin-top: 0.6rem;">【陷阱点拨与辨析】</div>
+          <div id="fbTrapText">陷阱辨析</div>
+          <div class="fb-mnemonic" id="fbMnemonicText">
+            ★ 速记口诀：
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Controls -->
+      <div class="card-footer-nav">
+        <div style="display: flex; gap: var(--space-xs);">
+          <button type="button" class="btn btn-outline btn-sm" id="btnPrev" onclick="navigateQuestion(-1)">
+            ← 上一题
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnNext" onclick="navigateQuestion(1)">
+            下一题 →
+          </button>
+        </div>
+        <div style="display: flex; gap: var(--space-xs); align-items: center;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="jumpToNextUnanswered()">
+            跳转至下一道未答题
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Sidebar Answer Sheet -->
+    <aside class="sheet-sidebar" aria-label="本轮答题卡">
+      <div class="sheet-title-row">
+        <h2 class="sheet-title">答题卡索骥</h2>
+        <span class="dossier-meta" id="sheetFilteredCount">76 题</span>
+      </div>
+
+      <div class="sheet-legend">
+        <div class="legend-item"><span class="legend-dot dot-unanswered"></span> 未答</div>
+        <div class="legend-item"><span class="legend-dot dot-mastered"></span> 已掌握(真对)</div>
+        <div class="legend-item"><span class="legend-dot dot-wrong"></span> 答错(待淘汰)</div>
+        <div class="legend-item"><span class="legend-dot dot-guessed"></span> 蒙猜(待淘汰)</div>
+      </div>
+
+      <div class="q-grid" id="qSheetGrid" role="navigation" aria-label="试题跳转网格">
+        <!-- Grid cells injected via JS -->
+      </div>
+
+      <!-- Chapter Fast Stats in Sidebar -->
+      <div style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm); font-size: 0.8125rem;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.2rem;">
+          <span style="color: var(--on-surface-variant);">本轮已斩杀率</span>
+          <strong id="sidebarMasteryPercent">0%</strong>
+        </div>
+        <div style="width: 100%; height: 6px; background-color: var(--surface-container-high); border-radius: 3px; overflow: hidden;">
+          <div id="sidebarMasteryBar" style="width: 0%; height: 100%; background-color: var(--positive); transition: width 0.3s ease;"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Round History & Summary Section -->
+  <section class="round-history-card" aria-label="各轮次淘汰战报">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--outline-variant); padding-bottom: var(--space-xs);">
+      <h3 style="margin: 0; font-family: var(--font-headline); font-size: 1.15rem;">逐轮淘汰进化档案</h3>
+      <span class="dossier-meta">逐级剔除已掌握考点 · 直至完全无死角</span>
+    </div>
+    <div style="overflow-x: auto;">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>轮次</th>
+            <th>题量基数</th>
+            <th>已作答</th>
+            <th>彻底斩杀(真会)</th>
+            <th>薄弱题(错题/蒙猜)</th>
+            <th>净掌握率</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody id="historyTableBody">
+          <!-- Injected via JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- Round Clearance Modal -->
+<div class="round-summary-modal" id="roundSummaryModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+  <div class="modal-box">
+    <div style="display: flex; justify-content: space-between; align-items: start;">
+      <div>
+        <div class="dossier-pill" id="modalRoundTag">第 1 轮淘汰结算</div>
+        <h2 id="modalHeading" style="font-family: var(--font-headline); margin: 0.4rem 0 0 0; font-size: 1.5rem;">本轮刷题战报与淘汰建议</h2>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeRoundModal()" aria-label="关闭结算弹窗">✕</button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); margin: var(--space-xs) 0;">
+      <div style="background-color: #f2f9f5; border: 1px solid #b7dfca; padding: var(--space-sm); border-radius: var(--rounded);">
+        <div style="font-size: 0.75rem; color: var(--positive); font-weight: 700; text-transform: uppercase;">彻底掌握斩杀</div>
+        <div style="font-size: 1.6rem; font-weight: 700; color: var(--positive);" id="modalMasteredNum">0 题</div>
+        <div style="font-size: 0.75rem; color: var(--on-surface-variant);">答对且绝非蒙猜，已剔除题库</div>
+      </div>
+      <div style="background-color: #fef3f2; border: 1px solid #fecdca; padding: var(--space-sm); border-radius: var(--rounded);">
+        <div style="font-size: 0.75rem; color: var(--error); font-weight: 700; text-transform: uppercase;">薄弱待淘汰重练</div>
+        <div style="font-size: 1.6rem; font-weight: 700; color: var(--error);" id="modalWeakNum">0 题</div>
+        <div style="font-size: 0.75rem; color: var(--on-surface-variant);" id="modalWeakDetail">错题 X 题 + 蒙猜 Y 题</div>
+      </div>
+    </div>
+
+    <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin: 0;" id="modalVerdictText">
+      系统已自动为您甄别出未牢固掌握的考点。建议立即生成下一轮题库，专注于消灭这部分薄弱考点！
+    </p>
+
+    <div style="display: flex; justify-content: flex-end; gap: var(--space-sm); border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+      <button type="button" class="btn btn-outline" onclick="closeRoundModal()">留在当前轮复盘</button>
+      <button type="button" class="btn btn-gold" id="btnStartNextRound" onclick="proceedToNextRound()">
+        进入下一轮针对性淘汰刷题 →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast element -->
+<div class="toast" id="toastBox">
+  <span id="toastMsg">提示信息</span>
+</div>
+
+<api-shim></api-shim>
+<script>
+/**
+ * 2027考研政治《马原核心背诵手册》全八章完整题库 (76题)
+ * 严格遵照大纲，覆盖八章所有易混淆辨析点与真题考法
+ */
+const QUESTION_BANK = [
+  // ========== 第一章 马克思主义是关于无产阶级和人类解放的科学 (6题) ==========
+  {
+    id: 1,
+    chapter: 1,
+    chapterName: "第1章 导论",
+    type: "single",
+    priority: "A级必背",
+    stem: "马克思主义产生的社会根源和阶级基础分别是（ ）",
+    options: [
+      { key: "A", text: "资本主义经济的发展；无产阶级反对资产阶级的斗争" },
+      { key: "B", text: "工业革命的完成；资产阶级启蒙运动的兴起" },
+      { key: "C", text: "德国古典哲学的终结；空想社会主义的传播" },
+      { key: "D", text: "近代自然科学的三大发现；自由主义思潮的泛滥" }
+    ],
+    answer: ["A"],
+    explanation: "马克思主义产生的社会根源是资本主义经济的发展；阶级基础是无产阶级反对资产阶级的斗争（以19世纪30-40年代欧洲三大工人运动为标志）。直接理论来源是德国古典哲学、英国古典政治经济学和英法空想社会主义。",
+    trap: "易混淆‘社会根源’（经济发展）、‘阶级基础’（工人运动斗争）与‘理论来源’（哲学、政经、空社）。",
+    mnemonic: "根源在经济，基础在工人阶级，来源德英法三大思潮。"
+  },
+  {
+    id: 2,
+    chapter: 1,
+    chapterName: "第1章 导论",
+    type: "multi",
+    priority: "A级必背",
+    stem: "马克思主义创立的自然科学前提主要包括（ ）",
+    options: [
+      { key: "A", text: "细胞学说" },
+      { key: "B", text: "能量守恒和转化定律" },
+      { key: "C", text: "生物进化论" },
+      { key: "D", text: "牛顿力学三大定律" }
+    ],
+    answer: ["A", "B", "C"],
+    explanation: "19世纪自然科学的三大发现——细胞学说、能量守恒和转化定律、生物进化论，为马克思主义的创立提供了坚实的自然科学前提。牛顿经典力学确立于17世纪晚期，不属于19世纪马克思主义创立的“三大自然科学前提”。",
+    trap: "看到牛顿或相对论等伟大成就极易误选，切记大纲明确限定为19世纪‘三大发现’（细胞、能守、进化）。",
+    mnemonic: "自然科学三前提：细（细胞）能（能守）进（进化）。"
+  },
+  {
+    id: 3,
+    chapter: 1,
+    chapterName: "第1章 导论",
+    type: "single",
+    priority: "A级必背",
+    stem: "马克思、恩格斯一生最重要的两大理论发现，使社会主义由空想变为科学的是（ ）",
+    options: [
+      { key: "A", text: "唯物主义与辩证法" },
+      { key: "B", text: "唯物史观与剩余价值学说" },
+      { key: "C", text: "劳动二重性与资本积累学说" },
+      { key: "D", text: "科学社会主义与共产主义理想" }
+    ],
+    answer: ["B"],
+    explanation: "马克思恩格斯创立了唯物史观和剩余价值学说。唯物史观揭示了人类社会发展的一般规律，剩余价值学说揭示了资本主义剥削的秘密，这两大发现使社会主义从空想变为科学。",
+    trap: "干扰项常混入‘辩证唯物主义’、‘劳动价值论’等重要概念，但‘使社会主义由空想变为科学的两大基石’唯有唯物史观与剩余价值学说！",
+    mnemonic: "空想变科学两大宝：唯物史观+剩余价值。"
+  },
+  {
+    id: 4,
+    chapter: 1,
+    chapterName: "第1章 导论",
+    type: "multi",
+    priority: "A级必背",
+    stem: "关于马克思主义的鲜明特征与科学内涵，下列判断正确的有（ ）",
+    options: [
+      { key: "A", text: "实践性是马克思主义理论区别于其他理论的显著特征" },
+      { key: "B", text: "人民性是马克思主义的本质属性" },
+      { key: "C", text: "科学性与革命性的统一是马克思主义鲜明特征的集中体现" },
+      { key: "D", text: "辩证唯物主义和历史唯物主义是马克思主义最根本的世界观和方法论" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "马克思主义具有科学性、人民性、实践性和发展性。实践性是其区别于其他理论的显著特征；人民性是其本质属性；马克思主义是科学性与革命性的崇高统一；辩证唯物主义和历史唯物主义是其最根本的世界观和方法论。",
+    trap: "考题经常对调‘显著特征’（实践性）与‘本质属性’（人民性），二者绝不能混淆颠倒！",
+    mnemonic: "显著特征看实践，本质属性归人民；最根本世界观方法论：辩物历物。"
+  },
+  {
+    id: 5,
+    chapter: 1,
+    chapterName: "第1章 导论",
+    type: "single",
+    priority: "A级必背",
+    stem: "中国化时代化的马克思主义，其“魂脉”与“根脉”分别是指（ ）",
+    options: [
+      { key: "A", text: "马克思主义；中华优秀传统文化" },
+      { key: "B", text: "中华优秀传统文化；马克思主义" },
+      { key: "C", text: "共产主义远大理想；中国特色社会主义共同理想" },
+      { key: "D", text: "实事求是思想路线；人民群众历史主体地位" }
+    ],
+    answer: ["A"],
+    explanation: "党的二十大强调，坚守好这个魂和根，是理论创新的基础和前提。魂脉是马克思主义，根脉是中华优秀传统文化。坚持‘两个结合’是推进马克思主义中国化时代化的根本途径。",
+    trap: "魂脉与根脉绝不能颠倒。魂是马克思主义的灵魂指引，根是中华五千年文化的厚重土壤。",
+    mnemonic: "魂是马列主义魂，根是中华传统根。"
+  },
+  {
+    id: 6,
+    chapter: 1,
+    chapterName: "第1章 导论",
+    type: "single",
+    priority: "B级考点",
+    stem: "标志着马克思主义公开问世的历史文献是（ ）",
+    options: [
+      { key: "A", text: "《德意志意识形态》的写就" },
+      { key: "B", text: "《共产党宣言》的发表" },
+      { key: "C", text: "《资本论》第一卷的出版" },
+      { key: "D", text: "《反杜林论》的刊印" }
+    ],
+    answer: ["B"],
+    explanation: "1848年2月《共产党宣言》的发表，标志着马克思主义的公开问世。《德意志意识形态》是唯物史观初步创立的文献，但当时并未公开发表；《资本论》第一卷出版于1867年。",
+    trap: "《德意志意识形态》虽已阐明唯物史观，但‘公开问世’的标志必须是1848年《共产党宣言》。",
+    mnemonic: "1848宣言发，马克思主义公诸天下。"
+  },
+
+  // ========== 第二章 世界的物质性及发展规律 (14题) ==========
+  {
+    id: 7,
+    chapter: 2,
+    chapterName: "第2章 唯物论与辩证法",
+    type: "multi",
+    priority: "A级必背",
+    stem: "恩格斯指出：“全部哲学，特别是近代哲学的重大的基本问题，是思维和存在的关系问题。”关于这一问题的两个方面，下列判断正确的有（ ）",
+    options: [
+      { key: "A", text: "第一方面回答的是思维和存在何者为第一性，是划分唯物主义与唯心主义的唯一标准" },
+      { key: "B", text: "第二方面回答的是思维和存在有无同一性，是划分可知论与不可知论的标准" },
+      { key: "C", text: "承认思维和存在有同一性，即认为思维能够正确认识存在" },
+      { key: "D", text: "辩证法与形而上学的对立是哲学基本问题的内容之一" }
+    ],
+    answer: ["A", "B", "C"],
+    explanation: "哲学基本问题包括两方面：何者为第一性（唯物vs唯心）；有无同一性（可知vs不可知）。D项错误：辩证法与形而上学的对立从属于唯物与唯心的对立，不是哲学基本问题本身的内容，辩证法与形而上学的根本分歧在于是否承认矛盾是事物发展的源泉和动力。",
+    trap: "不要把辩证法与形而上学的争论误塞进‘哲学基本问题’的两大方面里！",
+    mnemonic: "基本问题两大端：何者第一（唯物唯心），有无同性（可知不可知）。"
+  },
+  {
+    id: 8,
+    chapter: 2,
+    chapterName: "第2章 唯物论与辩证法",
+    type: "single",
+    priority: "A级必背",
+    stem: "列宁给物质下的经典科学定义指出，物质是标志客观实在的哲学范畴。物质的“唯一特性”是（ ）",
+    options: [
+      { key: "A", text: "运动性" },
+      { key: "B", text: "客观实在性" },
+      { key: "C", text: "可知性" },
+      { key: "D", text: "时空连续性" }
+    ],
+    answer: ["B"],
+    explanation: "客观实在性是物质的唯一特性。物质的根本属性和存在方式是运动；可知性是认识论属性；不可混淆‘唯一特性’与‘根本属性’。",
+    trap: "考题常故意用‘运动’作为‘唯一特性’来引诱考生，切记运动是物质的‘根本属性’，‘客观实在性’才是‘唯一特性’！",
+    mnemonic: "唯一特性：客观实在；根本属性：运动。"
+  },
+  {
+    id: 9,
+    chapter: 2,
+    chapterName: "第2章 唯物论与辩证法",
+    type: "multi",
+    priority: "A级必背",
+    stem: "关于物质运动与静止的辩证关系，下列表述正确的有（ ）",
+    options: [
+      { key: "A", text: "运动是绝对的、无条件的，静止是相对的、有条件的" },
+      { key: "B", text: "静止是物质运动在一定条件下的稳定状态" },
+      { key: "C", text: "动中有静，静中有动，世界上只有相对静止而没有绝对静止" },
+      { key: "D", text: "否认绝对运动会导致相对主义诡辩论" }
+    ],
+    answer: ["A", "B", "C"],
+    explanation: "D项颠倒了错误派别：否认绝对运动会导致形而上学不变论；而承认绝对运动否认相对静止，才会导致相对主义和诡辩论（如‘人连一次也不能踏进同一条河流’）。A、B、C均为辩证唯物主义正统观点。",
+    trap: "极易颠倒：否认绝对运动 -> 形而上学不变论；否认相对静止 -> 相对主义诡辩论！",
+    mnemonic: "动绝对、静相对；否认静止成诡辩，否认运动变僵死。"
+  },
+  {
+    id: 10,
+    chapter: 2,
+    chapterName: "第2章 唯物论与辩证法",
+    type: "multi",
+    priority: "A级必背",
+    stem: "物质与意识的辩证关系中，意识的能动作用主要表现在（ ）",
+    options: [
+      { key: "A", text: "意识活动具有目的性和计划性" },
+      { key: "B", text: "意识活动具有创造性" },
+      { key: "C", text: "意识具有指导实践改造客观世界的作用" },
+      { key: "D", text: "意识具有调控人的行为和生理活动的作用" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "意识能动作用的四重表现：①目的性计划性（人在行动前预设蓝图）；②创造性（追溯过去、推测未来）；③指导改造世界（最重要的表现，通过实践变观念为现实）；④调控生理行为（精神反作用机体）。",
+    trap: "必须注意：意识不能直接创造物质，必须通过‘实践’为中介才能转化为改造客观世界的物质力量！",
+    mnemonic: "意识能动四件套：目的、创造、指导实践、调控生理。"
+  },
+  {
+    id: 11,
+    chapter: 2,
+    chapterName: "第2章 唯物论与辩证法",
+    type: "single",
+    priority: "A级必背",
+    stem: "唯物辩证法认为，事物的联系具有客观性、普遍性、多样性和条件性。关于“条件”的哲学观点，正确的是（ ）",
+    options: [
+      { key: "A", text: "条件是客观的，人们在条件面前是完全消极被动的" },
+      { key: "B", text: "条件能够人为任意创造，不受任何客观规律的制约" },
+      { key: "C", text: "人们可以在尊重客观规律的基础上改变条件、创造条件" },
+      { key: "D", text: "只要发挥主观能动性，一切主观愿望都能转化为现实条件" }
+    ],
+    answer: ["C"],
+    explanation: "条件对事物的发展具有支持或制约作用。条件是客观的，但人们不是消极被动的，人们可以在尊重客观规律的基础上改变条件、创造条件。A是宿命论；B、D夸大主观意志，走向唯意志论。",
+    trap: "‘创造条件’不等于‘任意创造条件’，前提必须是‘尊重客观规律’！",
+    mnemonic: "条件客观不容任性，尊重规律方能造境。"
+  },
+  {
+    id: 12,
+    chapter: 2,
+    chapterName: "第2章 唯物论与辩证法",
+    type: "single",
+    priority: "A级必背",
+    stem: "区分新旧事物的根本标志在于（ ）",
+    options: [
+      { key: "A", text: "事物产生时间出现的先后" },
+      { key: "B", text: "形式是否新颖或是否具有强大力量" },
+      { key: "C", text: "是否符合历史前进方向和客观规律" },
+      { key: "D", text: "是否已被大多数人普遍接受" }
+    ],
+    answer: ["C"],
+    explanation: "新事物是指符合历史前进方向、具有远大前途的东西；旧事物是丧失历史必然性、日趋灭亡的东西。不能凭出现时间先后、形式新奇与否或一时力量强弱来判断新旧事物。",
+    trap: "新事物刚出现时往往弱小，易被误判为力量弱就不是新事物；时间先后的表象常成考点陷阱。",
+    mnemonic: "新旧标准不看先来后到，只看合不合历史规律。"
+  },
+  {
+    id: 13,
+    chapter: 2,
+    chapterName: "第2章 唯物论与辩证法",
+    type: "multi",
+    priority: "A级必背",
+    stem: "关于唯物辩证法五对基本范畴中的“本质与现象”，下列说法正确的有（ ）",
+    options: [
+      { key: "A", text: "本质决定现象，现象表现本质" },
+      { key: "B", text: "真象表现本质，而假象是主观错觉不表现本质" },
+      { key: "C", text: "假象也是客观存在的，是从反面歪曲表现本质的现象" },
+      { key: "D", text: "必须透过纷繁复杂的现象抓住事物的内在本质" }
+    ],
+    answer: ["A", "C", "D"],
+    explanation: "B项是高频命题陷阱！假象不等于错觉。错觉是主观的心理感知错误；假象是客观存在的事物外部表现，假象同样表现本质，只不过是从消极、反面、歪曲的形式表现本质。因此真象和假象都表现本质。",
+    trap: "假象不是错觉！假象是客观的，错觉是主观的；假象也表现本质！",
+    mnemonic: "假象不是主观错觉，反面歪曲亦显本质。"
+  },
+  {
+    id: 14,
+    chapter: 2,
+    chapterName: "第2章 唯物论与辩证法",
+    type: "single",
+    priority: "A级必背",
+    stem: "唯物辩证法的“必然与偶然”范畴阐明了事物发生发展的前途命运。下列判断错误的是（ ）",
+    options: [
+      { key: "A", text: "必然存在于偶然之中，通过大量的偶然表现出来并为自己开辟道路" },
+      { key: "B", text: "偶然是必然的表现形式和补充，偶然背后隐藏着必然" },
+      { key: "C", text: "必然和偶然在一定条件下可以相互转化" },
+      { key: "D", text: "只要揭示了必然性，偶然性在事物发展中就是完全可有可无的" }
+    ],
+    answer: ["D"],
+    explanation: "偶然性绝非可有可无！偶然性是必然性的表现形式和必要补充，虽然偶然性不决定事物的总趋势，但它能够加速或延缓事物的发展进程，使发展带有特定细节和色彩。D项把偶然性贬低为可有可无，是机械决定论的错误观点。",
+    trap: "真题（如2024年第2题厄尔尼诺）常考：偶然性不是决定性的，但也绝不是可有可无的！",
+    mnemonic: "必然借偶然开道，偶然非可有可无。"
+  },
+  {
+    id: 15,
+    chapter: 2,
+    chapterName: "第2章 唯物论与辩证法",
+    type: "multi",
+    priority: "A级必背",
+    stem: "矛盾是唯物辩证法的实质和核心。关于矛盾的“同一性”与“斗争性”，下列说法正确的有（ ）",
+    options: [
+      { key: "A", text: "同一性是有条件的、相对的；斗争性是无条件的、绝对的" },
+      { key: "B", text: "同一性是指矛盾双方相互依存、相互贯通的性质和趋势" },
+      { key: "C", text: "斗争性是指矛盾双方相互排斥、相互分离的性质和趋势" },
+      { key: "D", text: "在矛盾推动事物发展中，同一性居于主导地位，斗争性居于从属地位" }
+    ],
+    answer: ["A", "B", "C"],
+    explanation: "D项错误：同一性和斗争性相结合，共同推动事物的发展，二者不可分割，不存在谁天然居于‘主导地位’谁‘从属’的问题。矛盾双方既对立又统一，由此推动事物的运动、变化和发展。",
+    trap: "考题常编造‘同一性起决定作用’或‘斗争性第一位’，二者结合起作用，没有从属主次划分！",
+    mnemonic: "同相对、斗绝对，结合发力推前进。"
+  },
+  {
+    id: 16,
+    chapter: 2,
+    chapterName: "第2章 唯物论与辩证法",
+    type: "single",
+    priority: "A级必背",
+    stem: "在唯物辩证法的发展观中，“和谐”的哲学实质是（ ）",
+    options: [
+      { key: "A", text: "完全消除了矛盾的绝对平衡状态" },
+      { key: "B", text: "矛盾的一种特殊表现形式，是相对的、有条件的" },
+      { key: "C", text: "事物停止了斗争性和同一性的运动" },
+      { key: "D", text: "否认对立、主张一切折中的调和论" }
+    ],
+    answer: ["B"],
+    explanation: "和谐是矛盾的一种特殊表现形式，体现了矛盾双方在相互依存中共同发展，它是有条件的、相对的。和谐并不意味着没有矛盾，矛盾是普遍存在的，正是矛盾的解决才推动了社会从不和谐走向新的和谐。",
+    trap: "和谐绝不等于无矛盾！否认矛盾就会陷入形而上学或庸俗折中主义。",
+    mnemonic: "和谐非无矛，相对又暂留。"
+  },
+  {
+    id: 17,
+    chapter: 2,
+    chapterName: "第2章 唯物论与辩证法",
+    type: "multi",
+    priority: "A级必背",
+    stem: "关于矛盾的普遍性与特殊性（共性与个性），下列认识正确的有（ ）",
+    options: [
+      { key: "A", text: "普遍性即矛盾无处不在、无时不有" },
+      { key: "B", text: "共性寓于个性之中，并通过个性表现出来" },
+      { key: "C", text: "没有个性就没有共性，共性包含了个性的全部特征" },
+      { key: "D", text: "人的认识一般规律是从个别到一般，再到个别" }
+    ],
+    answer: ["A", "B", "D"],
+    explanation: "C项错误：共性只概括了个性中共同的、本质的属性，个性比共性更丰富生动，共性不可能包含个性的‘全部特征’。A、B、D均正确，共性与个性辩证统一，是一切事物矛盾问题的精髓，也是‘解剖麻雀、试点先行’的哲学基础。",
+    trap: "‘共性包含个性’是高频陷阱！共性寓于个性之中，是个性包含共性，个性永远大于共性！",
+    mnemonic: "共性寓于个性中，个性比共性更丰富。"
+  },
+  {
+    id: 18,
+    chapter: 2,
+    chapterName: "第2章 唯物论与辩证法",
+    type: "multi",
+    priority: "A级必背",
+    stem: "在两点论与重点论的统一中，关于主要矛盾与矛盾主要方面的区别，下列说法正确的有（ ）",
+    options: [
+      { key: "A", text: "主要矛盾存在于复杂事物包含的诸多矛盾之中，对事物发展起决定作用" },
+      { key: "B", text: "矛盾主要方面是指一个矛盾内部处于支配地位、起主导作用的方面" },
+      { key: "C", text: "事物的性质主要由取得支配地位的矛盾的主要方面决定" },
+      { key: "D", text: "抓关键、牵牛鼻子体现了解决主要矛盾；分清主流和支流体现了把握矛盾主要方面" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "主要矛盾用于复杂事物，解决‘发展方向/中心任务’（牵牛鼻子、抓关键）；矛盾主要方面用于单一矛盾内部，决定‘事物的本质和属性’（主流支流、评判功过性质）。二者共同构成两点论与重点论的方法论基础。",
+    trap: "考题经常混淆‘牵牛鼻子’（主要矛盾）与‘定性质/看主流’（矛盾主要方面）。",
+    mnemonic: "中心关键主矛盾，性质主流看主方。"
+  },
+  {
+    id: 19,
+    chapter: 2,
+    chapterName: "第2章 唯物论与辩证法",
+    type: "single",
+    priority: "A级必背",
+    stem: "唯物辩证法的“度”是保持事物质的稳定性的数量界限。关于“度”的方法论启示是（ ）",
+    options: [
+      { key: "A", text: "必须坚持适度原则，防止过犹不及" },
+      { key: "B", text: "凡事都要追求质变，绝不能停留于量变" },
+      { key: "C", text: "数量变化只要一出现就必然导致事物根本性质的改变" },
+      { key: "D", text: "量变必然意味着社会的进步和发展" }
+    ],
+    answer: ["A"],
+    explanation: "度是质和量的统一，是保持事物质的稳定性的数量界限，两端叫做关节点或临界点。度要求我们在认识和处理问题时坚持适度原则。量变超出度才会发生质变；且质变不一定都是进步发展（倒退也是质变）。",
+    trap: "量变不等于进步，质变也不等于发展，唯有上升前进的运动才是发展！",
+    mnemonic: "适度原则防过犹，不越关节点保质。"
+  },
+  {
+    id: 20,
+    chapter: 2,
+    chapterName: "第2章 唯物论与辩证法",
+    type: "multi",
+    priority: "A级必背",
+    stem: "否定之否定规律揭示了事物发展的方向和道路。辩证否定观的实质是“扬弃”，其内涵包括（ ）",
+    options: [
+      { key: "A", text: "辩证否定是事物的自我否定，是事物内部矛盾运动的结果" },
+      { key: "B", text: "辩证否定是发展的环节，也是联系的环节" },
+      { key: "C", text: "辩证否定的实质是“扬弃”，即克服消极因素、保留积极因素" },
+      { key: "D", text: "事物发展表现为螺旋式上升或波浪式前进的过程" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "辩证否定观坚持自我否定（内因驱动），既克服又保留（扬弃），既是发展的环节也是联系的环节。否定之否定规律表明事物发展道路是波浪式前进、螺旋式上升，体现了前进性与曲折性的辩证统一。",
+    trap: "形而上学否定观主张‘全盘肯定’或‘全盘否定’（绝对否定），辩证否定则是批判继承的‘扬弃’。",
+    mnemonic: "扬弃＝既克服又保留，螺旋上升波浪进。"
+  },
+
+  // ========== 第三章 实践与认识及其发展规律 (10题) ==========
+  {
+    id: 21,
+    chapter: 3,
+    chapterName: "第3章 认识论",
+    type: "multi",
+    priority: "A级必背",
+    stem: "实践是认识论的基础。关于实践的基本特征与结构，下列判断正确的有（ ）",
+    options: [
+      { key: "A", text: "实践具有客观实在性、自觉能动性和社会历史性" },
+      { key: "B", text: "实践的基本结构由实践主体、实践客体和实践中介构成" },
+      { key: "C", text: "物质生产实践是人类最基本的实践活动" },
+      { key: "D", text: "主体和客体的相互作用是通过实践中介实现的" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "实践是人类能动地改造世界的社会性的客观物质活动。三特征：客观实在性、自觉能动性、社会历史性。三结构：主体、客体、中介。三类型：物质生产实践（最基础）、社会政治实践、科学文化实践。",
+    trap: "注意区分‘客观实在性’（实践是物质的）与‘自觉能动性’（实践受意识指导），二者高度统一于实践中。",
+    mnemonic: "三特征：客、动、社；三结构：主、客、介；基础类型：物质生产。"
+  },
+  {
+    id: 22,
+    chapter: 3,
+    chapterName: "第3章 认识论",
+    type: "multi",
+    priority: "A级必背",
+    stem: "实践决定认识，实践是认识的基础。这种决定作用主要表现在（ ）",
+    options: [
+      { key: "A", text: "实践是认识的唯一来源" },
+      { key: "B", text: "实践是认识发展的根本动力" },
+      { key: "C", text: "实践是认识的目的" },
+      { key: "D", text: "实践是检验认识真理性的唯一标准" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "实践对认识的决定作用四重维度：来源（唯一源泉）、动力（提新课题新手段）、目的（指导实践改造世界）、唯一检验标准（实践具有直接现实性）。认识通过反作用指导实践。",
+    trap: "注意区分‘认识的来源’（唯一：实践）与‘获得认识的途径’（两条：直接经验与间接经验）。",
+    mnemonic: "实践决定认识四要件：来源、动力、目的、标准。"
+  },
+  {
+    id: 23,
+    chapter: 3,
+    chapterName: "第3章 认识论",
+    type: "single",
+    priority: "A级必背",
+    stem: "关于感性认识与理性认识的辩证关系，下列表述错误的是（ ）",
+    options: [
+      { key: "A", text: "感性认识是理性认识的基础，理性认识依赖于感性认识" },
+      { key: "B", text: "感性认识有待于发展和深化为理性认识" },
+      { key: "C", text: "感性认识反映事物的本质，理性认识反映事物的现象" },
+      { key: "D", text: "感性认识和理性认识相互渗透、相互包含" }
+    ],
+    answer: ["C"],
+    explanation: "C项颠倒了二者对象：感性认识反映事物的现象、外部联系；理性认识反映事物的本质、全体和内部规律。从感性到理性的第一次飞跃条件是：占有丰富真实的感性材料，并运用科学思维加工（去粗取精、由此及彼等）。",
+    trap: "感性对现象，理性对本质！绝不可颠倒。",
+    mnemonic: "感性看皮毛现象，理性抓骨髓本质。"
+  },
+  {
+    id: 24,
+    chapter: 3,
+    chapterName: "第3章 认识论",
+    type: "single",
+    priority: "A级必背",
+    stem: "认识运动过程中存在两次飞跃。其中第二次飞跃是指（ ）",
+    options: [
+      { key: "A", text: "从实践到感性认识" },
+      { key: "B", text: "从感性认识到理性认识" },
+      { key: "C", text: "从理性认识到实践" },
+      { key: "D", text: "从真理到价值" }
+    ],
+    answer: ["C"],
+    explanation: "第一次飞跃是从感性认识到理性认识；第二次飞跃是从理性认识到实践。第二次飞跃是更为重要的飞跃，因为认识世界的最终目的是为了改造世界，且理性认识只有回到实践中才能得到检验和发展。",
+    trap: "考题经常设问‘哪一次飞跃是更为重要的飞跃’，必须牢记是第二次（从认识到实践）！",
+    mnemonic: "一跃得理论，二跃归实践；二跃更关键，知行方合一。"
+  },
+  {
+    id: 25,
+    chapter: 3,
+    chapterName: "第3章 认识论",
+    type: "multi",
+    priority: "A级必背",
+    stem: "认识运动是一个辩证发展过程。关于认识过程的“反复性”与“无限性”，下列表述正确的有（ ）",
+    options: [
+      { key: "A", text: "认识受到客观事物复杂性及其发展暴露程度的限制" },
+      { key: "B", text: "认识受到主体立场、观点、知识结构和实践水平的限制" },
+      { key: "C", text: "物质世界是无限发展的，因而人类认识也是永无止境的" },
+      { key: "D", text: "认识运动的总规律是“实践—认识—再实践—再认识”循环往复以至无穷" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "认识的反复性是因为客体暴露需要过程，主体认识受历史条件限制；认识的无限性是因为客观世界不断发展。认识运动不是封闭的圆圈，而是螺旋式上升，主观与客观的统一是具体的历史的统一。",
+    trap: "主观与客观的统一步伐必须随历史前进，不能固步自封或把真理僵死化。",
+    mnemonic: "反复因局限，无限因发展，螺旋式上升迈向前。"
+  },
+  {
+    id: 26,
+    chapter: 3,
+    chapterName: "第3章 认识论",
+    type: "single",
+    priority: "A级必背",
+    stem: "真理是人们对客观事物及其规律的正确反映。真理的“客观性”决定了（ ）",
+    options: [
+      { key: "A", text: "真理的内容和检验真理的标准都是客观的" },
+      { key: "B", text: "真理的形式是客观的" },
+      { key: "C", text: "真理是不依赖于人的意识的客观物质" },
+      { key: "D", text: "在同一条件下，对同一客观对象的正确认识可以有多个" }
+    ],
+    answer: ["A"],
+    explanation: "真理的内容是客观的（反映规律），检验标准实践也是客观的。但真理的形式是主观的（概念、理论属于意识范畴），因此不能说真理是客观物质。真理具有一元性，同一条件下对同一对象正确认识只有一个。",
+    trap: "真理的内容是客观的，形式是主观的！真理属于认识范畴，不是物质！",
+    mnemonic: "真理内容客观性，表现形式归主观；一元排众谬。"
+  },
+  {
+    id: 27,
+    chapter: 3,
+    chapterName: "第3章 认识论",
+    type: "multi",
+    priority: "A级必背",
+    stem: "关于真理的绝对性与相对性，下列观点符合马克思主义认识论的有（ ）",
+    options: [
+      { key: "A", text: "任何真理都包含着与客观对象相符合的客观内容，这一点是绝对的" },
+      { key: "B", text: "任何真理都只是对客观世界一定范围和一定程度的正确反映，这一点是相对的" },
+      { key: "C", text: "真理是由相对走向绝对的永无止境的发展过程" },
+      { key: "D", text: "割裂绝对与相对会导致绝对主义（教条主义）或相对主义（怀疑主义）" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "真理是绝对性与相对性的辩证统一。绝对性体现真理的确定性、客观性；相对性体现真理在广度和深度上的有限性。无数相对真理的总和构成绝对真理。割裂二者，或导致教条主义（把真理僵化），或导致相对主义（否认客观真理）。",
+    trap: "真题考点：每个相对真理都包含绝对真理颗粒；不能把认识的有限性当成‘不可知’。",
+    mnemonic: "绝对保内容，相对限条件；无数相对汇绝对。"
+  },
+  {
+    id: 28,
+    chapter: 3,
+    chapterName: "第3章 认识论",
+    type: "single",
+    priority: "A级必背",
+    stem: "实践作为检验真理的唯一标准，是由（ ）决定的。",
+    options: [
+      { key: "A", text: "真理的本性和实践的特点" },
+      { key: "B", text: "大多数人的赞同与认可" },
+      { key: "C", text: "权威人士和导师的理论论断" },
+      { key: "D", text: "逻辑证明的严密性" }
+    ],
+    answer: ["A"],
+    explanation: "实践是检验真理的唯一标准，是由真理的本性（主观与客观相符合）和实践的特点（直接现实性）决定的。实践能够把主观与客观联系起来加以对照。逻辑证明只能作为辅助手段，不能代替实践标准。",
+    trap: "逻辑证明是有力工具，但不能作为检验真理的标准，更不能替代实践！",
+    mnemonic: "真理要主客相符，唯实践具直接现实性以验之。"
+  },
+  {
+    id: 29,
+    chapter: 3,
+    chapterName: "第3章 认识论",
+    type: "multi",
+    priority: "A级必背",
+    stem: "实践标准的“确定性”与“不确定性”辩证统一。其中实践标准的“不确定性”是指（ ）",
+    options: [
+      { key: "A", text: "实践作为检验真理的标准完全是靠不住的" },
+      { key: "B", text: "一定历史阶段的具体实践具有局限性，不能完全证实或驳倒一切认识" },
+      { key: "C", text: "已经被实践证实的真理，在实践进一步发展中可能被推翻并证明为绝对谬误" },
+      { key: "D", text: "实践检验认识真理性的过程不是一次完成的，而是一个长期的发展过程" }
+    ],
+    answer: ["B", "D"],
+    explanation: "确定性是指只有实践才是唯一标准；不确定性是指具体历史阶段的实践受历史条件制约，检验真理是一个持续深化的过程。A否认真理客观性，C是相对主义诡辩论（真理不会被推翻为绝对谬误，而是适用条件更精准）。",
+    trap: "注意‘不确定性’不等于‘不可知’或‘主观随意’，而是指‘历史局限与过程性’！",
+    mnemonic: "确定在唯一，不确定在历史局限与深化过程。"
+  },
+  {
+    id: 30,
+    chapter: 3,
+    chapterName: "第3章 认识论",
+    type: "multi",
+    priority: "A级必背",
+    stem: "成功的实践必然是真理尺度与价值尺度的辩证统一。关于真理尺度与价值尺度的关系，下列说法正确的有（ ）",
+    options: [
+      { key: "A", text: "真理尺度要求按事物的规律性行动，体现“合规律性”" },
+      { key: "B", text: "价值尺度要求按人类自身的需要行动，体现“合目的性”" },
+      { key: "C", text: "任何成功的实践都必须既坚持科学精神，又坚持人文精神" },
+      { key: "D", text: "在实践中，真理尺度可以被价值尺度所取代，即‘有用即真理’" }
+    ],
+    answer: ["A", "B", "C"],
+    explanation: "D项是实用主义的典型谬论。真理与价值统一于实践，但不能以‘有用’代替‘真实’。真理尺度回答‘是什么/怎么是’，价值尺度回答‘要什么/值不值’。既要合规律，又要合目的。",
+    trap: "‘有用即真理’是彻头彻尾的唯心主义主观真理论，绝不可选！",
+    mnemonic: "真理求真合规律，价值求善合目的；二者统一不可偏废。"
+  },
+
+  // ========== 第四章 人类社会及其发展规律 (10题) ==========
+  {
+    id: 31,
+    chapter: 4,
+    chapterName: "第4章 唯物史观",
+    type: "single",
+    priority: "A级必背",
+    stem: "唯物史观与唯心史观的分水岭，主要在于如何回答（ ）",
+    options: [
+      { key: "A", text: "世界是普遍联系还是孤立隔绝的问题" },
+      { key: "B", text: "社会存在与社会意识何者为第一性的问题" },
+      { key: "C", text: "是否承认阶级斗争的存在" },
+      { key: "D", text: "是否承认科学技术是第一生产力" }
+    ],
+    answer: ["B"],
+    explanation: "唯物史观与唯心史观的根本分歧与分水岭，在于对社会存在与社会意识的关系问题何者为第一性、何者起决定作用的不同回答。唯物史观认为社会存在决定社会意识；唯心史观颠倒了二者关系。",
+    trap: "考题经常拿‘阶级斗争’来干扰，资产阶级历史学家也承认阶级斗争，分水岭唯有‘社会存在与社会意识何者第一性’。",
+    mnemonic: "历史观分界碑：社会存在与社会意识谁说了算。"
+  },
+  {
+    id: 32,
+    chapter: 4,
+    chapterName: "第4章 唯物史观",
+    type: "multi",
+    priority: "A级必背",
+    stem: "社会意识具有相对独立性，其突出表现和核心特征主要包括（ ）",
+    options: [
+      { key: "A", text: "社会意识与社会存在发展的不完全同步性和不平衡性" },
+      { key: "B", text: "各种社会意识形式之间相互影响且具有历史继承性" },
+      { key: "C", text: "社会意识对社会存在具有能动的反作用（这是最突出的表现）" },
+      { key: "D", text: "社会意识的发展能够脱离社会存在并决定社会存在的演变" }
+    ],
+    answer: ["A", "B", "C"],
+    explanation: "社会意识的相对独立性表现在同步性不平衡、历史继承性以及相互影响，而其最突出的表现是对社会存在的能动反作用。D项错误，相对独立性绝不等于脱离社会存在，更不可能决定社会存在。",
+    trap: "‘相对独立’绝非‘绝对独立’！说社会意识能决定社会存在即陷入唯心史观。",
+    mnemonic: "不完全同步、相互影响并继承、能动反作用最突出。"
+  },
+  {
+    id: 33,
+    chapter: 4,
+    chapterName: "第4章 唯物史观",
+    type: "multi",
+    priority: "A级必背",
+    stem: "生产力是人类社会发展的最终决定力量。下列关于生产力构成的表述，正确的有（ ）",
+    options: [
+      { key: "A", text: "生产力三要素包括劳动者、劳动资料和劳动对象" },
+      { key: "B", text: "劳动者是生产力中最活跃、最核心的决定性因素" },
+      { key: "C", text: "生产工具是衡量社会生产力发展水平的客观尺度，是区分经济时代的标志" },
+      { key: "D", text: "科学技术是第一生产力，是生产力系统中的独立实体性要素" }
+    ],
+    answer: ["A", "B", "C"],
+    explanation: "D项错误：科学技术不是‘独立实体性要素’，而是渗透性、智力性要素，它通过渗透到劳动者、劳动工具、劳动对象中转化为现实的现实生产力。劳动资料（核心是生产工具）与劳动对象合称生产资料。",
+    trap: "科技是第一生产力，但不是独立实体要素！必须渗透进三实体要素中转化！",
+    mnemonic: "三实体：人（劳动者）、具（工具）、物（对象）；工具分时代，科技靠渗透。"
+  },
+  {
+    id: 34,
+    chapter: 4,
+    chapterName: "第4章 唯物史观",
+    type: "single",
+    priority: "A级必背",
+    stem: "生产关系是人们在物质生产过程中形成的不以人的意志为转移的经济关系。其中最基本、起决定作用的方面是（ ）",
+    options: [
+      { key: "A", text: "生产资料所有制关系" },
+      { key: "B", text: "生产中人与人的地位和相互关系" },
+      { key: "C", text: "产品的分配关系" },
+      { key: "D", text: "产品的消费与交换关系" }
+    ],
+    answer: ["A"],
+    explanation: "生产关系包括三方面：生产资料所有制、人与人关系、产品分配。其中生产资料所有制是最基本的、具有决定意义的方面，它是区分不同社会经济制度的根本标志。",
+    trap: "分配关系往往最受群众关注，但在马克思主义哲学中，所有制才是决定分配的基础！",
+    mnemonic: "生产关系三要素，所有制是根与核。"
+  },
+  {
+    id: 35,
+    chapter: 4,
+    chapterName: "第4章 唯物史观",
+    type: "multi",
+    priority: "A级必背",
+    stem: "关于经济基础与上层建筑的辩证关系，下列表述正确的有（ ）",
+    options: [
+      { key: "A", text: "经济基础是指由一定发展阶段的生产力所决定的生产关系的总和" },
+      { key: "B", text: "上层建筑分为意识形态（观念上层建筑）和政治法律制度及设施（政治上层建筑）" },
+      { key: "C", text: "国家政权是政治上层建筑的核心" },
+      { key: "D", text: "上层建筑对经济基础的反作用归根到底取决于其是否服务于先进生产力的发展" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "全部正确。经济基础是生产关系总和（不能等同于物质财富）；上层建筑包括观念与政治两大块，国家政权是核心。上层建筑促进社会发展的根本标准是看其服务的经济基础是否适应生产力。",
+    trap: "国家政权是核心，军队是国家政权的主要支柱；判断上层建筑先进与否归根到底看生产力。",
+    mnemonic: "经济基础乃关系总和，政权是上层建筑核；促不促发展，最终看生产力。"
+  },
+  {
+    id: 36,
+    chapter: 4,
+    chapterName: "第4章 唯物史观",
+    type: "multi",
+    priority: "A级必背",
+    stem: "唯物史观构建了严谨的社会历史动力系统。关于各项动力的定位，下列匹配完全正确的有（ ）",
+    options: [
+      { key: "A", text: "社会基本矛盾——人类社会发展的根本动力" },
+      { key: "B", text: "生产力——社会发展和进步的最终决定力量" },
+      { key: "C", text: "阶级斗争——阶级社会发展的直接动力" },
+      { key: "D", text: "社会革命——实现社会形态变革的重要途径（首要标志是国家政权转移）" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "精准掌握大纲动力体系词：根本动力（生产力与生产关系、经济基础与上层建筑矛盾）；最终决定力量（生产力）；直接动力（阶级斗争）；重大变革途径与首要标志（社会革命与政权转移）；重要动力（改革、科技）。",
+    trap: "区分‘根本动力’（基本矛盾）与‘最终决定力量’（生产力）与‘直接动力’（阶级斗争）。",
+    mnemonic: "根本归两矛盾，最终在生产力，直接找阶级斗争，革命夺政权。"
+  },
+  {
+    id: 37,
+    chapter: 4,
+    chapterName: "第4章 唯物史观",
+    type: "single",
+    priority: "A级必背",
+    stem: "马克思在《关于费尔巴哈的提纲》中指出：“人的本质不是单个人所固有的抽象物，在其现实性上，它是一切（ ）的总和。”",
+    options: [
+      { key: "A", text: "社会关系" },
+      { key: "B", text: "经济利益" },
+      { key: "C", text: "思想观念" },
+      { key: "D", text: "政治权利" }
+    ],
+    answer: ["A"],
+    explanation: "马克思给人的本质下的科学定义：“在其现实性上，它是一切社会关系的总和。”人是社会的人，不能离开具体的历史社会关系去抽象谈论人性和天性。",
+    trap: "不能把人的本质抽象化、生物本能化（如费尔巴哈把人归结为自然生物）。",
+    mnemonic: "现实性上，人是社会关系总和。"
+  },
+  {
+    id: 38,
+    chapter: 4,
+    chapterName: "第4章 唯物史观",
+    type: "multi",
+    priority: "A级必背",
+    stem: "人民群众是历史的创造者。人民群众创造历史的伟大作用主要体现在（ ）",
+    options: [
+      { key: "A", text: "人民群众是社会物质财富的创造者" },
+      { key: "B", text: "人民群众是社会精神财富的创造者" },
+      { key: "C", text: "人民群众是社会变革的决定力量" },
+      { key: "D", text: "人民群众创造历史的活动不受任何既定历史条件的制约" }
+    ],
+    answer: ["A", "B", "C"],
+    explanation: "人民群众的历史作用三维度：创造物质财富、创造精神财富、社会变革决定力量。D项错误，唯物史观强调人们自己创造自己的历史，但不是随心所欲地创造，必须受既定的客观历史条件的制约。",
+    trap: "人民群众创造历史受客观条件制约，不能随意创造！",
+    mnemonic: "创物质、创精神、推变革；活动受制于历史条件。"
+  },
+  {
+    id: 39,
+    chapter: 4,
+    chapterName: "第4章 唯物史观",
+    type: "multi",
+    priority: "A级必背",
+    stem: "党的群众路线是党的根本工作路线。关于群众观点与群众路线，下列对应正确的是（ ）",
+    options: [
+      { key: "A", text: "群众观点包括相信人民群众自己解放自己、全心全意为人民服务等" },
+      { key: "B", text: "群众路线的核心内容是一切为了群众，一切依靠群众" },
+      { key: "C", text: "群众路线的领导方法和工作方法是从群众中来，到群众中去" },
+      { key: "D", text: "群众路线是马克思主义唯物史观在实际工作中的生动运用" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "群众观点是坚定的思想基础（相信群众解放自己、全心为民、向民负责、向民学习）；群众路线是行动指南（一切为了群众，一切依靠群众，从群众中来，到群众中去）。",
+    trap: "分清群众路线的基本内容（一切为了、一切依靠）与方法（从群众中来到群众中去）。",
+    mnemonic: "为了依靠是宗旨，来去之间成方法。"
+  },
+  {
+    id: 40,
+    chapter: 4,
+    chapterName: "第4章 唯物史观",
+    type: "single",
+    priority: "B级考点",
+    stem: "评价历史人物时，必须坚持科学的评价方法。唯物史观主张的两种根本评价方法是（ ）",
+    options: [
+      { key: "A", text: "历史分析方法与阶级分析方法" },
+      { key: "B", text: "道德评判方法与功利评价方法" },
+      { key: "C", text: "动机评价方法与结果考量方法" },
+      { key: "D", text: "心理还原方法与文本考证方法" }
+    ],
+    answer: ["A"],
+    explanation: "唯物史观评价历史人物的方法论：一是历史分析方法（从特定历史背景和条件出发，不苛求前人）；二是阶级分析方法（看其代表哪个阶级阶层的利益与愿望）。",
+    trap: "切忌用现在的道德眼光或抽象标准去评判历史古人！",
+    mnemonic: "评价历史人物双刃剑：置身历史环境 + 剖析阶级属性。"
+  },
+
+  // ========== 第五章 资本主义的本质及规律 (14题) ==========
+  {
+    id: 41,
+    chapter: 5,
+    chapterName: "第5章 资本主义本质与规律",
+    type: "multi",
+    priority: "A级必背",
+    stem: "商品经济产生和存在的历史条件包括（ ）",
+    options: [
+      { key: "A", text: "社会分工的存在（必要条件）" },
+      { key: "B", text: "生产资料和劳动产品属于不同的所有者（决定性条件/充分条件）" },
+      { key: "C", text: "机器大工业的普及" },
+      { key: "D", text: "纸币与信用制度的高度发达" }
+    ],
+    answer: ["A", "B"],
+    explanation: "商品经济产生条件只有两个：社会分工（出现交换需要，必要条件）和生产资料及劳动产品归不同所有者（私有制决定了必须等价交换，决定性条件）。C、D属于商品经济高度发展后的产物。",
+    trap: "分清社会分工（必要条件）与私有制（决定性条件）。",
+    mnemonic: "商品经济两根桩：一有分工需互通，二有私产定等价。"
+  },
+  {
+    id: 42,
+    chapter: 5,
+    chapterName: "第5章 资本主义本质与规律",
+    type: "multi",
+    priority: "A级必背",
+    stem: "商品具有使用价值和价值两个因素。关于商品二因素的对立统一关系，下列表述正确的有（ ）",
+    options: [
+      { key: "A", text: "使用价值是商品的自然属性，是价值和交换价值的物质承担者" },
+      { key: "B", text: "价值是凝结在商品中无差别的一般人类劳动，是商品的社会属性和本质属性" },
+      { key: "C", text: "任何商品生产者或消费者都不可同时兼得商品的使用价值和价值" },
+      { key: "D", text: "具有使用价值的物品必定具有价值" }
+    ],
+    answer: ["A", "B", "C"],
+    explanation: "D项错误：阳光、空气有使用价值但没有包含人类劳动，没有价值；自己生产自己食用的粮食有使用价值但不是商品，没有价值。商品二因素对立统一：互相排斥（不可兼得），相互依存（使用价值是价值物质承担者）。",
+    trap: "有使用价值不一定有价值！但有价值的一定有使用价值。",
+    mnemonic: "自然属性使用价值，社会本质乃价值；二者排斥不可兼，互为依存成商品。"
+  },
+  {
+    id: 43,
+    chapter: 5,
+    chapterName: "第5章 资本主义本质与规律",
+    type: "multi",
+    priority: "A级必背",
+    stem: "马克思创立了劳动二重性学说，这是理解马克思主义政治经济学的枢纽。关于具体劳动与抽象劳动，下列说法正确的有（ ）",
+    options: [
+      { key: "A", text: "具体劳动创造商品的使用价值，反映人与自然的关系" },
+      { key: "B", text: "抽象劳动形成商品的价值实体，反映商品生产者之间的社会关系" },
+      { key: "C", text: "具体劳动和抽象劳动不是两次劳动，而是同一劳动过程的两个不同方面" },
+      { key: "D", text: "具体劳动随着人类历史发展终将消亡，抽象劳动将永恒存在" }
+    ],
+    answer: ["A", "B", "C"],
+    explanation: "D项错误：具体劳动反映人与自然关系，是人类生存不可缺少的永恒范畴；而抽象劳动反映的是商品生产者私有制关系，是一个历史范畴，随商品经济消亡而消亡。A、B、C均为正确核心表述。",
+    trap: "千万不要把具体劳动和抽象劳动理解成‘先做一次具体劳动，再做一次抽象劳动’！",
+    mnemonic: "具体劳动造有用（自然），抽象劳动凝价值（社会）；同一过程分两面。"
+  },
+  {
+    id: 44,
+    chapter: 5,
+    chapterName: "第5章 资本主义本质与规律",
+    type: "single",
+    priority: "A级必背",
+    stem: "商品的价值量是由生产商品的社会必要劳动时间决定的。当某行业的部门劳动生产率提高时，该部门在同一时间内（ ）",
+    options: [
+      { key: "A", text: "生产的商品数量增加，价值总量增加" },
+      { key: "B", text: "生产的商品数量增加，单位商品价值量下降，价值总量不变" },
+      { key: "C", text: "生产的商品数量不变，单位商品价值量下降" },
+      { key: "D", text: "生产的商品数量增加，单位商品价值量上升" }
+    ],
+    answer: ["B"],
+    explanation: "不论劳动生产率如何变化，同一劳动在同一时间内创造的价值总量不变。劳动生产率提高，生产的商品数量（使用价值量）同比例增加，分摊到每个单位商品的社会必要劳动时间减少，因而单位商品价值量与劳动生产率成反比。",
+    trap: "极其高频的计算与辨析考点：同一劳动同一时间‘价值总量永远不变’！",
+    mnemonic: "效率提高件数增，单件贬值总值恒。"
+  },
+  {
+    id: 45,
+    chapter: 5,
+    chapterName: "第5章 资本主义本质与规律",
+    type: "single",
+    priority: "A级必背",
+    stem: "货币是在长期交换发展中形成的固定充当一般等价物的特殊商品。货币最基本、最初始的职能是（ ）",
+    options: [
+      { key: "A", text: "价值尺度和流通手段" },
+      { key: "B", text: "流通手段和支付手段" },
+      { key: "C", text: "贮藏手段和世界货币" },
+      { key: "D", text: "价值尺度和贮藏手段" }
+    ],
+    answer: ["A"],
+    explanation: "货币具有价值尺度、流通手段、贮藏手段、支付手段、世界货币五大职能。其中价值尺度（观念上的货币）和流通手段（现实的货币，一手交钱一手交货）是货币的基本职能。",
+    trap: "区分‘流通手段’（一手交钱一手交货）与‘支付手段’（赊账、利息、工资等延期支付）。",
+    mnemonic: "五大职能两为基：尺量物价（尺度），手过商品（流通）。"
+  },
+  {
+    id: 46,
+    chapter: 5,
+    chapterName: "第5章 资本主义本质与规律",
+    type: "multi",
+    priority: "A级必背",
+    stem: "以私有制为基础的商品经济的基本矛盾是私人劳动与社会劳动的矛盾。之所以说它是基本矛盾，是因为（ ）",
+    options: [
+      { key: "A", text: "它决定着商品经济的本质及发展过程" },
+      { key: "B", text: "它是商品经济其他一切矛盾（如二因素、二重性）的基础" },
+      { key: "C", text: "它决定着商品生产者的命运（必须通过交换完成‘惊险的跳跃’）" },
+      { key: "D", text: "在资本主义制度下，它进一步发展为生产社会化与生产资料资本主义私人占有的矛盾" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "全选。在私有制商品经济中，生产资料私有制决定了劳动具有私人性质；社会分工决定了劳动具有社会性质。这一基本矛盾是商品经济所有内在矛盾的总根源，也演变成为资本主义的基本矛盾。",
+    trap: "马克思把商品到货币的成功卖出比作‘惊险的跳跃’，跳不过去摔碎的就是商品生产者！",
+    mnemonic: "私人社会两对立，矛盾根源定生死；惊险一跃成与败。"
+  },
+  {
+    id: 47,
+    chapter: 5,
+    chapterName: "第5章 资本主义本质与规律",
+    type: "multi",
+    priority: "A级必背",
+    stem: "劳动力成为商品是货币转化为资本的前提。劳动力成为商品的两个基本条件是（ ）",
+    options: [
+      { key: "A", text: "劳动者是自由人，能够把自己的劳动力当作商品来支配" },
+      { key: "B", text: "劳动者没有任何实现自己的劳动力所必需的生产资料，“自由”得一无所有" },
+      { key: "C", text: "劳动者具备高水平的专业技能与生产知识" },
+      { key: "D", text: "市场上存在着健全的现代雇佣用工法律体系" }
+    ],
+    answer: ["A", "B"],
+    explanation: "劳动力成为商品两个条件：①有人身自由（支配自己的劳动力）；②一无所有（丧失生产资料，必须靠出卖劳动力糊口）。资本家购买的是工人的‘劳动力’，而不是‘劳动’（劳动不是商品，不能被买卖）。",
+    trap: "核心辨析：资本家买的是工人的劳动力，劳动本身不是商品，劳动没有价值！",
+    mnemonic: "人身虽自由，两手空空无所有；出卖劳动力，货币转资本。"
+  },
+  {
+    id: 48,
+    chapter: 5,
+    chapterName: "第5章 资本主义本质与规律",
+    type: "single",
+    priority: "A级必背",
+    stem: "劳动力商品在使用价值上具有独特的特征，这种独特性在于它的使用（即劳动过程）（ ）",
+    options: [
+      { key: "A", text: "只能转移生产资料原有的旧价值" },
+      { key: "B", text: "能够创造出比自身价值更大的价值（剩余价值）" },
+      { key: "C", text: "不消耗任何体力与脑力" },
+      { key: "D", text: "完全消除了资本主义剥削的经济痕迹" }
+    ],
+    answer: ["B"],
+    explanation: "普通商品消费后价值消失或转移，而劳动力商品的使用价值就是劳动。在劳动过程中，劳动不仅能再生产出劳动力自身的价值，而且能创造出超过劳动力价值的余额——剩余价值，这就是资本价值增殖的秘密。",
+    trap: "劳动力是唯一能‘创造剩余价值’的特殊商品，生产资料只能转移旧价值！",
+    mnemonic: "使用价值大神奇，自产价值还超生（剩余价值）。"
+  },
+  {
+    id: 49,
+    chapter: 5,
+    chapterName: "第5章 资本主义本质与规律",
+    type: "multi",
+    priority: "A级必背",
+    stem: "马克思把资本区分为不变资本（c）与可变资本（v）。这一科学划分的依据与重大意义在于（ ）",
+    options: [
+      { key: "A", text: "划分依据是资本不同部分在剩余价值生产中所起的作用不同" },
+      { key: "B", text: "不变资本以生产资料形式存在，在生产中只转移价值而不发生增殖" },
+      { key: "C", text: "可变资本用来购买劳动力，在生产中由工人的抽象劳动创造出剩余价值（m）" },
+      { key: "D", text: "进一步揭示了剩余价值的源泉，为确定资本家对工人的剥削程度提供了科学依据" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "划分依据是在剩余价值生产中的不同作用：c转移不增殖，v再生产自身并增殖m。意义：揭示了雇佣工人的剩余劳动是剩余价值的唯一源泉；为计算剩余价值率（m'=m/v）揭示剥削程度提供科学依据。",
+    trap: "考题常故意将不变资本与可变资本的划分标准混淆为‘周转速度’（固定资本与流动资本才是按周转速度划分）！",
+    mnemonic: "c买设备料不增值，v买人工育剩余；m'=m/v验剥削。"
+  },
+  {
+    id: 50,
+    chapter: 5,
+    chapterName: "第5章 资本主义本质与规律",
+    type: "multi",
+    priority: "A级必背",
+    stem: "资本家获取剩余价值的基本方法包括绝对剩余价值生产和相对剩余价值生产。关于二者以及超额剩余价值的辨析，正确的有（ ）",
+    options: [
+      { key: "A", text: "绝对剩余价值是在必要劳动时间不变的条件下，延长工作日绝对长度或提高劳动强度实现的" },
+      { key: "B", text: "相对剩余价值是在工作日长度不变的条件下，缩短必要劳动时间而相对延长剩余劳动时间实现的" },
+      { key: "C", text: "相对剩余价值的实现以全社会劳动生产率的普遍提高为前提" },
+      { key: "D", text: "超额剩余价值是个别企业率先提高劳动生产率获得的，其客观后果是全社会普及并形成相对剩余价值" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "绝对剩余价值：硬拉长工时或加大强度；相对剩余价值：靠全社会效率提升使生活资料便宜、工人必要劳动时间缩短；超额剩余价值：个别资本家通过创新抢占优势差额，万马奔腾竞争的结果最终普惠成相对剩余价值。",
+    trap: "超额剩余价值是个别资本家拿的；相对剩余价值是整个资产阶级共同获得的！",
+    mnemonic: "绝对靠加班拼强度，相对靠科技缩必要；个别争超额，全社享相对。"
+  },
+  {
+    id: 51,
+    chapter: 5,
+    chapterName: "第5章 资本主义本质与规律",
+    type: "multi",
+    priority: "A级必背",
+    stem: "资本积累是资本主义扩大再生产的源泉。资本积累的必然历史后果包括（ ）",
+    options: [
+      { key: "A", text: "资本有机构成（c:v）不断提高" },
+      { key: "B", text: "相对过剩人口的形成（资本对劳动力需求的相对减少导致失业）" },
+      { key: "C", text: "社会财富占有出现两极分化（资产阶级财富积累，无产阶级贫困积累）" },
+      { key: "D", text: "资本主义基本矛盾加剧，最终敲响资本主义私有制的丧钟" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "资本积累即剩余价值资本化。伴随技术进步，技术构成提高决定价值构成（c:v资本有机构成）提高。这必然导致可变资本（用于雇工的资本）比重相对下降，产生大量失业即‘相对过剩人口’，贫富差距加剧。",
+    trap: "资本有机构成是‘c:v’，提高意味着机器厂房（c）占比上升，工人雇佣（v）相对下降！",
+    mnemonic: "积累必然提c:v，机器吃人人失业；贫富分化敲丧钟。"
+  },
+  {
+    id: 52,
+    chapter: 5,
+    chapterName: "第5章 资本主义本质与规律",
+    type: "multi",
+    priority: "A级必背",
+    stem: "产业资本在循环过程中要依次经历三个阶段，并采取三种职能形式。关于产业资本连续循环的必备条件，下列表述正确的有（ ）",
+    options: [
+      { key: "A", text: "经历购买阶段（货币资本）、生产阶段（生产资本）、售卖阶段（商品资本）" },
+      { key: "B", text: "产业资本的三种职能形式在空间上必须并存" },
+      { key: "C", text: "产业资本的三种职能形式在时间上必须继起" },
+      { key: "D", text: "社会总产品的实现问题是社会再生产的核心问题" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "全选。产业资本循环三阶段三形态：购买-货币资本（买要素）；生产-生产资本（创造价值m）；售卖-商品资本（变现价值m）。连续循环两条件：空间并存、时间继起。社会总产品实现（价值补偿+实物替换）是再生产核心。",
+    trap: "产业资本实现连续循环，‘空间上并存’与‘时间上继起’缺一不可！",
+    mnemonic: "三阶段三形态（货币、生产、商品）；空间要并存，时间要继起。"
+  },
+  {
+    id: 53,
+    chapter: 5,
+    chapterName: "第5章 资本主义本质与规律",
+    type: "multi",
+    priority: "A级必背",
+    stem: "资本主义经济危机爆发的根本原因与实质是（ ）",
+    options: [
+      { key: "A", text: "实质是生产相对过剩（相对于劳动人民有支付能力的需求而言）" },
+      { key: "B", text: "根本原因是生产社会化与生产资料资本主义私人占有之间的基本矛盾" },
+      { key: "C", text: "表现为个别企业内部生产的有组织性与整个社会生产无政府状态的矛盾" },
+      { key: "D", text: "表现为生产无限扩大的趋势与劳动人民有支付能力需求相对缩小的矛盾" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "经济危机实质不是‘绝对过剩’（吃不完用不尽），而是‘相对过剩’（老百姓买不起但资本家堆满仓库）。根本原因就是资本主义基本矛盾，并通过C、D两项具体的尖锐矛盾表现出来。周期性四阶段：危机、萧条、复苏、高涨。",
+    trap: "是‘相对过剩’，千万不可误选为‘绝对过剩’！",
+    mnemonic: "实质相对过剩，根源基本矛盾，企业有组织碰社会无政府。"
+  },
+  {
+    id: 54,
+    chapter: 5,
+    chapterName: "第5章 资本主义本质与规律",
+    type: "multi",
+    priority: "B级考点",
+    stem: "资本主义政治制度与意识形态在历史上具有进步意义，但由于其阶级局限性，其本质是（ ）",
+    options: [
+      { key: "A", text: "资本主义国家的国体是资产阶级专政，实质是维护资本剥削的工具" },
+      { key: "B", text: "资本主义民主实质是金钱操纵的精英统治" },
+      { key: "C", text: "法律面前人人平等掩盖了基于财富不平等的阶级实质不平等" },
+      { key: "D", text: "两党制或多党制实质是资产阶级内部各财团轮流坐庄分享权力" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "资本主义民主政治制度反封建具有历史进步性，但掩盖不了其阶级本质：金钱政治、资产阶级专政、形式平等掩盖实际不平等。资本主义意识形态是为资本家剥削提供合法性辩护的工具。",
+    trap: "考研政治对于西式民主的考察核心落脚在‘虚伪性’与‘资产阶级精英统治本质’。",
+    mnemonic: "形式平等掩实质不公，金钱操纵两党轮流转。"
+  },
+
+  // ========== 第六章 资本主义的发展及其趋势 (8题) ==========
+  {
+    id: 55,
+    chapter: 6,
+    chapterName: "第6章 资本主义发展及趋势",
+    type: "multi",
+    priority: "A级必背",
+    stem: "生产集中和资本集中发展到一定阶段必然引起垄断。垄断形成后，下列关于竞争的判断正确的有（ ）",
+    options: [
+      { key: "A", text: "垄断消除了自由竞争，使资本主义社会从此不存在任何竞争" },
+      { key: "B", text: "垄断不能消除竞争，反而使竞争更加复杂和剧烈" },
+      { key: "C", text: "垄断没有消除产生竞争的经济基础（商品经济与私有制依然存在）" },
+      { key: "D", text: "垄断组织必须通过竞争来维持和扩大自身的垄断地位" }
+    ],
+    answer: ["B", "C", "D"],
+    explanation: "高频命题点：垄断不能消除竞争！反而使竞争规模更大、手段更狠（不仅经济还有政治军事手段）、破坏性更强。因为商品经济和私有制未变，且社会生产多样不可能完全包揽。",
+    trap: "‘垄断消除了竞争’是绝对的错误命题，万勿掉入陷阱！",
+    mnemonic: "垄断未消竞争，反使竞争愈烈。"
+  },
+  {
+    id: 56,
+    chapter: 6,
+    chapterName: "第6章 资本主义发展及趋势",
+    type: "multi",
+    priority: "A级必背",
+    stem: "金融寡头是垄断资本主义的真正统治者。金融寡头在经济上和政治上控制国家的主要方式是（ ）",
+    options: [
+      { key: "A", text: "经济上通过“参与制”（掌握股票控制母子公司金字塔）" },
+      { key: "B", text: "政治上通过“个人联合”（亲信进入政府或收买政客）" },
+      { key: "C", text: "思想文化上控制报刊网络科研等舆论工具" },
+      { key: "D", text: "直接取消资本主义议会选举建立法西斯专政" }
+    ],
+    answer: ["A", "B", "C"],
+    explanation: "金融寡头经济统治靠‘参与制’；政治控制靠‘个人联合’（在政府任职、兼职或收买政要）；文化思想靠掌控舆论媒介和大学智库。D项不是通常的统治方式。",
+    trap: "必须精准记忆：经济上叫‘参与制’，政治上叫‘个人联合’，常考对应匹配题！",
+    mnemonic: "经济统治参与制，政治操控个联行。"
+  },
+  {
+    id: 57,
+    chapter: 6,
+    chapterName: "第6章 资本主义发展及趋势",
+    type: "single",
+    priority: "A级必背",
+    stem: "垄断价格包括垄断高价和垄断低价。垄断价格的制定和实行（ ）",
+    options: [
+      { key: "A", text: "从根本上否定了价值规律" },
+      { key: "B", text: "并未否定价值规律，全社会商品价格总额仍然等于价值总额" },
+      { key: "C", text: "表明价值规律在垄断资本主义阶段已经完全失效" },
+      { key: "D", text: "意味着垄断资本家凭空凭纸面造出了剩余价值" }
+    ],
+    answer: ["B"],
+    explanation: "公式：垄断价格 = 成本价格 + 平均利润 + 垄断利润。垄断价格并未否定价值规律：垄断利润不能凭空产生，归根结底来自无产阶级创造的剩余价值；全社会看价格总额等于价值总额，只是剩余价值在全社会的再瓜分。",
+    trap: "千万不要以为‘价格背离价值’就是‘否定了价值规律’！全社会总盘子依然守恒！",
+    mnemonic: "垄断高价不废规律，全社总额依然守恒。"
+  },
+  {
+    id: 58,
+    chapter: 6,
+    chapterName: "第6章 资本主义发展及趋势",
+    type: "multi",
+    priority: "A级必背",
+    stem: "国家垄断资本主义是国家政权和私人垄断资本融合在一起的垄断资本主义。关于其形式与实质，正确的有（ ）",
+    options: [
+      { key: "A", text: "形式包括国营企业、公私合营企业、宏观调控规制等" },
+      { key: "B", text: "实质是资产阶级国家利用国家机器为私人垄断资本谋取高额利润服务" },
+      { key: "C", text: "表明资本主义生产关系在自身范围内进行了局部调整" },
+      { key: "D", text: "从根本上改变了资本主义私有制的性质和剥削关系" }
+    ],
+    answer: ["A", "B", "C"],
+    explanation: "D项错误：国家垄断资本主义依然是资本主义，并未改变私有制和雇佣劳动的剥削性质，没有消除资本主义的基本矛盾。A、B、C正确揭示了其调控形式、阶级实质和局部改良特征。",
+    trap: "任何资本主义新形态都没有改变‘私有制’和‘雇佣劳动剥削’本质！",
+    mnemonic: "国垄融合服务资本家，框架内改良未改剥削身。"
+  },
+  {
+    id: 59,
+    chapter: 6,
+    chapterName: "第6章 资本主义发展及趋势",
+    type: "single",
+    priority: "A级必背",
+    stem: "当代经济全球化迅猛发展，推动经济全球化深入发展的根本动力是（ ）",
+    options: [
+      { key: "A", text: "科学技术的进步和生产力的发展" },
+      { key: "B", text: "跨国公司的全球扩张欲望" },
+      { key: "C", text: "国际货币基金组织与世贸组织的推动" },
+      { key: "D", text: "发展中国家工业化进程的启动" }
+    ],
+    answer: ["A"],
+    explanation: "根本动力是科学技术的进步和生产力的发展。跨国公司是主导载体，各国体制改革与贸易自由化是制度保障，国际经济组织是协调工具。",
+    trap: "根本动力永远从‘生产力/科技’角度找，不要选成‘跨国公司’（这是主导载体）。",
+    mnemonic: "全球化根本动力：生产力大飞跃与科技进步。"
+  },
+  {
+    id: 60,
+    chapter: 6,
+    chapterName: "第6章 资本主义发展及趋势",
+    type: "multi",
+    priority: "A级必背",
+    stem: "第二次世界大战后，当代资本主义发生了诸多新变化。下列属于其新变化主要表现的有（ ）",
+    options: [
+      { key: "A", text: "生产资料所有制：法人资本所有制（机构投资者）崛起" },
+      { key: "B", text: "劳资与分配关系：职工持股、按技术要素参与分配与‘福利国家’制度" },
+      { key: "C", text: "阶级阶层：高级技术雇员、管理人员及中产群体壮大" },
+      { key: "D", text: "经济调节：市场机制与国家干预、财政货币政策协同运行" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "大纲概括二战后资本主义新变化：所有制（法人资本主导）；劳资与分配（缓和矛盾、福利制度）；社会阶层（白领技术人员增加）；经济调节（国家宏观调控混合经济）；政治制度（公民权利形式扩大）。",
+    trap: "新变化多选题往往全选，但切记选项中如果说‘消除了阶级剥削’必须排除！",
+    mnemonic: "法人所有制、福利社保扩、白领中产增、国家调控显。"
+  },
+  {
+    id: 61,
+    chapter: 6,
+    chapterName: "第6章 资本主义发展及趋势",
+    type: "multi",
+    priority: "A级必背",
+    stem: "如何正确认识当代资本主义新变化的原因与实质？下列说法正确的有（ ）",
+    options: [
+      { key: "A", text: "科技革命和生产力发展是新变化的根本推动力量" },
+      { key: "B", text: "工人阶级争取自身权利的斗争与社会主义示范效应推动了改良" },
+      { key: "C", text: "新变化是在资本主义私有制制度框架内进行的自我调节和局部改良" },
+      { key: "D", text: "新变化没有改变资本主义私有制和雇佣劳动剥削的本质" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "2025年真题第19题直接考查点：当代资本主义新变化是资本主义生产关系在自身范围内的局部调整，没有改变私有制本质，没有消除基本矛盾，更没有改变工人受剥削的地位。",
+    trap: "看透实质：任凭福利搞得多好，资本主义骨子里依然是‘私有剥削制’！",
+    mnemonic: "框架内改良，未改私有身；科技推外力，难解基本矛。"
+  },
+  {
+    id: 62,
+    chapter: 6,
+    chapterName: "第6章 资本主义发展及趋势",
+    type: "single",
+    priority: "B级考点",
+    stem: "资本主义必然走向灭亡、社会主义必然胜利。社会主义取代资本主义是一个长期的历史过程，其长期性的根本原因在于（ ）",
+    options: [
+      { key: "A", text: "资本主义基本矛盾运动的复杂性和生产关系自身调节潜能的逐步释放" },
+      { key: "B", text: "无产阶级力量的弱小与无法组织化" },
+      { key: "C", text: "社会主义思想并未被人民群众真正掌握" },
+      { key: "D", text: "帝国主义国家完全掌控了未来世界的发展走势" }
+    ],
+    answer: ["A"],
+    explanation: "长期性原因：资本主义内部生产关系仍在调整并容纳生产力；经济文化落后国家建设社会主义具有复杂长期性；世界格局充满斗争曲折。B、C、D表述皆错误。",
+    trap: "‘必然性’（历史趋势不可挡）与‘长期性曲折性’（漫长探索）必须辩证统筹。",
+    mnemonic: "必然灭亡定大势，长期曲折看潜能释放与现实博弈。"
+  },
+
+  // ========== 第七章 社会主义社会的发展及其规律 (6题) ==========
+  {
+    id: 63,
+    chapter: 7,
+    chapterName: "第7章 科学社会主义",
+    type: "multi",
+    priority: "A级必背",
+    stem: "19世纪初期以圣西门、傅立叶、欧文为代表的空想社会主义是科学社会主义的直接理论来源。空想社会主义的历史局限性在于（ ）",
+    options: [
+      { key: "A", text: "未能揭示资本主义必然灭亡和社会主义必然胜利的客观规律" },
+      { key: "B", text: "未能找到变革资本主义社会的坚定阶级力量（无产阶级）" },
+      { key: "C", text: "未能找到推翻旧制度、实现新社会的正确途径（寄望道德劝说富人施舍）" },
+      { key: "D", text: "未能揭露和批判资本主义制度的种种罪恶与弊端" }
+    ],
+    answer: ["A", "B", "C"],
+    explanation: "D项是空想社会主义的历史功绩，而非局限性（他们深刻揭露了资本主义罪恶）。局限性三大条：①不懂客观规律（唯心史观）；②找不到阶级力量（视无产阶级为纯受苦群体）；③找不到革命道路（和平劝善空想）。",
+    trap: "空想社会主义‘揭露批判了资本主义’是其巨大贡献，不能错选为局限性！",
+    mnemonic: "三局限：不知规律、不识阶级力量、不走革命道路。"
+  },
+  {
+    id: 64,
+    chapter: 7,
+    chapterName: "第7章 科学社会主义",
+    type: "multi",
+    priority: "A级必背",
+    stem: "科学社会主义从理论到实践经历了波澜壮阔的发展历程。关于这一历史进程的伟大飞跃，表述正确的有（ ）",
+    options: [
+      { key: "A", text: "唯物史观与剩余价值学说创立，使社会主义由空想变为科学" },
+      { key: "B", text: "1848年《共产党宣言》发表，标志着科学社会主义的公开问世" },
+      { key: "C", text: "列宁领导的俄国十月革命胜利，使社会主义从理论变为现实" },
+      { key: "D", text: "第二次世界大战后欧亚多国建立社会主义政权，实现了从一国实践到多国发展的飞跃" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "全选。四大飞跃脉络：空想到科学（两大理论发现+共产党宣言）；理论到现实（十月革命）；一国到多国（二战后胜利）；多国挫折到中国特色社会主义生机勃勃。",
+    trap: "必须理清‘空想->科学’、‘理论->现实’、‘一国->多国’三大跨越的标志事件！",
+    mnemonic: "两论成科学，宣言告天下，十月现真身，二战跨多国。"
+  },
+  {
+    id: 65,
+    chapter: 7,
+    chapterName: "第7章 科学社会主义",
+    type: "multi",
+    priority: "A级必背",
+    stem: "科学社会主义的一般原则是马克思主义政党进行革命、建设和改革的根本指针。下列属于科学社会主义核心原则的有（ ）",
+    options: [
+      { key: "A", text: "人类社会由低级向高级发展是资本主义基本矛盾运动的必然结果" },
+      { key: "B", text: "无产阶级政党的领导是社会主义革命、建设和改革的根本保证" },
+      { key: "C", text: "建立以公有制为主体的社会主义经济基础，实行按劳分配" },
+      { key: "D", text: "大力解放和发展生产力，消灭剥削，实现共同富裕" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "大纲列明科学社会主义一般原则包括：客观规律发展必然、无产阶级政党领导、消灭私有制建立公有制经济基础、按劳分配、解放生产力共同富裕、人民当家作主民主政治、文化繁荣促进人的全面发展、国际主义维护和平。",
+    trap: "一般原则体现本质属性，必须始终坚守；但不能把它当成现成教条。",
+    mnemonic: "党的领导是保证，公有分配是基石，共同富裕是目的。"
+  },
+  {
+    id: 66,
+    chapter: 7,
+    chapterName: "第7章 科学社会主义",
+    type: "single",
+    priority: "A级必背",
+    stem: "对待科学社会主义一般原则的正确态度是（ ）",
+    options: [
+      { key: "A", text: "照搬照抄别国现成经验，把一般原则当作万应药方" },
+      { key: "B", text: "必须始终坚持一般原则，同时紧密结合本国实际和时代特征进行创新" },
+      { key: "C", text: "时代已经发生变化，科学社会主义一般原则大多已过时" },
+      { key: "D", text: "只强调本国国情特殊，可以随意背离科学社会主义的核心原则" }
+    ],
+    answer: ["B"],
+    explanation: "2025年真题第20题考点：科学社会主义原则必须坚持，背离原则就会迷失方向导致失败；但原则不是僵死教条，必须与本国实际和时代特征相结合，走自己的道路。",
+    trap: "反对教条主义（照抄照搬），也坚决反对修正主义（背离放弃原则）！",
+    mnemonic: "坚持原则不移易，结合国情不教条。"
+  },
+  {
+    id: 67,
+    chapter: 7,
+    chapterName: "第7章 科学社会主义",
+    type: "multi",
+    priority: "A级必背",
+    stem: "经济文化相对落后的国家建设社会主义具有长期性和艰巨性。造成这一特点的主要原因包括（ ）",
+    options: [
+      { key: "A", text: "生产力发展水平相对落后，商品经济不发达" },
+      { key: "B", text: "封建传统思想残余较重，缺乏现代民主法治文化积淀" },
+      { key: "C", text: "长期面临资本主义发达国家的政治包围、经济封锁与和平演变渗透" },
+      { key: "D", text: "缺乏成熟现成的经验，必须在不断的摸索和改革中前行" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "落后国家先建立社会主义制度，既有国内经济文化基础薄弱的历史原因，也有国际西方资本围追堵截的外部挑战，还有体制机制制度探索的艰巨性，决定了长期性与艰巨性。",
+    trap: "落后国家建设社会主义既有内部生产力底子薄，更有外部帝国主义敌对环境。",
+    mnemonic: "底子薄、封存深、外敌压、经验缺，注定长期艰巨路。"
+  },
+  {
+    id: 68,
+    chapter: 7,
+    chapterName: "第7章 科学社会主义",
+    type: "single",
+    priority: "A级必背",
+    stem: "苏联解体和东欧剧变给国际共产主义运动带来了严重挫折。从唯物辩证法看，这表明（ ）",
+    options: [
+      { key: "A", text: "社会主义必然灭亡，资本主义制度是历史的终结" },
+      { key: "B", text: "科学社会主义理论本身存在根本性逻辑错误" },
+      { key: "C", text: "事物发展是前进性与曲折性的统一，曲折没有改变人类社会走向社会主义的总趋势" },
+      { key: "D", text: "经济文化落后的国家根本不可能走向社会主义" }
+    ],
+    answer: ["C"],
+    explanation: "新生事物战胜旧事物必然经历曲折反复。苏联解体东欧剧变是严重曲折，但只是某种僵化模式的失败，不是社会主义制度的失败，更没有改变历史向前发展的总规律。中国特色社会主义的崛起展现了强大活力。",
+    trap: "不能把‘曲折’看成‘灭亡’，发展永远是螺旋式上升波浪式前进！",
+    mnemonic: "波折难改大趋势，螺旋上升铸新章。"
+  },
+
+  // ========== 第八章 共产主义崇高理想及其最终实现 (8题) ==========
+  {
+    id: 69,
+    chapter: 8,
+    chapterName: "第8章 共产主义崇高理想",
+    type: "multi",
+    priority: "A级必背",
+    stem: "马克思恩格斯展望未来共产主义社会的科学方法论原则包括（ ）",
+    options: [
+      { key: "A", text: "在揭示人类社会发展一般规律的基础上指明社会发展的方向" },
+      { key: "B", text: "立足于对资本主义社会的剖析来阐明未来新社会的特征" },
+      { key: "C", text: "把握未来社会的一般特征，而不做过于具体详尽的细节描绘" },
+      { key: "D", text: "为未来社会设计一套巨细靡遗、不可更改的行动蓝图和生活章程" }
+    ],
+    answer: ["A", "B", "C"],
+    explanation: "D项是空想社会主义的做法。马克思主义预见未来绝不空谈蓝图细节，只从规律、从对资本主义剖析中指明方向、把握一般特征，细节留给未来实践。",
+    trap: "马克思主义绝不做‘过于具体详尽的细节描绘’！画具体蓝图是空想家干的事。",
+    mnemonic: "揭规律、剖资本、抓一般；绝不妄造细枝末节。"
+  },
+  {
+    id: 70,
+    chapter: 8,
+    chapterName: "第8章 共产主义崇高理想",
+    type: "single",
+    priority: "A级必背",
+    stem: "共产主义社会的最高目标和根本特征是（ ）",
+    options: [
+      { key: "A", text: "物质财富极大丰富" },
+      { key: "B", text: "消灭私有制，建立全社会公有制" },
+      { key: "C", text: "实现每个人自由而全面的发展" },
+      { key: "D", text: "实行各尽所能、按需分配" }
+    ],
+    answer: ["C"],
+    explanation: "《共产党宣言》经典论断：“代替那存在着阶级和阶级对立的资产阶级旧社会的，将是这样一个联合体，在那里，每个人的自由发展是一切人的自由发展的条件。”实现每个人自由而全面的发展，是共产主义社会的最高目标和根本特征！",
+    trap: "A、B、D都是基本特征，但‘最高目标和根本特征’唯有‘每个人自由而全面的发展’！",
+    mnemonic: "最高目标根本标：每个人自由全面发展。"
+  },
+  {
+    id: 71,
+    chapter: 8,
+    chapterName: "第8章 共产主义崇高理想",
+    type: "multi",
+    priority: "A级必背",
+    stem: "共产主义社会是人类社会发展的最高形态。其基本特征主要包括（ ）",
+    options: [
+      { key: "A", text: "生产力高度发达，物质财富极大丰富（物质基础和首要条件）" },
+      { key: "B", text: "生产资料全社会占有，消灭私有制，彻底消灭阶级和国家" },
+      { key: "C", text: "实行“各尽所能，按需分配”的消费品分配方式" },
+      { key: "D", text: "人们精神境界极大提高，树立高度自觉的集体主义与共产主义道德" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "共产主义社会六大特征：①生产力高度发达；②全社会公有制；③按需分配（消灭旧分工）；④阶级和国家消亡（国家转化为单纯公共事务管理机构）；⑤精神境界极高；⑥每个人自由全面发展。",
+    trap: "国家消亡是指作为‘阶级压迫工具’的国家消亡，社会公共组织依然存在。",
+    mnemonic: "财富涌、公有立、按需分、阶国亡、觉悟高、人自由。"
+  },
+  {
+    id: 72,
+    chapter: 8,
+    chapterName: "第8章 共产主义崇高理想",
+    type: "single",
+    priority: "A级必背",
+    stem: "共产主义社会实行的分配方式是（ ）",
+    options: [
+      { key: "A", text: "按资分配" },
+      { key: "B", text: "各尽所能，按劳分配" },
+      { key: "C", text: "各尽所能，按需分配" },
+      { key: "D", text: "平均主义分配" }
+    ],
+    answer: ["C"],
+    explanation: "社会主义初级阶段实行公有制为主体、多种分配方式并存，主体是按劳分配；而在共产主义高级阶段，由于财富极大涌流，将彻底消除旧式分工，实行‘各尽所能，按需分配’。",
+    trap: "社会主义是‘按劳分配’，共产主义才是‘按需分配’！绝不可混淆阶段！",
+    mnemonic: "社会主义按劳分，共产主义按需分。"
+  },
+  {
+    id: 73,
+    chapter: 8,
+    chapterName: "第8章 共产主义崇高理想",
+    type: "multi",
+    priority: "A级必背",
+    stem: "关于共产主义远大理想与中国特色社会主义共同理想的辩证关系，下列表述正确的有（ ）",
+    options: [
+      { key: "A", text: "共产主义远大理想是无产阶级政党的最终奋斗目标和最高纲领" },
+      { key: "B", text: "中国特色社会主义共同理想是实现远大理想的必经阶段和现阶段奋斗目标" },
+      { key: "C", text: "远大理想是共同理想的指引方向和根本动力" },
+      { key: "D", text: "必须坚持立足当前、脚踏实地，把实现共同理想同远大理想统一起来" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "远大理想与共同理想有机统一：共同理想是远大理想在当代中国的具体实践；远大理想为共同理想提供精神支柱。不能因为远大而放弃现实脚踏实地，也不能因为现实工作而迷失共产主义大方向。",
+    trap: "‘共同理想’是现在的阶段目标，‘远大理想’是最高纲领，相辅相成。",
+    mnemonic: "共同理想脚踏实地，远大理想仰望星空。"
+  },
+  {
+    id: 74,
+    chapter: 8,
+    chapterName: "第8章 共产主义崇高理想",
+    type: "single",
+    priority: "A级必背",
+    stem: "马克思主义指出，共产主义不仅是一种理想的社会制度，而且是（ ）",
+    options: [
+      { key: "A", text: "一种停留于思想家脑海里的哲学思辨" },
+      { key: "B", text: "无产阶级消灭现存状况的现实历史运动" },
+      { key: "C", text: "一种不可企及的乌托邦式信仰" },
+      { key: "D", text: "仅仅属于遥远未来的彼岸世界" }
+    ],
+    answer: ["B"],
+    explanation: "《德意志意识形态》名言：“共产主义对我们来说不是应当确立的状况，不是现实应当与之相适应的理想。我们所称为共产主义的是那种消灭现存状况的现实的运动。”共产主义是实实在在的实践进程。",
+    trap: "共产主义不是彼岸的空想，是正在发生、不断消灭资本主义弊端的现实运动！",
+    mnemonic: "共产主义不悬空，现实运动化理想。"
+  },
+  {
+    id: 75,
+    chapter: 2,
+    chapterName: "第2章 唯物论与辩证法",
+    type: "single",
+    priority: "A级必背",
+    stem: "从辩证唯物主义的时空观来看，时间和空间是运动着的物质的基本存在形式。关于时空的属性，下列判断正确的是（ ）",
+    options: [
+      { key: "A", text: "时间具有三维性，空间具有一维性" },
+      { key: "B", text: "具体物质形态的时空是有限的，整个物质世界的时空是无限的" },
+      { key: "C", text: "时间和空间能够脱离物质运动而独立存在" },
+      { key: "D", text: "时间和空间纯粹是人主观感受整理感性材料的先天知性形式" }
+    ],
+    answer: ["B"],
+    explanation: "时间是一维的（不可逆性），空间是三维的（长宽高）；时间和空间是客观的，不能脱离运动着的物质；具体物质形态的时空有限，整个宇宙时空无限。D项康德的主观唯心主义观点是错误的。",
+    trap: "时间一维（一去不复返），空间三维，切勿倒置！具体有限，整体无限。",
+    mnemonic: "时一维、空三维；物质承时空，个限全无限。"
+  },
+  {
+    id: 76,
+    chapter: 3,
+    chapterName: "第3章 认识论",
+    type: "multi",
+    priority: "A级必背",
+    stem: "真理与谬误在一定范围内是对立的，但在一定条件下又是相互转化的。这种相互转化表现在（ ）",
+    options: [
+      { key: "A", text: "真理超出自己适用的条件和范围就会变成谬误" },
+      { key: "B", text: "谬误如果回归到适用的特定条件和范围内也能转化为真理" },
+      { key: "C", text: "在批判和纠正谬误的过程中能够发现和发展真理" },
+      { key: "D", text: "真理与谬误没有任何客观界限，本质上可以随意混同" }
+    ],
+    answer: ["A", "B", "C"],
+    explanation: "真理与谬误对立统一。真理超出适度范围和条件就会变谬误（‘真理多走一步就会变成谬误’）；批判总结错误能获得正确认识转化为真理。但D项错误，在确定范围和条件内，对与错界限分明、不可混淆。",
+    trap: "真理与谬误转化是有条件的！在确定的条件范围内，二者对立是绝对的。",
+    mnemonic: "范围界限绝不可混，越雷池一步变谬误，纠偏差催生真知。"
+  }
+];
+
+/**
+ * 刷题系统核心引擎状态
+ */
+let appState = {
+  currentRound: 1,           // 当前淘汰轮次 (1, 2, 3...)
+  activeQuestionIds: [],     // 当前轮次包含的试题ID列表
+  currentIndex: 0,           // 当前视图正在作答的试题在 activeQuestionIds 中的索引
+  currentChapterFilter: "all",
+  currentStatusFilter: "all",
+  // 试题作答记录: { [id]: { answered: bool, userChoice: [], isCorrect: bool, isGuessed: bool, roundAnswered: 1 } }
+  records: {},
+  // 各轮历史留存战报
+  history: [
+    // { round: 1, total: 76, answered: 0, mastered: 0, weak: 0, accuracy: "0%" }
+  ]
+};
+
+// 暂存多选题临时选中的选项
+let pendingMultiSelection = [];
+
+/**
+ * 辅助提示 Toast
+ */
+function showToast(msg) {
+  const toast = document.getElementById("toastBox");
+  const msgEl = document.getElementById("toastMsg");
+  if (!toast || !msgEl) return;
+  msgEl.innerText = msg;
+  toast.classList.add("show");
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2200);
+}
+
+/**
+ * 初始化题库与状态
+ */
+function initSystem() {
+  // 初始为全量 76 题
+  appState.activeQuestionIds = QUESTION_BANK.map(q => q.id);
+  appState.history = [
+    { round: 1, total: QUESTION_BANK.length, answered: 0, mastered: 0, weak: 0, accuracy: "0%", status: "正在摸底" }
+  ];
+  QUESTION_BANK.forEach(q => {
+    if (!appState.records[q.id]) {
+      appState.records[q.id] = {
+        answered: false,
+        userChoice: [],
+        isCorrect: false,
+        isGuessed: false,
+        roundAnswered: 1
+      };
+    }
+  });
+}
+
+/**
+ * 持久化状态至 Gemini Notebook Shim
+ */
+async function saveAppState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState({
+        currentRound: appState.currentRound,
+        activeQuestionIds: appState.activeQuestionIds,
+        currentIndex: appState.currentIndex,
+        records: appState.records,
+        history: appState.history
+      });
+    }
+  } catch (err) {
+    console.warn("State save warning:", err);
+  }
+}
+
+/**
+ * 恢复持久化状态
+ */
+async function loadPersistedState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && saved.activeQuestionIds && saved.activeQuestionIds.length > 0) {
+        appState.currentRound = saved.currentRound || 1;
+        appState.activeQuestionIds = saved.activeQuestionIds;
+        appState.currentIndex = saved.currentIndex || 0;
+        appState.records = saved.records || {};
+        appState.history = saved.history || [];
+      } else {
+        initSystem();
+      }
+    } else {
+      initSystem();
+    }
+  } catch (err) {
+    console.warn("State load error:", err);
+    initSystem();
+  }
+}
+
+/**
+ * 获取当前经过筛选的试题ID列表
+ */
+function getFilteredQuestionIds() {
+  return appState.activeQuestionIds.filter(id => {
+    const q = QUESTION_BANK.find(item => item.id === id);
+    const rec = appState.records[id] || {};
+    if (!q) return false;
+
+    // 章节筛选
+    if (appState.currentChapterFilter !== "all") {
+      if (q.chapter.toString() !== appState.currentChapterFilter.toString()) {
+        return false;
+      }
+    }
+
+    // 状态筛选
+    if (appState.currentStatusFilter === "unanswered") {
+      if (rec.answered) return false;
+    } else if (appState.currentStatusFilter === "weak") {
+      // 待淘汰薄弱题: 答错 或者 标记了蒙猜
+      if (!rec.answered) return false;
+      if (rec.isCorrect && !rec.isGuessed) return false;
+    } else if (appState.currentStatusFilter === "guessed") {
+      if (!rec.isGuessed) return false;
+    } else if (appState.currentStatusFilter === "mastered") {
+      if (!rec.answered || !rec.isCorrect || rec.isGuessed) return false;
+    }
+
+    return true;
+  });
+}
+
+/**
+ * 渲染当前试题卡片
+ */
+function renderCurrentQuestion() {
+  const filteredIds = getFilteredQuestionIds();
+  const qCard = document.getElementById("questionCard");
+  const optionsStack = document.getElementById("qOptionsStack");
+  const feedbackPanel = document.getElementById("feedbackPanel");
+  const multiSubmitBar = document.getElementById("multiSubmitBar");
+
+  if (!qCard || !optionsStack || !feedbackPanel) return;
+
+  if (filteredIds.length === 0) {
+    // 筛选无题状态
+    document.getElementById("qStem").innerHTML = "<em>当前筛选条件下无题目。请调整章节或状态筛选条件。</em>";
+    optionsStack.innerHTML = "";
+    feedbackPanel.style.display = "none";
+    if (multiSubmitBar) multiSubmitBar.style.display = "none";
+    document.getElementById("qIndexText").innerText = "0 / 0";
+    return;
+  }
+
+  // 保证当前索引合法
+  if (appState.currentIndex >= filteredIds.length) {
+    appState.currentIndex = 0;
+  }
+  const currentId = filteredIds[appState.currentIndex];
+  const q = QUESTION_BANK.find(item => item.id === currentId);
+  const rec = appState.records[currentId] || { answered: false, userChoice: [], isCorrect: false, isGuessed: false };
+
+  // 更新 Header 标签
+  document.getElementById("qChapterTag").innerText = q.chapterName;
+  document.getElementById("qTypeTag").innerText = q.type === "single" ? "单选题 (1分)" : "多选题 (2分)";
+  document.getElementById("qPriorityTag").innerText = q.priority;
+  document.getElementById("qIndexText").innerText = `第 ${appState.currentIndex + 1} 题 / 共 ${filteredIds.length} 题 (题号: ${q.id})`;
+
+  // 更新“我是猜的”按钮状态
+  const guessBtn = document.getElementById("guessToggleBtn");
+  const guessText = document.getElementById("guessBtnText");
+  if (rec.isGuessed) {
+    guessBtn.classList.add("is-guessed");
+    guessText.innerText = "★ 已标记为猜的 (必入下轮重练)";
+  } else {
+    guessBtn.classList.remove("is-guessed");
+    guessText.innerText = "🤔 我是猜的 / 蒙对标记";
+  }
+
+  // 更新题干
+  document.getElementById("qStem").innerHTML = q.stem;
+
+  // 渲染选项列表
+  optionsStack.innerHTML = "";
+  pendingMultiSelection = [...(rec.userChoice || [])];
+
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option-btn";
+    btn.setAttribute("data-key", opt.key);
+
+    const isUserChosen = rec.userChoice && rec.userChoice.includes(opt.key);
+    const isAnswer = q.answer.includes(opt.key);
+
+    if (rec.answered) {
+      btn.disabled = true;
+      if (isUserChosen && isAnswer) {
+        btn.classList.add("correct-choice");
+      } else if (isUserChosen && !isAnswer) {
+        btn.classList.add("wrong-choice");
+      } else if (!isUserChosen && isAnswer) {
+        btn.classList.add("missed-choice");
+      }
+    } else {
+      // 未作答
+      if (q.type === "multi" && pendingMultiSelection.includes(opt.key)) {
+        btn.classList.add("selected-pending");
+      }
+      btn.onclick = () => onOptionClick(opt.key, q);
+    }
+
+    btn.innerHTML = `
+      <span class="option-letter">${opt.key}</span>
+      <span>${opt.text}</span>
+    `;
+    optionsStack.appendChild(btn);
+  });
+
+  // 控制多选题提交栏
+  if (q.type === "multi" && !rec.answered) {
+    multiSubmitBar.style.display = "flex";
+  } else {
+    multiSubmitBar.style.display = "none";
+  }
+
+  // 渲染即时解析板块
+  if (rec.answered) {
+    feedbackPanel.style.display = "block";
+    feedbackPanel.className = "feedback-panel";
+
+    const fbResultText = document.getElementById("fbResultText");
+    const fbAnswerSummary = document.getElementById("fbAnswerSummary");
+    const correctStr = q.answer.join("");
+    const userStr = rec.userChoice.join("");
+
+    if (rec.isCorrect) {
+      if (rec.isGuessed) {
+        feedbackPanel.classList.add("pass-guessed");
+        fbResultText.innerHTML = "✓ 回答正确 (已标“我是猜的”，结算时保留在薄弱库继续重练！)";
+      } else {
+        feedbackPanel.classList.add("pass");
+        fbResultText.innerHTML = "✓ 回答完全正确！(考点已斩杀掌握)";
+      }
+    } else {
+      feedbackPanel.classList.add("fail");
+      fbResultText.innerHTML = "✕ 回答错误！(已录入薄弱题库，将在下轮强制重刷)";
+    }
+
+    fbAnswerSummary.innerHTML = `标准答案：<strong>${correctStr}</strong> &nbsp;|&nbsp; 您的作答：<strong>${userStr || '未选'}</strong>`;
+    document.getElementById("fbExplanationText").innerText = q.explanation;
+    document.getElementById("fbTrapText").innerText = q.trap;
+    document.getElementById("fbMnemonicText").innerText = q.mnemonic;
+  } else {
+    feedbackPanel.style.display = "none";
+  }
+
+  renderSidebarSheet();
+  updateTopMetrics();
+}
+
+/**
+ * 选项点击事件处理
+ */
+function onOptionClick(selectedKey, q) {
+  const currentId = q.id;
+  const rec = appState.records[currentId];
+  if (rec.answered) return;
+
+  if (q.type === "single") {
+    // 单选题：纯点选立即判卷
+    const isCorrect = q.answer.length === 1 && q.answer[0] === selectedKey;
+    rec.answered = true;
+    rec.userChoice = [selectedKey];
+    rec.isCorrect = isCorrect;
+    rec.roundAnswered = appState.currentRound;
+
+    saveAppState();
+    renderCurrentQuestion();
+    if (!isCorrect) {
+      showToast("选错啦！考点已记录至待淘汰薄弱题。");
+    } else if (rec.isGuessed) {
+      showToast("蒙对啦！但因已标记“我是猜的”，系统仍会保留下轮重练。");
+    } else {
+      showToast("斩杀考点！");
+    }
+  } else {
+    // 多选题：点击切换选中状态
+    const idx = pendingMultiSelection.indexOf(selectedKey);
+    if (idx > -1) {
+      pendingMultiSelection.splice(idx, 1);
+    } else {
+      pendingMultiSelection.push(selectedKey);
+    }
+    pendingMultiSelection.sort();
+    // 局部更新按钮外观
+    const btns = document.querySelectorAll("#qOptionsStack .option-btn");
+    btns.forEach(btn => {
+      const key = btn.getAttribute("data-key");
+      if (pendingMultiSelection.includes(key)) {
+        btn.classList.add("selected-pending");
+      } else {
+        btn.classList.remove("selected-pending");
+      }
+    });
+  }
+}
+
+/**
+ * 多选题提交判卷
+ */
+function submitMultiAnswer() {
+  const filteredIds = getFilteredQuestionIds();
+  if (filteredIds.length === 0) return;
+  const currentId = filteredIds[appState.currentIndex];
+  const q = QUESTION_BANK.find(item => item.id === currentId);
+  const rec = appState.records[currentId];
+
+  if (!q || q.type !== "multi" || rec.answered) return;
+
+  if (pendingMultiSelection.length === 0) {
+    showToast("请至少点击选择一个选项后再提交！");
+    return;
+  }
+
+  // 数组比对
+  const ansSorted = [...q.answer].sort();
+  const userSorted = [...pendingMultiSelection].sort();
+  const isCorrect = ansSorted.length === userSorted.length && ansSorted.every((v, i) => v === userSorted[i]);
+
+  rec.answered = true;
+  rec.userChoice = userSorted;
+  rec.isCorrect = isCorrect;
+  rec.roundAnswered = appState.currentRound;
+
+  saveAppState();
+  renderCurrentQuestion();
+
+  if (!isCorrect) {
+    showToast("多选答错！考点解析已展开，将进入下一轮重练。");
+  } else if (rec.isGuessed) {
+    showToast("多选蒙对！已标猜题，将在结算后继续考察。");
+  } else {
+    showToast("多选全对，稳稳拿下 2 分！");
+  }
+}
+
+/**
+ * 切换“我是猜的 / 蒙对标记”状态
+ */
+function toggleGuessFlag() {
+  const filteredIds = getFilteredQuestionIds();
+  if (filteredIds.length === 0) return;
+  const currentId = filteredIds[appState.currentIndex];
+  const rec = appState.records[currentId];
+
+  rec.isGuessed = !rec.isGuessed;
+  saveAppState();
+
+  const guessBtn = document.getElementById("guessToggleBtn");
+  const guessText = document.getElementById("guessBtnText");
+  if (rec.isGuessed) {
+    guessBtn.classList.add("is-guessed");
+    guessText.innerText = "★ 已标记为猜的 (必入下轮重练)";
+    showToast("已标记“我是猜的”！即使回答正确，结算时仍视同薄弱题进入下一轮继续消灭！");
+  } else {
+    guessBtn.classList.remove("is-guessed");
+    guessText.innerText = "🤔 我是猜的 / 蒙对标记";
+    showToast("已取消猜题标记。");
+  }
+
+  // 如果已经作答，同时更新即时反馈提示语
+  if (rec.answered) {
+    renderCurrentQuestion();
+  } else {
+    renderSidebarSheet();
+    updateTopMetrics();
+  }
+}
+
+/**
+ * 题目导航
+ */
+function navigateQuestion(delta) {
+  const filteredIds = getFilteredQuestionIds();
+  if (filteredIds.length === 0) return;
+  appState.currentIndex = (appState.currentIndex + delta + filteredIds.length) % filteredIds.length;
+  renderCurrentQuestion();
+  saveAppState();
+}
+
+/**
+ * 跳转到下一道未作答题目
+ */
+function jumpToNextUnanswered() {
+  const filteredIds = getFilteredQuestionIds();
+  if (filteredIds.length === 0) return;
+
+  const start = appState.currentIndex;
+  for (let i = 1; i <= filteredIds.length; i++) {
+    const checkIdx = (start + i) % filteredIds.length;
+    const qid = filteredIds[checkIdx];
+    if (!appState.records[qid].answered) {
+      appState.currentIndex = checkIdx;
+      renderCurrentQuestion();
+      saveAppState();
+      showToast(`已跳转到未答题：第 ${checkIdx + 1} 题`);
+      return;
+    }
+  }
+  showToast("当前筛选列表下的所有题目均已作答完毕！");
+}
+
+/**
+ * 渲染侧边栏答题卡网格
+ */
+function renderSidebarSheet() {
+  const grid = document.getElementById("qSheetGrid");
+  const countLabel = document.getElementById("sheetFilteredCount");
+  if (!grid || !countLabel) return;
+
+  const filteredIds = getFilteredQuestionIds();
+  countLabel.innerText = `${filteredIds.length} 题`;
+  grid.innerHTML = "";
+
+  filteredIds.forEach((id, idx) => {
+    const q = QUESTION_BANK.find(item => item.id === id);
+    const rec = appState.records[id] || {};
+    const cell = document.createElement("button");
+    cell.type = "button";
+    cell.className = "q-cell";
+    cell.innerText = q.id;
+    cell.title = `第${q.id}题: ${q.chapterName} [${q.type === 'single' ? '单选' : '多选'}]`;
+
+    if (idx === appState.currentIndex) {
+      cell.classList.add("active-cell");
+    }
+
+    if (rec.answered) {
+      if (rec.isCorrect) {
+        if (rec.isGuessed) {
+          cell.classList.add("cell-guessed");
+        } else {
+          cell.classList.add("cell-mastered");
+        }
+      } else {
+        cell.classList.add("cell-wrong");
+      }
+    }
+
+    cell.onclick = () => {
+      appState.currentIndex = idx;
+      renderCurrentQuestion();
+      saveAppState();
+    };
+
+    grid.appendChild(cell);
+  });
+}
+
+/**
+ * 更新顶部统计指标
+ */
+function updateTopMetrics() {
+  const totalInRound = appState.activeQuestionIds.length;
+  let answeredCount = 0;
+  let masteredCount = 0; // 答对且未猜
+  let wrongCount = 0;
+  let guessedCount = 0;
+
+  appState.activeQuestionIds.forEach(id => {
+    const rec = appState.records[id] || {};
+    if (rec.answered) {
+      answeredCount++;
+      if (rec.isCorrect) {
+        if (rec.isGuessed) {
+          guessedCount++;
+        } else {
+          masteredCount++;
+        }
+      } else {
+        wrongCount++;
+        if (rec.isGuessed) {
+          guessedCount++;
+        }
+      }
+    }
+  });
+
+  const weakCount = wrongCount + (appState.activeQuestionIds.filter(id => {
+    const r = appState.records[id] || {};
+    return r.answered && r.isCorrect && r.isGuessed;
+  }).length);
+
+  const acc = answeredCount > 0 ? Math.round(((masteredCount + (answeredCount - weakCount < 0 ? 0 : 0)) / answeredCount) * 100) : 0;
+  // 正确率严格展示：真对 / 已做
+  const trueAcc = answeredCount > 0 ? Math.round((masteredCount / answeredCount) * 100) : 0;
+
+  document.getElementById("currentRoundBadge").innerText = `第 ${appState.currentRound} 轮`;
+  document.getElementById("statRoundTotal").innerText = totalInRound;
+  document.getElementById("statAnsweredRatio").innerText = `${answeredCount} / ${totalInRound}`;
+  document.getElementById("statRemainingSub").innerText = `待刷: ${totalInRound - answeredCount} 题`;
+  document.getElementById("statMasteredCount").innerText = masteredCount;
+  document.getElementById("statWeakCount").innerText = weakCount;
+  document.getElementById("statGuessedCount").innerText = guessedCount;
+  document.getElementById("statAccuracy").innerText = `${trueAcc}%`;
+
+  const masteryPercent = totalInRound > 0 ? Math.round((masteredCount / totalInRound) * 100) : 0;
+  document.getElementById("sidebarMasteryPercent").innerText = `${masteryPercent}%`;
+  document.getElementById("sidebarMasteryBar").style.width = `${masteryPercent}%`;
+
+  // 更新当前轮历史行
+  if (appState.history.length >= appState.currentRound) {
+    const currentHist = appState.history[appState.currentRound - 1];
+    currentHist.total = totalInRound;
+    currentHist.answered = answeredCount;
+    currentHist.mastered = masteredCount;
+    currentHist.weak = weakCount;
+    currentHist.accuracy = `${trueAcc}%`;
+    renderHistoryTable();
+  }
+}
+
+/**
+ * 渲染历史轮次淘汰表格
+ */
+function renderHistoryTable() {
+  const tbody = document.getElementById("historyTableBody");
+  if (!tbody) return;
+  tbody.innerHTML = "";
+
+  appState.history.forEach(h => {
+    const tr = document.createElement("tr");
+    const isCurrent = h.round === appState.currentRound;
+    tr.innerHTML = `
+      <td><strong>第 ${h.round} 轮</strong> ${isCurrent ? '<span class="tag tag-single" style="font-size: 0.7rem;">进行中</span>' : ''}</td>
+      <td>${h.total} 题</td>
+      <td>${h.answered} 题</td>
+      <td style="color: var(--positive); font-weight: 700;">${h.mastered} 题</td>
+      <td style="color: var(--error); font-weight: 700;">${h.weak} 题</td>
+      <td>${h.accuracy}</td>
+      <td>${h.status || (isCurrent ? '刷题中' : '已结算')}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+/**
+ * 结算本轮刷题并弹出战报 Modal
+ */
+function finishCurrentRound() {
+  let masteredCount = 0;
+  let wrongCount = 0;
+  let guessedRightCount = 0;
+  let unansweredCount = 0;
+
+  appState.activeQuestionIds.forEach(id => {
+    const rec = appState.records[id] || {};
+    if (!rec.answered) {
+      unansweredCount++;
+    } else if (rec.isCorrect) {
+      if (rec.isGuessed) {
+        guessedRightCount++;
+      } else {
+        masteredCount++;
+      }
+    } else {
+      wrongCount++;
+    }
+  });
+
+  const weakTotal = wrongCount + guessedRightCount + unansweredCount;
+
+  document.getElementById("modalRoundTag").innerText = `第 ${appState.currentRound} 轮淘汰结算`;
+  document.getElementById("modalMasteredNum").innerText = `${masteredCount} 题`;
+  document.getElementById("modalWeakNum").innerText = `${weakTotal} 题`;
+  document.getElementById("modalWeakDetail").innerText = `错题 ${wrongCount} 题 + 蒙猜 ${guessedRightCount} 题 + 未答 ${unansweredCount} 题`;
+
+  const verdictEl = document.getElementById("modalVerdictText");
+  const nextBtn = document.getElementById("btnStartNextRound");
+
+  if (weakTotal === 0) {
+    verdictEl.innerHTML = `<strong>🎉 奇迹达成！</strong>您在本轮中已将全部 ${appState.activeQuestionIds.length} 道核心题彻底攻克斩杀，且无一题靠蒙猜！全八章考点无死角满分掌握！`;
+    nextBtn.innerText = "重新开启全量摸底";
+    nextBtn.onclick = () => {
+      closeRoundModal();
+      confirmResetAll();
+    };
+  } else {
+    verdictEl.innerHTML = `本轮共斩杀 <strong>${masteredCount}</strong> 道考点，尚有 <strong>${weakTotal}</strong> 道薄弱题（含答对但标记猜题的 ${guessedRightCount} 道）。点击下方按钮，系统将自动剔除已掌握试题，仅保留这 ${weakTotal} 道薄弱题生成第 ${appState.currentRound + 1} 轮靶向歼灭库！`;
+    nextBtn.innerText = `进入第 ${appState.currentRound + 1} 轮针对性淘汰刷题 (${weakTotal}题) →`;
+    nextBtn.onclick = () => proceedToNextRound();
+  }
+
+  document.getElementById("roundSummaryModal").classList.add("show");
+}
+
+function closeRoundModal() {
+  document.getElementById("roundSummaryModal").classList.remove("show");
+}
+
+/**
+ * 执行进入下一轮淘汰刷题
+ */
+function proceedToNextRound() {
+  closeRoundModal();
+
+  // 提取待淘汰薄弱题集合: 答错 OR 猜题 OR 未答
+  const nextQuestionIds = appState.activeQuestionIds.filter(id => {
+    const rec = appState.records[id] || {};
+    if (!rec.answered) return true;
+    if (!rec.isCorrect) return true;
+    if (rec.isGuessed) return true;
+    return false; // 答对且非猜题 -> 淘汰剔除！
+  });
+
+  if (nextQuestionIds.length === 0) {
+    showToast("所有题目均已彻底斩杀！");
+    return;
+  }
+
+  // 结算上一轮
+  appState.history[appState.currentRound - 1].status = "已淘汰结算";
+
+  // 进入下一轮
+  appState.currentRound++;
+  appState.activeQuestionIds = nextQuestionIds;
+  appState.currentIndex = 0;
+
+  // 为新一轮重置薄弱题的答题状态，以便重新检验是否真正掌握
+  appState.activeQuestionIds.forEach(id => {
+    appState.records[id].answered = false;
+    appState.records[id].userChoice = [];
+    appState.records[id].isCorrect = false;
+    // 保持或重置 guess 状态均可，这里重置为 false，让用户在做新一轮时重新思考
+    appState.records[id].isGuessed = false;
+  });
+
+  // 新增一轮历史行
+  appState.history.push({
+    round: appState.currentRound,
+    total: nextQuestionIds.length,
+    answered: 0,
+    mastered: 0,
+    weak: nextQuestionIds.length,
+    accuracy: "0%",
+    status: "正在歼灭"
+  });
+
+  document.getElementById("roundModeTitle").innerText = `第 ${appState.currentRound} 轮靶向错题与蒙猜题歼灭`;
+  document.getElementById("roundDescText").innerText = `本轮仅保留前一轮未能真正掌握的 ${nextQuestionIds.length} 道薄弱考点，逐一击破，直到彻底消化！`;
+
+  saveAppState();
+  renderCurrentQuestion();
+  showToast(`已成功进入第 ${appState.currentRound} 轮！精炼题量：${nextQuestionIds.length} 题`);
+}
+
+/**
+ * 确认重置回第一轮全量
+ */
+function confirmResetAll() {
+  if (confirm("确定要重置所有刷题进度并重新开启第一轮全量摸底吗？")) {
+    appState.currentRound = 1;
+    appState.activeQuestionIds = QUESTION_BANK.map(q => q.id);
+    appState.currentIndex = 0;
+    appState.records = {};
+    QUESTION_BANK.forEach(q => {
+      appState.records[q.id] = {
+        answered: false,
+        userChoice: [],
+        isCorrect: false,
+        isGuessed: false,
+        roundAnswered: 1
+      };
+    });
+    appState.history = [
+      { round: 1, total: QUESTION_BANK.length, answered: 0, mastered: 0, weak: 0, accuracy: "0%", status: "正在摸底" }
+    ];
+    document.getElementById("roundModeTitle").innerText = "全量摸底冲刺";
+    document.getElementById("roundDescText").innerText = "正在进行全量 76 道核心试题摸底。答题时标记“我是猜的”，即使蒙对也将在结算时纳入下一轮错题继续消灭！";
+    saveAppState();
+    renderCurrentQuestion();
+    showToast("已重置！开启第一轮全量冲刺。");
+  }
+}
+
+/**
+ * 章节筛选切换
+ */
+function setChapterFilter(chapter) {
+  appState.currentChapterFilter = chapter;
+  appState.currentIndex = 0;
+
+  const chips = document.querySelectorAll(".filter-group button[data-chapter]");
+  chips.forEach(chip => {
+    if (chip.getAttribute("data-chapter") === chapter) {
+      chip.classList.add("active");
+    } else {
+      chip.classList.remove("active");
+    }
+  });
+
+  renderCurrentQuestion();
+}
+
+/**
+ * 状态筛选切换
+ */
+function setStatusFilter(status) {
+  appState.currentStatusFilter = status;
+  appState.currentIndex = 0;
+
+  const chips = document.querySelectorAll(".filter-group button[data-status]");
+  chips.forEach(chip => {
+    if (chip.getAttribute("data-status") === status) {
+      chip.classList.add("active");
+    } else {
+      chip.classList.remove("active");
+    }
+  });
+
+  renderCurrentQuestion();
+}
+
+// 页面启动与事件监听
+window.addEventListener("DOMContentLoaded", async () => {
+  await loadPersistedState();
+  renderCurrentQuestion();
+
+  // 键盘快捷键监听: 1/2/3/4 或 A/B/C/D 选选项，Left/Right 切题
+  window.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    const key = e.key.toUpperCase();
+    if (["A", "B", "C", "D"].includes(key)) {
+      const filteredIds = getFilteredQuestionIds();
+      if (filteredIds.length > 0) {
+        const currentId = filteredIds[appState.currentIndex];
+        const q = QUESTION_BANK.find(item => item.id === currentId);
+        if (q && !appState.records[currentId].answered) {
+          onOptionClick(key, q);
+        }
+      }
+    } else if (e.key === "ArrowLeft") {
+      navigateQuestion(-1);
+    } else if (e.key === "ArrowRight") {
+      navigateQuestion(1);
+    }
+  });
+});
+</script>
+</body>
+</html>

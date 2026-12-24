@@ -1,0 +1,250 @@
+2026-08-19 | 19aa7b3 | fix: finalize 补回 setPhase('preview')（上一提交遗漏）
+
+ src/components/RecorderPanel.tsx | 2 ++
+ 1 file changed, 2 insertions(+)
+2026-08-19 | c9e7d23 | fix: 录音启动后立即被 finalize 的竞态（导致所有机型 1s 即停），加启动保护并暴露真实错误
+
+ src/components/RecorderPanel.tsx | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+2026-08-15 | b4e1c19 | fix: get-audio-url 下载 URL 补 /storage/v1 前缀
+
+ miniapp/cloudfunctions/get-audio-url/index.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+2026-08-15 | 365056d | chore: cloudbase CLI 部署配置(cloudbaserc.json)
+
+ miniapp/.gitignore       |  4 +++-
+ miniapp/cloudbaserc.json | 29 +++++++++++++++++++++++++++++
+ 2 files changed, 32 insertions(+), 1 deletion(-)
+2026-08-15 | deb4d03 | chore: add sync:cloud script
+
+ miniapp/package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+2026-08-15 | fcf4b81 | chore: cloud functions use https module for broader runtime compat
+
+ miniapp/cloudfunctions/get-audio-url/index.js | 49 ++++++++++++++++++++-------
+ miniapp/cloudfunctions/proxy/index.js         | 45 ++++++++++++++++--------
+ miniapp/cloudfunctions/upload-audio/index.js  | 32 +++++++++++++----
+ 3 files changed, 94 insertions(+), 32 deletions(-)
+2026-08-15 | 8cfb410 | feat: 小程序改走微信云开发中转(proxy/upload-audio/get-audio-url)，绕过真机域名白名单
+
+ miniapp/cloudfunctions/get-audio-url/index.js     |  47 ++++++
+ miniapp/cloudfunctions/get-audio-url/package.json |   9 ++
+ miniapp/cloudfunctions/proxy/index.js             |  25 ++++
+ miniapp/cloudfunctions/proxy/package.json         |   9 ++
+ miniapp/cloudfunctions/upload-audio/index.js      |  30 ++++
+ miniapp/cloudfunctions/upload-audio/package.json  |   9 ++
+ miniapp/src/App.vue                               |   2 +
+ miniapp/src/api/client.ts                         | 171 ++++++++++++----------
+ miniapp/src/api/config.ts                         |   9 ++
+ miniapp/src/components/RecordDetailModal.vue      |   8 +-
+ miniapp/src/components/RecorderPanel.vue          |   3 +-
+ miniapp/src/pages/login/login.vue                 |   4 +-
+ miniapp/src/types/wx.d.ts                         |  23 +++
+ 13 files changed, 268 insertions(+), 81 deletions(-)
+2026-08-15 | 8ea5dcd | chore: fill mini-program AppID
+
+ miniapp/src/manifest.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+2026-08-15 | 8903a43 | feat: 新增微信小程序端(uni-app)，与安卓 App 数据互通
+
+ miniapp/.gitignore                           |   21 +
+ miniapp/README.md                            |   44 +
+ miniapp/index.html                           |   20 +
+ miniapp/package-lock.json                    | 9096 ++++++++++++++++++++++++++
+ miniapp/package.json                         |   73 +
+ miniapp/shims-uni.d.ts                       |   10 +
+ miniapp/src/App.vue                          |   61 +
+ miniapp/src/api/client.ts                    |  268 +
+ miniapp/src/api/edge.ts                      |   20 +
+ miniapp/src/api/records.ts                   |   61 +
+ miniapp/src/api/tasks.ts                     |  166 +
+ miniapp/src/api/types.ts                     |   79 +
+ miniapp/src/components/AssignmentModal.vue   |   70 +
+ miniapp/src/components/AudioPlayer.vue       |   88 +
+ miniapp/src/components/Calendar.vue          |   78 +
+ miniapp/src/components/EvaluationModal.vue   |   74 +
+ miniapp/src/components/Metronome.vue         |  122 +
+ miniapp/src/components/RecordDetailModal.vue |   84 +
+ miniapp/src/components/RecorderPanel.vue     |  204 +
+ miniapp/src/components/TaskCard.vue          |   46 +
+ miniapp/src/components/TaskFormModal.vue     |  195 +
+ miniapp/src/env.d.ts                         |    8 +
+ miniapp/src/main.ts                          |   11 +
+ miniapp/src/manifest.json                    |   18 +
+ miniapp/src/pages.json                       |   88 +
+ miniapp/src/pages/calendar/calendar.vue      |  173 +
+ miniapp/src/pages/free-tasks/free-tasks.vue  |   41 +
+ miniapp/src/pages/index/index.vue            |  153 +
+ miniapp/src/pages/login/login.vue            |   79 +
+ miniapp/src/pages/members/members.vue        |  235 +
+ miniapp/src/pages/practice/practice.vue      |   58 +
+ miniapp/src/pages/profile/profile.vue        |  138 +
+ miniapp/src/pages/records/records.vue        |  135 +
+ miniapp/src/pages/tasks/tasks.vue            |  244 +
+ miniapp/src/shime-uni.d.ts                   |    6 +
+ miniapp/src/static/audio/tick-accent.wav     |  Bin 0 -> 4454 bytes
+ miniapp/src/static/audio/tick.wav            |  Bin 0 -> 4012 bytes
+ miniapp/src/static/logo.png                  |  Bin 0 -> 4023 bytes
+ miniapp/src/store/auth.ts                    |   67 +
+ miniapp/src/uni.scss                         |   14 +
+ miniapp/src/utils/format.ts                  |   87 +
+ miniapp/tsconfig.json                        |   13 +
+ miniapp/vite.config.ts                       |    7 +
+ 43 files changed, 12455 insertions(+)
+2026-08-13 | 3729396 | chore: switch runtimeVersion policy to appVersion for stable OTA
+
+ app.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+2026-08-13 | fd0d57c | chore: untrack scripts dir to keep fingerprint stable
+
+ .gitignore            |  1 +
+ scripts/ota-update.sh | 35 -----------------------------------
+ 2 files changed, 1 insertion(+), 35 deletions(-)
+2026-08-13 | 49cd443 | chore: add OTA update helper script
+
+ .gitignore            |  3 +++
+ scripts/ota-update.sh | 35 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+2026-08-13 | 1681493 | fix: hardcode public supabase config as fallback, eliminate ConfigScreen
+
+ src/lib/supabase.ts | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+2026-08-12 | e243dfd | feat: add version footer on profile (OTA demo)
+
+ src/app/(tabs)/profile.tsx | 4 ++++
+ 1 file changed, 4 insertions(+)
+2026-08-12 | 85ca2b3 | feat: enable EAS Update (expo-updates + channels preview/production)
+
+ app.json          |  6 ++++
+ eas.json          |  2 ++
+ package-lock.json | 83 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ package.json      |  5 ++--
+ 4 files changed, 94 insertions(+), 2 deletions(-)
+2026-08-12 | 8945a78 | fix: pin react-dom to match react 19.2.3
+
+ package-lock.json | 10 +++++-----
+ package.json      |  3 ++-
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+2026-08-12 | c6a3725 | chore: bump expo/expo-router/expo-splash-screen patch versions
+
+ package-lock.json | 364 +++++++++++++++++++++++++++---------------------------
+ package.json      |   6 +-
+ 2 files changed, 185 insertions(+), 185 deletions(-)
+2026-08-11 | b204902 | chore: commit clean lockfile (no eas-cli) to pass doctor check
+
+ .gitignore                            |    1 -
+ ".~\346\264\227\345\207\2008.11.docx" |  Bin 162 -> 0 bytes
+ package-lock.json                     | 7791 +++++++++++++++++++++++++++++++++
+ 3 files changed, 7791 insertions(+), 1 deletion(-)
+2026-08-11 | 4649823 | fix: add expo-font expo-asset expo-linking peer deps, remove eas-cli from deps
+
+ app.json                                            |   4 +++-
+ package.json                                        |   4 +++-
+ ...35\350\241\200\346\264\227\345\207\2008.11.docx" | Bin 12648 -> 12704 bytes
+ 3 files changed, 6 insertions(+), 2 deletions(-)
+2026-08-11 | 80f9e64 | fix: remove lockfile from repo so cloud uses npm install
+
+ .gitignore                                         |    1 +
+ ".~\346\264\227\345\207\2008.11.docx"              |  Bin 0 -> 162 bytes
+ package-lock.json                                  | 7789 --------------------
+ package.json                                       |    1 +
+ ...5\350\241\200\346\264\227\345\207\2008.11.docx" |  Bin 12599 -> 12648 bytes
+ 5 files changed, 2 insertions(+), 7789 deletions(-)
+2026-08-11 | c77f0a8 | fix: remove eas-cli from devDeps to avoid typescript peer dep conflict in build
+
+ package-lock.json | 4911 +----------------------------------------------------
+ package.json      |    1 -
+ 2 files changed, 76 insertions(+), 4836 deletions(-)
+2026-08-11 | f5b175a | fix: use npm install instead of npm ci to avoid lockfile strictness
+
+ eas.json          |  3 ++-
+ package-lock.json | 27 +++------------------------
+ 2 files changed, 5 insertions(+), 25 deletions(-)
+2026-08-11 | 1dc92be | chore: remove unused template dependencies, add expo-file-system
+
+ app.json          |  17 ++++-
+ package-lock.json | 224 ++----------------------------------------------------
+ package.json      |  11 +--
+ 3 files changed, 23 insertions(+), 229 deletions(-)
+2026-08-11 | 74601f9 | init: 打击乐训练打卡 MVP
+
+ .env.example                                       |     3 +
+ .gitignore                                         |    44 +
+ .vscode/extensions.json                            |     1 +
+ .vscode/settings.json                              |     7 +
+ LICENSE                                            |    21 +
+ README.md                                          |    71 +
+ app.json                                           |    51 +
+ assets/expo.icon/Assets/expo-symbol 2.svg          |     3 +
+ assets/expo.icon/Assets/grid.png                   |   Bin 0 -> 53681 bytes
+ assets/expo.icon/icon.json                         |    40 +
+ assets/images/android-icon-background.png          |   Bin 0 -> 17549 bytes
+ assets/images/android-icon-foreground.png          |   Bin 0 -> 78796 bytes
+ assets/images/android-icon-monochrome.png          |   Bin 0 -> 4140 bytes
+ assets/images/expo-badge-white.png                 |   Bin 0 -> 4129 bytes
+ assets/images/expo-badge.png                       |   Bin 0 -> 4137 bytes
+ assets/images/expo-logo.png                        |   Bin 0 -> 3317 bytes
+ assets/images/favicon.png                          |   Bin 0 -> 1129 bytes
+ assets/images/icon.png                             |   Bin 0 -> 799005 bytes
+ assets/images/logo-glow.png                        |   Bin 0 -> 331624 bytes
+ assets/images/react-logo.png                       |   Bin 0 -> 6341 bytes
+ assets/images/react-logo@2x.png                    |   Bin 0 -> 14225 bytes
+ assets/images/react-logo@3x.png                    |   Bin 0 -> 21252 bytes
+ assets/images/splash-icon.png                      |   Bin 0 -> 3317 bytes
+ assets/images/tabIcons/explore.png                 |   Bin 0 -> 215 bytes
+ assets/images/tabIcons/explore@2x.png              |   Bin 0 -> 347 bytes
+ assets/images/tabIcons/explore@3x.png              |   Bin 0 -> 468 bytes
+ assets/images/tabIcons/home.png                    |   Bin 0 -> 253 bytes
+ assets/images/tabIcons/home@2x.png                 |   Bin 0 -> 343 bytes
+ assets/images/tabIcons/home@3x.png                 |   Bin 0 -> 479 bytes
+ assets/images/tutorial-web.png                     |   Bin 0 -> 58959 bytes
+ assets/sounds/tick-accent.wav                      |   Bin 0 -> 4454 bytes
+ assets/sounds/tick.wav                             |   Bin 0 -> 4012 bytes
+ eas.json                                           |    21 +
+ package-lock.json                                  | 12779 +++++++++++++++++++
+ package.json                                       |    50 +
+ src/app/(tabs)/_layout.tsx                         |    88 +
+ src/app/(tabs)/calendar.tsx                        |   221 +
+ src/app/(tabs)/index.tsx                           |   165 +
+ src/app/(tabs)/members.tsx                         |   242 +
+ src/app/(tabs)/profile.tsx                         |   130 +
+ src/app/(tabs)/records.tsx                         |   129 +
+ src/app/(tabs)/tasks.tsx                           |   245 +
+ src/app/_layout.tsx                                |    45 +
+ src/app/free-tasks.tsx                             |    41 +
+ src/app/login.tsx                                  |    88 +
+ src/app/practice/[taskId].tsx                      |    96 +
+ src/components/AssignmentModal.tsx                 |    97 +
+ src/components/AudioPlayerInline.tsx               |    78 +
+ src/components/ConfigScreen.tsx                    |    33 +
+ src/components/EvaluationModal.tsx                 |   107 +
+ src/components/MemberPicker.tsx                    |    78 +
+ src/components/MetronomePanel.tsx                  |   123 +
+ src/components/RecordDetailModal.tsx               |    95 +
+ src/components/RecorderPanel.tsx                   |   274 +
+ src/components/SignedAudioPlayer.tsx               |    34 +
+ src/components/TaskCard.tsx                        |    74 +
+ src/components/TaskFormModal.tsx                   |   238 +
+ src/components/ui.tsx                              |   257 +
+ src/hooks/useAuth.ts                               |    99 +
+ src/hooks/useMetronome.ts                          |    56 +
+ src/hooks/useRecords.ts                            |   103 +
+ src/hooks/useTasks.ts                              |   240 +
+ src/lib/edge.ts                                    |    47 +
+ src/lib/supabase.ts                                |    26 +
+ src/lib/utils.ts                                   |    91 +
+ src/store/auth.ts                                  |    21 +
+ src/theme.ts                                       |    39 +
+ src/types/db.ts                                    |    78 +
+ supabase/README.md                                 |    53 +
+ supabase/edge-functions/README.md                  |    62 +
+ supabase/edge-functions/create-member/index.js     |   143 +
+ supabase/fix-admin.sql                             |    21 +
+ supabase/fix-trigger.sql                           |    86 +
+ supabase/phone-auth.sql                            |    93 +
+ supabase/schema.sql                                |   178 +
+ supabase/storage-fix.sql                           |    47 +
+ supabase/task-assignments.sql                      |    35 +
+ tsconfig.json                                      |    22 +
+ ...5\350\241\200\346\264\227\345\207\2008.11.docx" |   Bin 0 -> 12599 bytes
+ 79 files changed, 17609 insertions(+)

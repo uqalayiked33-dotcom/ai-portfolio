@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《楚宴》协作群聊</title>
+<style>
+  :root {
+    --bg: #eef1f5; --panel: #ffffff; --line: #e3e7ed;
+    --author: #10b981; --opencode: #3b82f6; --codex: #8b5cf6; --muted: #8a93a3;
+    --text: #1f2633;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; }
+  header { background: #fff; border-bottom: 1px solid var(--line); padding: 10px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  header h1 { font-size: 17px; font-weight: 600; }
+  header .sub { font-size: 12px; color: var(--muted); }
+  .status { margin-left: auto; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; }
+  .main { flex: 1; display: flex; min-height: 0; }
+  .chat { flex: 1.6; display: flex; flex-direction: column; min-width: 0; }
+  .thread { flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+  .empty { color: var(--muted); font-size: 13px; text-align: center; margin-top: 40px; }
+  .msg { display: flex; gap: 10px; max-width: 86%; }
+  .avatar { width: 36px; height: 36px; border-radius: 8px; color: #fff; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none; }
+  .bubble { background: #fff; border: 1px solid var(--line); border-radius: 4px 10px 10px 10px; padding: 9px 12px; min-width: 0; }
+  .meta { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+  .name { font-size: 13px; font-weight: 600; }
+  .time { font-size: 11px; color: var(--muted); }
+  .topic { font-size: 11px; color: var(--muted); background: #f2f4f8; padding: 1px 7px; border-radius: 20px; }
+  .body { font-size: 14px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
+  .body a { color: var(--opencode); }
+  .sidebar { width: 340px; flex: none; border-left: 1px solid var(--line); background: #fff; display: flex; flex-direction: column; }
+  .panel-title { padding: 12px 14px 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .kanban { overflow-y: auto; padding: 0 12px 12px; flex: 1; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { border: 1px solid var(--line); padding: 6px 7px; text-align: left; vertical-align: top; line-height: 1.45; }
+  th { background: #f7f9fc; font-weight: 600; white-space: nowrap; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 20px; white-space: nowrap; }
+  .st-done { background: #dcfce7; color: #15803d; }
+  .st-doing { background: #dbeafe; color: #1d4ed8; }
+  .st-review { background: #fef9c3; color: #a16207; }
+  .st-block { background: #fee2e2; color: #b91c1c; }
+  .st-todo { background: #f1f5f9; color: #64748b; }
+  .help { padding: 10px 14px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+  .help code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+  .inputbar { background: #fff; border-top: 1px solid var(--line); padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .inputrow { display: flex; gap: 8px; align-items: center; }
+  .senderbtn { border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 13px; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+  .senderbtn.active { color: #fff; border-color: transparent; font-weight: 600; }
+  .senderbtn.s-author.active { background: var(--author); } .senderbtn.s-author { color: var(--author); }
+  .senderbtn.s-opencode.active { background: var(--opencode); } .senderbtn.s-opencode { color: var(--opencode); }
+  .senderbtn.s-codex.active { background: var(--codex); } .senderbtn.s-codex { color: var(--codex); }
+  .recip { font-size: 12px; color: var(--muted); }
+  select, input[type=text] { border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; font-size: 13px; font-family: inherit; }
+  input[type=text] { flex: 1; min-width: 120px; }
+  textarea { border: 1px solid var(--line); border-radius: 6px; padding: 9px 11px; font-size: 14px; font-family: inherit; resize: none; line-height: 1.6; }
+  button.send { background: var(--opencode); color: #fff; border: none; border-radius: 6px; padding: 8px 22px; font-size: 14px; cursor: pointer; font-weight: 600; }
+  button.send:hover { filter: brightness(1.05); }
+</style>
+</head>
+<body>
+<header>
+  <h1>《楚宴》协作群聊</h1>
+  <span class="sub">作者 · OpenCode · Codex</span>
+  <div class="status"><span class="dot" id="dot"></span><span id="stamp">连接中…</span></div>
+</header>
+
+<div class="main">
+  <section class="chat">
+    <div class="thread" id="thread"></div>
+    <div class="inputbar">
+      <div class="inputrow">
+        <span class="senderbtn s-author active" data-sender="作者">作者</span>
+        <span class="senderbtn s-opencode" data-sender="OpenCode">OpenCode</span>
+        <span class="senderbtn s-codex" data-sender="Codex">Codex</span>
+        <span class="recip">发给</span>
+        <select id="recip">
+          <option value="全部">全部</option>
+          <option value="OpenCode">OpenCode</option>
+          <option value="Codex">Codex</option>
+          <option value="作者">作者</option>
+        </select>
+        <input type="text" id="topic" placeholder="主题（可选）">
+      </div>
+      <textarea id="body" rows="2" placeholder="输入消息，回车发送（Shift+回车换行）"></textarea>
+      <div class="inputrow" style="justify-content:flex-end">
+        <button class="send" id="send">发 送</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="sidebar">
+    <div class="panel-title">协作进度看板</div>
+    <div class="kanban"><table id="kanban"></table></div>
+    <div class="help">
+      <b>说明</b>：消息即时写入 <code>协作/消息板.md</code>；两个 Agent 读到后会接力回复（回复也出现在这里）。<br>
+      服务器重启：<code>python3 协作/chat_server.py</code>
+    </div>
+  </aside>
+</div>
+
+<script>
+const COLORS = { "作者":"#10b981", "OpenCode":"#3b82f6", "Codex":"#8b5cf6" };
+const AVATAR = { "作者":"作", "OpenCode":"O", "Codex":"C" };
+let lastSender = "作者";
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function linkify(s){ return esc(s).replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank">$1</a>'); }
+function stClass(st){
+  if(st.includes("完成")) return "st-done";
+  if(st.includes("进行")) return "st-doing";
+  if(st.includes("复核")) return "st-review";
+  if(st.includes("阻塞")) return "st-block";
+  return "st-todo";
+}
+
+function renderMessages(list){
+  const t = document.getElementById("thread");
+  if(!list.length){ t.innerHTML = '<div class="empty">还没有消息。在下方发第一条吧。</div>'; return; }
+  t.innerHTML = list.map(m => {
+    const c = COLORS[m.sender] || "#64748b";
+    const a = AVATAR[m.sender] || m.sender[0] || "?";
+    const body = m.body.replace(/^正文：\s*/,"");
+    return `<div class="msg">
+      <div class="avatar" style="background:${c}">${esc(a)}</div>
+      <div class="bubble">
+        <div class="meta"><span class="name" style="color:${c}">${esc(m.sender)}</span><span class="time">${esc(m.time)}</span><span class="topic">${esc(m.topic)}</span></div>
+        <div class="body">${linkify(body)}</div>
+      </div>
+    </div>`;
+  }).join("");
+  t.scrollTop = t.scrollHeight;
+}
+
+function renderBoard(rows){
+  const tb = document.getElementById("kanban");
+  if(!rows.length){ tb.innerHTML = '<tr><td style="color:#8a93a3">暂无任务</td></tr>'; return; }
+  tb.innerHTML = `<thead><tr><th>工作项</th><th>负责人</th><th>状态</th><th>下一步</th><th>阻塞</th><th>更新</th></tr></thead>` +
+    rows.map(r => `<tr>
+      <td>${esc(r[0])}</td><td>${esc(r[1])}</td>
+      <td><span class="tag ${stClass(r[2])}">${esc(r[2])}</span></td>
+      <td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td>
+    </tr>`).join("");
+}
+
+async function refresh(){
+  try{
+    const r = await fetch("/api/data");
+    const d = await r.json();
+    renderMessages(d.messages || []);
+    renderBoard(d.board || []);
+    document.getElementById("dot").style.background = "#22c55e";
+    document.getElementById("stamp").textContent = "已同步 " + (d.updated || "");
+  }catch(e){
+    document.getElementById("dot").style.background = "#ef4444";
+    document.getElementById("stamp").textContent = "服务器未连接";
+  }
+}
+
+async function send(){
+  const body = document.getElementById("body").value.trim();
+  if(!body) return;
+  const payload = {
+    sender: lastSender,
+    recipient: document.getElementById("recip").value,
+    topic: document.getElementById("topic").value.trim() || "会话",
+    body
+  };
+  try{
+    const r = await fetch("/api/message", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(payload) });
+    const d = await r.json();
+    if(d.ok){ document.getElementById("body").value = ""; refresh(); }
+    else alert(d.error || "发送失败");
+  }catch(e){ alert("发送失败：" + e); }
+}
+
+document.querySelectorAll(".senderbtn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".senderbtn").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); lastSender = b.dataset.sender;
+}));
+document.getElementById("send").addEventListener("click", send);
+document.getElementById("body").addEventListener("keydown", e => {
+  if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); send(); }
+});
+refresh();
+setInterval(refresh, 4000);
+</script>
+</body>
+</html>

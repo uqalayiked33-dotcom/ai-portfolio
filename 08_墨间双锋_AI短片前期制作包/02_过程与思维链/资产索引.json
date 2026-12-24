@@ -1,0 +1,122 @@
+[
+  {
+    "id": "CHAR_W_TURN",
+    "status": "通过",
+    "path": "01_角色资产/CHAR_W_四视图_定稿.png",
+    "version": 1,
+    "review": "实际查看，身份/四视角/全身与笔触可辨，直接复用用户定稿",
+    "references": [
+      "用户最终附件"
+    ]
+  },
+  {
+    "id": "CHAR_B_TURN",
+    "status": "通过",
+    "path": "01_角色资产/CHAR_B_四视图_定稿.png",
+    "version": 1,
+    "review": "实际查看，身份/四视角/全身与笔触可辨，直接复用用户定稿",
+    "references": [
+      "用户最终附件"
+    ]
+  },
+  {
+    "id": "CHAR_W_FACE",
+    "status": "通过",
+    "path": "01_角色资产/CHAR_W_FACE_v01.png",
+    "version": 1,
+    "review": "实际查看并对照定稿；冠、发、面容与交领结构可辨，可作为近景辅助参考；四视图仍为最高依据。",
+    "references": []
+  },
+  {
+    "id": "CHAR_B_FACE",
+    "status": "通过",
+    "path": "01_角色资产/CHAR_B_FACE_v01.png",
+    "version": 1,
+    "review": "实际查看并对照定稿；黑冠暗金、眉骨下颌与窄袖衣领一致，可作近景辅助参考。",
+    "references": []
+  },
+  {
+    "id": "WPN_W",
+    "status": "通过",
+    "path": "02_武器资产/WPN_W_v02.png",
+    "version": 2,
+    "review": "明确为无伤害静物道具参考后，正常重试成功。实际查看：银白细直刃、白玉柄、剑首青玉珠和白穗完整，比例可读，无遮挡。",
+    "references": []
+  },
+  {
+    "id": "WPN_B",
+    "status": "通过",
+    "path": "02_武器资产/WPN_B_v01.png",
+    "version": 1,
+    "review": "实际查看；宽直玄铁刃、中央脊、清晰护手及深色握柄完整，暗金克制，无烟雾，通过。",
+    "references": []
+  },
+  {
+    "id": "WPN_COMPARE",
+    "status": "通过",
+    "path": "02_武器资产/WPN_COMPARE_v01.png",
+    "version": 1,
+    "review": "实际查看：白上黑下完整横置，宽窄、银白与玄铁材质及各自握柄装饰一致；黑剑略长，通过。",
+    "references": []
+  },
+  {
+    "id": "ENV_STREET",
+    "status": "通过",
+    "path": "03_场景资产/ENV_STREET_v02.png",
+    "version": 2,
+    "review": "实际查看修订图；暖木色已去除，灰墨建筑清楚、留白和城门方向保持，通过。",
+    "references": []
+  },
+  {
+    "id": "ENV_FIELD",
+    "status": "通过",
+    "path": "03_场景资产/ENV_FIELD_v01.png",
+    "version": 1,
+    "review": "实际查看；旷野留白、左城右山与开阔地面关系清楚，通过。",
+    "references": []
+  },
+  {
+    "id": "ENV_MOUNTAIN",
+    "status": "通过",
+    "path": "03_场景资产/ENV_MOUNTAIN_v01.png",
+    "version": 1,
+    "review": "实际查看；两孤峰及中央遮挡山影关系明确，淡灰云海留白适合空中运动，通过。",
+    "references": []
+  },
+  {
+    "id": "ENV_SEA",
+    "status": "通过",
+    "path": "03_场景资产/ENV_SEA_v01.png",
+    "version": 1,
+    "review": "实际查看；浓墨浪与上半留白分明，中央清楚，无场景特效干扰，通过。",
+    "references": []
+  },
+  {
+    "id": "END_ANCHOR",
+    "status": "通过",
+    "path": "04_分镜首帧/END_ANCHOR_v01.png",
+    "version": 1,
+    "review": "复用通过的S056作为独立终局视觉锚点，两剑明确未触。",
+    "references": []
+  },
+  {
+    "id": "TAIL_S010",
+    "path": "04_分镜首帧/TAIL_S010_凝剑完成参考.png",
+    "version": 1,
+    "status": "通过",
+    "review": "复用原通过持剑镜头作凝剑完成参考，非新增分镜镜号",
+    "references": [
+      "04_分镜首帧/A02_S010_v01.png"
+    ]
+  },
+  {
+    "id": "TAIL_S011",
+    "path": "04_分镜首帧/TAIL_S011_凝剑完成参考.png",
+    "version": 1,
+    "status": "通过",
+    "review": "复用原通过持剑镜头作凝剑完成参考，非新增分镜镜号",
+    "references": [
+      "04_分镜首帧/A02_S011_v01.png"
+    ]
+  }
+]

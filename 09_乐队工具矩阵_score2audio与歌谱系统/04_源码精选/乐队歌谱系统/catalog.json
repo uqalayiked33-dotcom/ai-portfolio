@@ -1,0 +1,1944 @@
+{
+  "total_songs": 41,
+  "da_count": 7,
+  "xiao_count": 34,
+  "instruments": [
+    {
+      "name": "小号",
+      "group": "铜管组",
+      "icon": "🎺",
+      "song_count": 6,
+      "songs": [
+        {
+          "song_id": "da_1",
+          "song_title": "哈利路亚",
+          "category": "大诗歌",
+          "score_title": "哈利路亚_小号_分谱_A4",
+          "path": "/大诗歌/乐器分布/小号/哈利路亚/哈利路亚_小号_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_2",
+          "song_title": "宝血洗净",
+          "category": "大诗歌",
+          "score_title": "宝血洗净_小号_分谱_A4",
+          "path": "/大诗歌/乐器分布/小号/宝血洗净/宝血洗净_小号_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_3",
+          "song_title": "尽忠",
+          "category": "大诗歌",
+          "score_title": "尽忠_小号_分谱_A4",
+          "path": "/大诗歌/乐器分布/小号/尽忠/尽忠_小号_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_4",
+          "song_title": "我们不必长等待",
+          "category": "大诗歌",
+          "score_title": "我们不必长等待_小号_分谱_A4",
+          "path": "/大诗歌/乐器分布/小号/我们不必长等待/我们不必长等待_小号_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_5",
+          "song_title": "救主领我免迷途",
+          "category": "大诗歌",
+          "score_title": "救主领我免迷途_小号_分谱_A4",
+          "path": "/大诗歌/乐器分布/小号/救主领我免迷途/救主领我免迷途_小号_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_6",
+          "song_title": "青春",
+          "category": "大诗歌",
+          "score_title": "青春_小号_分谱_A4",
+          "path": "/大诗歌/乐器分布/小号/青春/青春_小号_分谱_A4.pdf"
+        }
+      ]
+    },
+    {
+      "name": "长号",
+      "group": "铜管组",
+      "icon": "🎷",
+      "song_count": 6,
+      "songs": [
+        {
+          "song_id": "da_1",
+          "song_title": "哈利路亚",
+          "category": "大诗歌",
+          "score_title": "哈利路亚_长号_分谱_A4",
+          "path": "/大诗歌/乐器分布/长号/哈利路亚/哈利路亚_长号_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_2",
+          "song_title": "宝血洗净",
+          "category": "大诗歌",
+          "score_title": "宝血洗净_长号_分谱_A4",
+          "path": "/大诗歌/乐器分布/长号/宝血洗净/宝血洗净_长号_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_3",
+          "song_title": "尽忠",
+          "category": "大诗歌",
+          "score_title": "尽忠_长号_分谱_A4",
+          "path": "/大诗歌/乐器分布/长号/尽忠/尽忠_长号_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_4",
+          "song_title": "我们不必长等待",
+          "category": "大诗歌",
+          "score_title": "我们不必长等待_长号_分谱_A4",
+          "path": "/大诗歌/乐器分布/长号/我们不必长等待/我们不必长等待_长号_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_5",
+          "song_title": "救主领我免迷途",
+          "category": "大诗歌",
+          "score_title": "救主领我免迷途_长号_分谱_A4",
+          "path": "/大诗歌/乐器分布/长号/救主领我免迷途/救主领我免迷途_长号_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_6",
+          "song_title": "青春",
+          "category": "大诗歌",
+          "score_title": "青春_长号_分谱_A4",
+          "path": "/大诗歌/乐器分布/长号/青春/青春_长号_分谱_A4.pdf"
+        }
+      ]
+    },
+    {
+      "name": "大号",
+      "group": "铜管组",
+      "icon": "📯",
+      "song_count": 6,
+      "songs": [
+        {
+          "song_id": "da_1",
+          "song_title": "哈利路亚",
+          "category": "大诗歌",
+          "score_title": "哈利路亚_大号_分谱_A4",
+          "path": "/大诗歌/乐器分布/大号/哈利路亚/哈利路亚_大号_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_2",
+          "song_title": "宝血洗净",
+          "category": "大诗歌",
+          "score_title": "宝血洗净_大号_分谱_A4",
+          "path": "/大诗歌/乐器分布/大号/宝血洗净/宝血洗净_大号_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_3",
+          "song_title": "尽忠",
+          "category": "大诗歌",
+          "score_title": "尽忠_大号_分谱_A4",
+          "path": "/大诗歌/乐器分布/大号/尽忠/尽忠_大号_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_4",
+          "song_title": "我们不必长等待",
+          "category": "大诗歌",
+          "score_title": "我们不必长等待_大号_分谱_A4",
+          "path": "/大诗歌/乐器分布/大号/我们不必长等待/我们不必长等待_大号_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_5",
+          "song_title": "救主领我免迷途",
+          "category": "大诗歌",
+          "score_title": "救主领我免迷途_大号_分谱_A4",
+          "path": "/大诗歌/乐器分布/大号/救主领我免迷途/救主领我免迷途_大号_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_6",
+          "song_title": "青春",
+          "category": "大诗歌",
+          "score_title": "青春_大号_分谱_A4",
+          "path": "/大诗歌/乐器分布/大号/青春/青春_大号_分谱_A4.pdf"
+        }
+      ]
+    },
+    {
+      "name": "上低音",
+      "group": "铜管组",
+      "icon": "📯",
+      "song_count": 6,
+      "songs": [
+        {
+          "song_id": "da_1",
+          "song_title": "哈利路亚",
+          "category": "大诗歌",
+          "score_title": "哈利路亚_上低音_分谱_A4",
+          "path": "/大诗歌/乐器分布/上低音/哈利路亚/哈利路亚_上低音_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_2",
+          "song_title": "宝血洗净",
+          "category": "大诗歌",
+          "score_title": "宝血洗净_上低音_分谱_A4",
+          "path": "/大诗歌/乐器分布/上低音/宝血洗净/宝血洗净_上低音_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_3",
+          "song_title": "尽忠",
+          "category": "大诗歌",
+          "score_title": "尽忠_上低音_分谱_A4",
+          "path": "/大诗歌/乐器分布/上低音/尽忠/尽忠_上低音_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_4",
+          "song_title": "我们不必长等待",
+          "category": "大诗歌",
+          "score_title": "我们不必长等待_上低音_分谱_A4",
+          "path": "/大诗歌/乐器分布/上低音/我们不必长等待/我们不必长等待_上低音_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_5",
+          "song_title": "救主领我免迷途",
+          "category": "大诗歌",
+          "score_title": "救主领我免迷途_上低音_分谱_A4",
+          "path": "/大诗歌/乐器分布/上低音/救主领我免迷途/救主领我免迷途_上低音_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_6",
+          "song_title": "青春",
+          "category": "大诗歌",
+          "score_title": "青春_上低音_分谱_A4",
+          "path": "/大诗歌/乐器分布/上低音/青春/青春_上低音_分谱_A4.pdf"
+        }
+      ]
+    },
+    {
+      "name": "次中音",
+      "group": "铜管组",
+      "icon": "📯",
+      "song_count": 6,
+      "songs": [
+        {
+          "song_id": "da_1",
+          "song_title": "哈利路亚",
+          "category": "大诗歌",
+          "score_title": "哈利路亚_次中音_分谱_A4",
+          "path": "/大诗歌/乐器分布/次中音/哈利路亚/哈利路亚_次中音_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_2",
+          "song_title": "宝血洗净",
+          "category": "大诗歌",
+          "score_title": "宝血洗净_次中音_分谱_A4",
+          "path": "/大诗歌/乐器分布/次中音/宝血洗净/宝血洗净_次中音_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_3",
+          "song_title": "尽忠",
+          "category": "大诗歌",
+          "score_title": "尽忠_次中音_分谱_A4",
+          "path": "/大诗歌/乐器分布/次中音/尽忠/尽忠_次中音_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_4",
+          "song_title": "我们不必长等待",
+          "category": "大诗歌",
+          "score_title": "我们不必长等待_次中音_分谱_A4",
+          "path": "/大诗歌/乐器分布/次中音/我们不必长等待/我们不必长等待_次中音_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_5",
+          "song_title": "救主领我免迷途",
+          "category": "大诗歌",
+          "score_title": "救主领我免迷途_次中音_分谱_A4",
+          "path": "/大诗歌/乐器分布/次中音/救主领我免迷途/救主领我免迷途_次中音_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_6",
+          "song_title": "青春",
+          "category": "大诗歌",
+          "score_title": "青春_次中音_分谱_A4",
+          "path": "/大诗歌/乐器分布/次中音/青春/青春_次中音_分谱_A4.pdf"
+        }
+      ]
+    },
+    {
+      "name": "短号",
+      "group": "铜管组",
+      "icon": "🎺",
+      "song_count": 1,
+      "songs": [
+        {
+          "song_id": "da_6",
+          "song_title": "青春",
+          "category": "大诗歌",
+          "score_title": "青春_短号_分谱_A4",
+          "path": "/大诗歌/乐器分布/短号/青春/青春_短号_分谱_A4.pdf"
+        }
+      ]
+    },
+    {
+      "name": "高萨",
+      "group": "木管组",
+      "icon": "🎷",
+      "song_count": 6,
+      "songs": [
+        {
+          "song_id": "da_1",
+          "song_title": "哈利路亚",
+          "category": "大诗歌",
+          "score_title": "哈利路亚_高萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/高萨/哈利路亚/哈利路亚_高萨_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_2",
+          "song_title": "宝血洗净",
+          "category": "大诗歌",
+          "score_title": "宝血洗净_高萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/高萨/宝血洗净/宝血洗净_高萨_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_3",
+          "song_title": "尽忠",
+          "category": "大诗歌",
+          "score_title": "尽忠_高萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/高萨/尽忠/尽忠_高萨_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_4",
+          "song_title": "我们不必长等待",
+          "category": "大诗歌",
+          "score_title": "我们不必长等待_高萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/高萨/我们不必长等待/我们不必长等待_高萨_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_5",
+          "song_title": "救主领我免迷途",
+          "category": "大诗歌",
+          "score_title": "救主领我免迷途_高萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/高萨/救主领我免迷途/救主领我免迷途_高萨_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_6",
+          "song_title": "青春",
+          "category": "大诗歌",
+          "score_title": "青春_高萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/高萨/青春/青春_高萨_分谱_A4.pdf"
+        }
+      ]
+    },
+    {
+      "name": "中萨",
+      "group": "木管组",
+      "icon": "🎷",
+      "song_count": 6,
+      "songs": [
+        {
+          "song_id": "da_1",
+          "song_title": "哈利路亚",
+          "category": "大诗歌",
+          "score_title": "哈利路亚_中萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/中萨/哈利路亚/哈利路亚_中萨_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_2",
+          "song_title": "宝血洗净",
+          "category": "大诗歌",
+          "score_title": "宝血洗净_中萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/中萨/宝血洗净/宝血洗净_中萨_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_3",
+          "song_title": "尽忠",
+          "category": "大诗歌",
+          "score_title": "尽忠_中萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/中萨/尽忠/尽忠_中萨_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_4",
+          "song_title": "我们不必长等待",
+          "category": "大诗歌",
+          "score_title": "我们不必长等待_中萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/中萨/我们不必长等待/我们不必长等待_中萨_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_5",
+          "song_title": "救主领我免迷途",
+          "category": "大诗歌",
+          "score_title": "救主领我免迷途_中萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/中萨/救主领我免迷途/救主领我免迷途_中萨_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_6",
+          "song_title": "青春",
+          "category": "大诗歌",
+          "score_title": "青春_中萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/中萨/青春/青春_中萨_分谱_A4.pdf"
+        }
+      ]
+    },
+    {
+      "name": "次萨",
+      "group": "木管组",
+      "icon": "🎷",
+      "song_count": 6,
+      "songs": [
+        {
+          "song_id": "da_1",
+          "song_title": "哈利路亚",
+          "category": "大诗歌",
+          "score_title": "哈利路亚_次萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/次萨/哈利路亚/哈利路亚_次萨_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_2",
+          "song_title": "宝血洗净",
+          "category": "大诗歌",
+          "score_title": "宝血洗净_次萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/次萨/宝血洗净/宝血洗净_次萨_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_3",
+          "song_title": "尽忠",
+          "category": "大诗歌",
+          "score_title": "尽忠_次萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/次萨/尽忠/尽忠_次萨_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_4",
+          "song_title": "我们不必长等待",
+          "category": "大诗歌",
+          "score_title": "我们不必长等待_次萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/次萨/我们不必长等待/我们不必长等待_次萨_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_5",
+          "song_title": "救主领我免迷途",
+          "category": "大诗歌",
+          "score_title": "救主领我免迷途_次萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/次萨/救主领我免迷途/救主领我免迷途_次萨_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_6",
+          "song_title": "青春",
+          "category": "大诗歌",
+          "score_title": "青春_次萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/次萨/青春/青春_次萨_分谱_A4.pdf"
+        }
+      ]
+    },
+    {
+      "name": "黑管",
+      "group": "木管组",
+      "icon": "🥖",
+      "song_count": 6,
+      "songs": [
+        {
+          "song_id": "da_1",
+          "song_title": "哈利路亚",
+          "category": "大诗歌",
+          "score_title": "哈利路亚_黑管_分谱_A4",
+          "path": "/大诗歌/乐器分布/黑管/哈利路亚/哈利路亚_黑管_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_2",
+          "song_title": "宝血洗净",
+          "category": "大诗歌",
+          "score_title": "宝血洗净_黑管_分谱_A4",
+          "path": "/大诗歌/乐器分布/黑管/宝血洗净/宝血洗净_黑管_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_3",
+          "song_title": "尽忠",
+          "category": "大诗歌",
+          "score_title": "尽忠_黑管_分谱_A4",
+          "path": "/大诗歌/乐器分布/黑管/尽忠/尽忠_黑管_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_4",
+          "song_title": "我们不必长等待",
+          "category": "大诗歌",
+          "score_title": "我们不必长等待_黑管_分谱_A4",
+          "path": "/大诗歌/乐器分布/黑管/我们不必长等待/我们不必长等待_黑管_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_5",
+          "song_title": "救主领我免迷途",
+          "category": "大诗歌",
+          "score_title": "救主领我免迷途_黑管_分谱_A4",
+          "path": "/大诗歌/乐器分布/黑管/救主领我免迷途/救主领我免迷途_黑管_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_6",
+          "song_title": "青春",
+          "category": "大诗歌",
+          "score_title": "青春_黑管_分谱_A4",
+          "path": "/大诗歌/乐器分布/黑管/青春/青春_黑管_分谱_A4.pdf"
+        }
+      ]
+    },
+    {
+      "name": "长笛",
+      "group": "木管组",
+      "icon": "🥢",
+      "song_count": 1,
+      "songs": [
+        {
+          "song_id": "da_6",
+          "song_title": "青春",
+          "category": "大诗歌",
+          "score_title": "青春_长笛_分谱_A4",
+          "path": "/大诗歌/乐器分布/长笛/青春/青春_长笛_分谱_A4.pdf"
+        }
+      ]
+    },
+    {
+      "name": "小鼓",
+      "group": "打击乐组",
+      "icon": "🥁",
+      "song_count": 6,
+      "songs": [
+        {
+          "song_id": "da_1",
+          "song_title": "哈利路亚",
+          "category": "大诗歌",
+          "score_title": "哈利路亚_小鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/小鼓/哈利路亚/哈利路亚_小鼓_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_2",
+          "song_title": "宝血洗净",
+          "category": "大诗歌",
+          "score_title": "宝血洗净_小鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/小鼓/宝血洗净/宝血洗净_小鼓_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_3",
+          "song_title": "尽忠",
+          "category": "大诗歌",
+          "score_title": "尽忠_小鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/小鼓/尽忠/尽忠_小鼓_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_4",
+          "song_title": "我们不必长等待",
+          "category": "大诗歌",
+          "score_title": "我们不必长等待_小鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/小鼓/我们不必长等待/我们不必长等待_小鼓_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_5",
+          "song_title": "救主领我免迷途",
+          "category": "大诗歌",
+          "score_title": "救主领我免迷途_小鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/小鼓/救主领我免迷途/救主领我免迷途_小鼓_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_6",
+          "song_title": "青春",
+          "category": "大诗歌",
+          "score_title": "青春_小鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/小鼓/青春/青春_小鼓_分谱_A4.pdf"
+        }
+      ]
+    },
+    {
+      "name": "大鼓",
+      "group": "打击乐组",
+      "icon": "🥁",
+      "song_count": 6,
+      "songs": [
+        {
+          "song_id": "da_1",
+          "song_title": "哈利路亚",
+          "category": "大诗歌",
+          "score_title": "哈利路亚_大鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/大鼓/哈利路亚/哈利路亚_大鼓_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_2",
+          "song_title": "宝血洗净",
+          "category": "大诗歌",
+          "score_title": "宝血洗净_大鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/大鼓/宝血洗净/宝血洗净_大鼓_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_3",
+          "song_title": "尽忠",
+          "category": "大诗歌",
+          "score_title": "尽忠_大鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/大鼓/尽忠/尽忠_大鼓_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_4",
+          "song_title": "我们不必长等待",
+          "category": "大诗歌",
+          "score_title": "我们不必长等待_大鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/大鼓/我们不必长等待/我们不必长等待_大鼓_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_5",
+          "song_title": "救主领我免迷途",
+          "category": "大诗歌",
+          "score_title": "救主领我免迷途_大鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/大鼓/救主领我免迷途/救主领我免迷途_大鼓_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_6",
+          "song_title": "青春",
+          "category": "大诗歌",
+          "score_title": "青春_大鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/大鼓/青春/青春_大鼓_分谱_A4.pdf"
+        }
+      ]
+    },
+    {
+      "name": "大镲",
+      "group": "打击乐组",
+      "icon": "🔔",
+      "song_count": 6,
+      "songs": [
+        {
+          "song_id": "da_1",
+          "song_title": "哈利路亚",
+          "category": "大诗歌",
+          "score_title": "哈利路亚_大镲_分谱_A4",
+          "path": "/大诗歌/乐器分布/大镲/哈利路亚/哈利路亚_大镲_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_2",
+          "song_title": "宝血洗净",
+          "category": "大诗歌",
+          "score_title": "宝血洗净_大镲_分谱_A4",
+          "path": "/大诗歌/乐器分布/大镲/宝血洗净/宝血洗净_大镲_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_3",
+          "song_title": "尽忠",
+          "category": "大诗歌",
+          "score_title": "尽忠_大镲_分谱_A4",
+          "path": "/大诗歌/乐器分布/大镲/尽忠/尽忠_大镲_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_4",
+          "song_title": "我们不必长等待",
+          "category": "大诗歌",
+          "score_title": "我们不必长等待_大镲_分谱_A4",
+          "path": "/大诗歌/乐器分布/大镲/我们不必长等待/我们不必长等待_大镲_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_5",
+          "song_title": "救主领我免迷途",
+          "category": "大诗歌",
+          "score_title": "救主领我免迷途_大镲_分谱_A4",
+          "path": "/大诗歌/乐器分布/大镲/救主领我免迷途/救主领我免迷途_大镲_分谱_A4.pdf"
+        },
+        {
+          "song_id": "da_6",
+          "song_title": "青春",
+          "category": "大诗歌",
+          "score_title": "青春_大镲_分谱_A4",
+          "path": "/大诗歌/乐器分布/大镲/青春/青春_大镲_分谱_A4.pdf"
+        }
+      ]
+    }
+  ],
+  "da_songs": [
+    {
+      "id": "da_1",
+      "order": 1,
+      "title": "哈利路亚",
+      "category": "大诗歌",
+      "pinyin": "hlly",
+      "aliases": [
+        "耶稣得胜"
+      ],
+      "full_scores": [
+        {
+          "title": "耶稣得胜_总谱_两张A4左右拼接",
+          "path": "/大诗歌/哈利路亚/耶稣得胜_总谱_两张A4左右拼接.pdf",
+          "badge": "A4双面左右拼接",
+          "format": "A4"
+        },
+        {
+          "title": "耶稣得胜_总谱_A3横向_单页",
+          "path": "/大诗歌/哈利路亚/耶稣得胜_总谱_A3横向_单页.pdf",
+          "badge": "A3横向单页",
+          "format": "A3"
+        },
+        {
+          "title": "05_耶稣得胜_A3横向单页",
+          "path": "/图像/05_耶稣得胜_A3横向单页.pdf",
+          "badge": "A3高清单页",
+          "format": "A3"
+        },
+        {
+          "title": "11_耶稣得胜_A4两张拼接",
+          "path": "/图像/11_耶稣得胜_A4两张拼接.pdf",
+          "badge": "A4高清拼接",
+          "format": "A4"
+        }
+      ],
+      "parts": {
+        "上低音": {
+          "title": "哈利路亚_上低音_分谱_A4",
+          "path": "/大诗歌/乐器分布/上低音/哈利路亚/哈利路亚_上低音_分谱_A4.pdf",
+          "instrument": "上低音"
+        },
+        "中萨": {
+          "title": "哈利路亚_中萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/中萨/哈利路亚/哈利路亚_中萨_分谱_A4.pdf",
+          "instrument": "中萨"
+        },
+        "大号": {
+          "title": "哈利路亚_大号_分谱_A4",
+          "path": "/大诗歌/乐器分布/大号/哈利路亚/哈利路亚_大号_分谱_A4.pdf",
+          "instrument": "大号"
+        },
+        "大镲": {
+          "title": "哈利路亚_大镲_分谱_A4",
+          "path": "/大诗歌/乐器分布/大镲/哈利路亚/哈利路亚_大镲_分谱_A4.pdf",
+          "instrument": "大镲"
+        },
+        "大鼓": {
+          "title": "哈利路亚_大鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/大鼓/哈利路亚/哈利路亚_大鼓_分谱_A4.pdf",
+          "instrument": "大鼓"
+        },
+        "小号": {
+          "title": "哈利路亚_小号_分谱_A4",
+          "path": "/大诗歌/乐器分布/小号/哈利路亚/哈利路亚_小号_分谱_A4.pdf",
+          "instrument": "小号"
+        },
+        "小鼓": {
+          "title": "哈利路亚_小鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/小鼓/哈利路亚/哈利路亚_小鼓_分谱_A4.pdf",
+          "instrument": "小鼓"
+        },
+        "次中音": {
+          "title": "哈利路亚_次中音_分谱_A4",
+          "path": "/大诗歌/乐器分布/次中音/哈利路亚/哈利路亚_次中音_分谱_A4.pdf",
+          "instrument": "次中音"
+        },
+        "次萨": {
+          "title": "哈利路亚_次萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/次萨/哈利路亚/哈利路亚_次萨_分谱_A4.pdf",
+          "instrument": "次萨"
+        },
+        "长号": {
+          "title": "哈利路亚_长号_分谱_A4",
+          "path": "/大诗歌/乐器分布/长号/哈利路亚/哈利路亚_长号_分谱_A4.pdf",
+          "instrument": "长号"
+        },
+        "高萨": {
+          "title": "哈利路亚_高萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/高萨/哈利路亚/哈利路亚_高萨_分谱_A4.pdf",
+          "instrument": "高萨"
+        },
+        "黑管": {
+          "title": "哈利路亚_黑管_分谱_A4",
+          "path": "/大诗歌/乐器分布/黑管/哈利路亚/哈利路亚_黑管_分谱_A4.pdf",
+          "instrument": "黑管"
+        }
+      },
+      "part_count": 12,
+      "audio": []
+    },
+    {
+      "id": "da_2",
+      "order": 2,
+      "title": "宝血洗净",
+      "category": "大诗歌",
+      "pinyin": "bxxj",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "宝血洗净_总谱_两张A4左右拼接",
+          "path": "/大诗歌/宝血洗净/宝血洗净_总谱_两张A4左右拼接.pdf",
+          "badge": "A4双面左右拼接",
+          "format": "A4"
+        },
+        {
+          "title": "宝血洗净_总谱_A3横向_单页",
+          "path": "/大诗歌/宝血洗净/宝血洗净_总谱_A3横向_单页.pdf",
+          "badge": "A3横向单页",
+          "format": "A3"
+        },
+        {
+          "title": "03_宝血洗净_A3横向单页",
+          "path": "/图像/03_宝血洗净_A3横向单页.pdf",
+          "badge": "A3高清单页",
+          "format": "A3"
+        },
+        {
+          "title": "09_宝血洗净_A4两张拼接",
+          "path": "/图像/09_宝血洗净_A4两张拼接.pdf",
+          "badge": "A4高清拼接",
+          "format": "A4"
+        }
+      ],
+      "parts": {
+        "上低音": {
+          "title": "宝血洗净_上低音_分谱_A4",
+          "path": "/大诗歌/乐器分布/上低音/宝血洗净/宝血洗净_上低音_分谱_A4.pdf",
+          "instrument": "上低音"
+        },
+        "中萨": {
+          "title": "宝血洗净_中萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/中萨/宝血洗净/宝血洗净_中萨_分谱_A4.pdf",
+          "instrument": "中萨"
+        },
+        "大号": {
+          "title": "宝血洗净_大号_分谱_A4",
+          "path": "/大诗歌/乐器分布/大号/宝血洗净/宝血洗净_大号_分谱_A4.pdf",
+          "instrument": "大号"
+        },
+        "大镲": {
+          "title": "宝血洗净_大镲_分谱_A4",
+          "path": "/大诗歌/乐器分布/大镲/宝血洗净/宝血洗净_大镲_分谱_A4.pdf",
+          "instrument": "大镲"
+        },
+        "大鼓": {
+          "title": "宝血洗净_大鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/大鼓/宝血洗净/宝血洗净_大鼓_分谱_A4.pdf",
+          "instrument": "大鼓"
+        },
+        "小号": {
+          "title": "宝血洗净_小号_分谱_A4",
+          "path": "/大诗歌/乐器分布/小号/宝血洗净/宝血洗净_小号_分谱_A4.pdf",
+          "instrument": "小号"
+        },
+        "小鼓": {
+          "title": "宝血洗净_小鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/小鼓/宝血洗净/宝血洗净_小鼓_分谱_A4.pdf",
+          "instrument": "小鼓"
+        },
+        "次中音": {
+          "title": "宝血洗净_次中音_分谱_A4",
+          "path": "/大诗歌/乐器分布/次中音/宝血洗净/宝血洗净_次中音_分谱_A4.pdf",
+          "instrument": "次中音"
+        },
+        "次萨": {
+          "title": "宝血洗净_次萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/次萨/宝血洗净/宝血洗净_次萨_分谱_A4.pdf",
+          "instrument": "次萨"
+        },
+        "长号": {
+          "title": "宝血洗净_长号_分谱_A4",
+          "path": "/大诗歌/乐器分布/长号/宝血洗净/宝血洗净_长号_分谱_A4.pdf",
+          "instrument": "长号"
+        },
+        "高萨": {
+          "title": "宝血洗净_高萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/高萨/宝血洗净/宝血洗净_高萨_分谱_A4.pdf",
+          "instrument": "高萨"
+        },
+        "黑管": {
+          "title": "宝血洗净_黑管_分谱_A4",
+          "path": "/大诗歌/乐器分布/黑管/宝血洗净/宝血洗净_黑管_分谱_A4.pdf",
+          "instrument": "黑管"
+        }
+      },
+      "part_count": 12,
+      "audio": []
+    },
+    {
+      "id": "da_3",
+      "order": 3,
+      "title": "尽忠",
+      "category": "大诗歌",
+      "pinyin": "jz",
+      "aliases": [
+        "尽忠尽忠"
+      ],
+      "full_scores": [
+        {
+          "title": "尽忠尽忠_总谱_两张A4左右拼接",
+          "path": "/大诗歌/尽忠/尽忠尽忠_总谱_两张A4左右拼接.pdf",
+          "badge": "A4双面左右拼接",
+          "format": "A4"
+        },
+        {
+          "title": "尽忠尽忠_总谱_A3横向_单页",
+          "path": "/大诗歌/尽忠/尽忠尽忠_总谱_A3横向_单页.pdf",
+          "badge": "A3横向单页",
+          "format": "A3"
+        },
+        {
+          "title": "02_尽忠尽忠_A3横向单页",
+          "path": "/图像/02_尽忠尽忠_A3横向单页.pdf",
+          "badge": "A3高清单页",
+          "format": "A3"
+        },
+        {
+          "title": "08_尽忠尽忠_A4两张拼接",
+          "path": "/图像/08_尽忠尽忠_A4两张拼接.pdf",
+          "badge": "A4高清拼接",
+          "format": "A4"
+        }
+      ],
+      "parts": {
+        "上低音": {
+          "title": "尽忠_上低音_分谱_A4",
+          "path": "/大诗歌/乐器分布/上低音/尽忠/尽忠_上低音_分谱_A4.pdf",
+          "instrument": "上低音"
+        },
+        "中萨": {
+          "title": "尽忠_中萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/中萨/尽忠/尽忠_中萨_分谱_A4.pdf",
+          "instrument": "中萨"
+        },
+        "大号": {
+          "title": "尽忠_大号_分谱_A4",
+          "path": "/大诗歌/乐器分布/大号/尽忠/尽忠_大号_分谱_A4.pdf",
+          "instrument": "大号"
+        },
+        "大镲": {
+          "title": "尽忠_大镲_分谱_A4",
+          "path": "/大诗歌/乐器分布/大镲/尽忠/尽忠_大镲_分谱_A4.pdf",
+          "instrument": "大镲"
+        },
+        "大鼓": {
+          "title": "尽忠_大鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/大鼓/尽忠/尽忠_大鼓_分谱_A4.pdf",
+          "instrument": "大鼓"
+        },
+        "小号": {
+          "title": "尽忠_小号_分谱_A4",
+          "path": "/大诗歌/乐器分布/小号/尽忠/尽忠_小号_分谱_A4.pdf",
+          "instrument": "小号"
+        },
+        "小鼓": {
+          "title": "尽忠_小鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/小鼓/尽忠/尽忠_小鼓_分谱_A4.pdf",
+          "instrument": "小鼓"
+        },
+        "次中音": {
+          "title": "尽忠_次中音_分谱_A4",
+          "path": "/大诗歌/乐器分布/次中音/尽忠/尽忠_次中音_分谱_A4.pdf",
+          "instrument": "次中音"
+        },
+        "次萨": {
+          "title": "尽忠_次萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/次萨/尽忠/尽忠_次萨_分谱_A4.pdf",
+          "instrument": "次萨"
+        },
+        "长号": {
+          "title": "尽忠_长号_分谱_A4",
+          "path": "/大诗歌/乐器分布/长号/尽忠/尽忠_长号_分谱_A4.pdf",
+          "instrument": "长号"
+        },
+        "高萨": {
+          "title": "尽忠_高萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/高萨/尽忠/尽忠_高萨_分谱_A4.pdf",
+          "instrument": "高萨"
+        },
+        "黑管": {
+          "title": "尽忠_黑管_分谱_A4",
+          "path": "/大诗歌/乐器分布/黑管/尽忠/尽忠_黑管_分谱_A4.pdf",
+          "instrument": "黑管"
+        }
+      },
+      "part_count": 12,
+      "audio": []
+    },
+    {
+      "id": "da_4",
+      "order": 4,
+      "title": "我们不必长等待",
+      "category": "大诗歌",
+      "pinyin": "wmbbzdd",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "我们不必长等待_总谱_两张A4左右拼接",
+          "path": "/大诗歌/我们不必长等待/我们不必长等待_总谱_两张A4左右拼接.pdf",
+          "badge": "A4双面左右拼接",
+          "format": "A4"
+        },
+        {
+          "title": "我们不必长等待_总谱_A3横向_单页",
+          "path": "/大诗歌/我们不必长等待/我们不必长等待_总谱_A3横向_单页.pdf",
+          "badge": "A3横向单页",
+          "format": "A3"
+        },
+        {
+          "title": "01_我们不必长等待_A3横向单页",
+          "path": "/图像/01_我们不必长等待_A3横向单页.pdf",
+          "badge": "A3高清单页",
+          "format": "A3"
+        },
+        {
+          "title": "07_我们不必长等待_A4两张拼接",
+          "path": "/图像/07_我们不必长等待_A4两张拼接.pdf",
+          "badge": "A4高清拼接",
+          "format": "A4"
+        }
+      ],
+      "parts": {
+        "上低音": {
+          "title": "我们不必长等待_上低音_分谱_A4",
+          "path": "/大诗歌/乐器分布/上低音/我们不必长等待/我们不必长等待_上低音_分谱_A4.pdf",
+          "instrument": "上低音"
+        },
+        "中萨": {
+          "title": "我们不必长等待_中萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/中萨/我们不必长等待/我们不必长等待_中萨_分谱_A4.pdf",
+          "instrument": "中萨"
+        },
+        "大号": {
+          "title": "我们不必长等待_大号_分谱_A4",
+          "path": "/大诗歌/乐器分布/大号/我们不必长等待/我们不必长等待_大号_分谱_A4.pdf",
+          "instrument": "大号"
+        },
+        "大镲": {
+          "title": "我们不必长等待_大镲_分谱_A4",
+          "path": "/大诗歌/乐器分布/大镲/我们不必长等待/我们不必长等待_大镲_分谱_A4.pdf",
+          "instrument": "大镲"
+        },
+        "大鼓": {
+          "title": "我们不必长等待_大鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/大鼓/我们不必长等待/我们不必长等待_大鼓_分谱_A4.pdf",
+          "instrument": "大鼓"
+        },
+        "小号": {
+          "title": "我们不必长等待_小号_分谱_A4",
+          "path": "/大诗歌/乐器分布/小号/我们不必长等待/我们不必长等待_小号_分谱_A4.pdf",
+          "instrument": "小号"
+        },
+        "小鼓": {
+          "title": "我们不必长等待_小鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/小鼓/我们不必长等待/我们不必长等待_小鼓_分谱_A4.pdf",
+          "instrument": "小鼓"
+        },
+        "次中音": {
+          "title": "我们不必长等待_次中音_分谱_A4",
+          "path": "/大诗歌/乐器分布/次中音/我们不必长等待/我们不必长等待_次中音_分谱_A4.pdf",
+          "instrument": "次中音"
+        },
+        "次萨": {
+          "title": "我们不必长等待_次萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/次萨/我们不必长等待/我们不必长等待_次萨_分谱_A4.pdf",
+          "instrument": "次萨"
+        },
+        "长号": {
+          "title": "我们不必长等待_长号_分谱_A4",
+          "path": "/大诗歌/乐器分布/长号/我们不必长等待/我们不必长等待_长号_分谱_A4.pdf",
+          "instrument": "长号"
+        },
+        "高萨": {
+          "title": "我们不必长等待_高萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/高萨/我们不必长等待/我们不必长等待_高萨_分谱_A4.pdf",
+          "instrument": "高萨"
+        },
+        "黑管": {
+          "title": "我们不必长等待_黑管_分谱_A4",
+          "path": "/大诗歌/乐器分布/黑管/我们不必长等待/我们不必长等待_黑管_分谱_A4.pdf",
+          "instrument": "黑管"
+        }
+      },
+      "part_count": 12,
+      "audio": []
+    },
+    {
+      "id": "da_5",
+      "order": 5,
+      "title": "救主领我免迷途",
+      "category": "大诗歌",
+      "pinyin": "jzlwmmt",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "救主领我免迷途_总谱_两张A4左右拼接",
+          "path": "/大诗歌/救主领我免迷途/救主领我免迷途_总谱_两张A4左右拼接.pdf",
+          "badge": "A4双面左右拼接",
+          "format": "A4"
+        },
+        {
+          "title": "救主领我免迷途_总谱_A3横向_单页",
+          "path": "/大诗歌/救主领我免迷途/救主领我免迷途_总谱_A3横向_单页.pdf",
+          "badge": "A3横向单页",
+          "format": "A3"
+        },
+        {
+          "title": "04_救主领我免迷途_A3横向单页",
+          "path": "/图像/04_救主领我免迷途_A3横向单页.pdf",
+          "badge": "A3高清单页",
+          "format": "A3"
+        },
+        {
+          "title": "10_救主领我免迷途_A4两张拼接",
+          "path": "/图像/10_救主领我免迷途_A4两张拼接.pdf",
+          "badge": "A4高清拼接",
+          "format": "A4"
+        }
+      ],
+      "parts": {
+        "上低音": {
+          "title": "救主领我免迷途_上低音_分谱_A4",
+          "path": "/大诗歌/乐器分布/上低音/救主领我免迷途/救主领我免迷途_上低音_分谱_A4.pdf",
+          "instrument": "上低音"
+        },
+        "中萨": {
+          "title": "救主领我免迷途_中萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/中萨/救主领我免迷途/救主领我免迷途_中萨_分谱_A4.pdf",
+          "instrument": "中萨"
+        },
+        "大号": {
+          "title": "救主领我免迷途_大号_分谱_A4",
+          "path": "/大诗歌/乐器分布/大号/救主领我免迷途/救主领我免迷途_大号_分谱_A4.pdf",
+          "instrument": "大号"
+        },
+        "大镲": {
+          "title": "救主领我免迷途_大镲_分谱_A4",
+          "path": "/大诗歌/乐器分布/大镲/救主领我免迷途/救主领我免迷途_大镲_分谱_A4.pdf",
+          "instrument": "大镲"
+        },
+        "大鼓": {
+          "title": "救主领我免迷途_大鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/大鼓/救主领我免迷途/救主领我免迷途_大鼓_分谱_A4.pdf",
+          "instrument": "大鼓"
+        },
+        "小号": {
+          "title": "救主领我免迷途_小号_分谱_A4",
+          "path": "/大诗歌/乐器分布/小号/救主领我免迷途/救主领我免迷途_小号_分谱_A4.pdf",
+          "instrument": "小号"
+        },
+        "小鼓": {
+          "title": "救主领我免迷途_小鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/小鼓/救主领我免迷途/救主领我免迷途_小鼓_分谱_A4.pdf",
+          "instrument": "小鼓"
+        },
+        "次中音": {
+          "title": "救主领我免迷途_次中音_分谱_A4",
+          "path": "/大诗歌/乐器分布/次中音/救主领我免迷途/救主领我免迷途_次中音_分谱_A4.pdf",
+          "instrument": "次中音"
+        },
+        "次萨": {
+          "title": "救主领我免迷途_次萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/次萨/救主领我免迷途/救主领我免迷途_次萨_分谱_A4.pdf",
+          "instrument": "次萨"
+        },
+        "长号": {
+          "title": "救主领我免迷途_长号_分谱_A4",
+          "path": "/大诗歌/乐器分布/长号/救主领我免迷途/救主领我免迷途_长号_分谱_A4.pdf",
+          "instrument": "长号"
+        },
+        "高萨": {
+          "title": "救主领我免迷途_高萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/高萨/救主领我免迷途/救主领我免迷途_高萨_分谱_A4.pdf",
+          "instrument": "高萨"
+        },
+        "黑管": {
+          "title": "救主领我免迷途_黑管_分谱_A4",
+          "path": "/大诗歌/乐器分布/黑管/救主领我免迷途/救主领我免迷途_黑管_分谱_A4.pdf",
+          "instrument": "黑管"
+        }
+      },
+      "part_count": 12,
+      "audio": []
+    },
+    {
+      "id": "da_6",
+      "order": 6,
+      "title": "青春",
+      "category": "大诗歌",
+      "pinyin": "qc",
+      "aliases": [
+        "青春青春"
+      ],
+      "full_scores": [
+        {
+          "title": "青春青春_总谱_两张A4左右拼接",
+          "path": "/大诗歌/青春/青春青春_总谱_两张A4左右拼接.pdf",
+          "badge": "A4双面左右拼接",
+          "format": "A4"
+        },
+        {
+          "title": "青春青春_总谱_A3横向_单页",
+          "path": "/大诗歌/青春/青春青春_总谱_A3横向_单页.pdf",
+          "badge": "A3横向单页",
+          "format": "A3"
+        },
+        {
+          "title": "06_青春青春_A3横向单页",
+          "path": "/图像/06_青春青春_A3横向单页.pdf",
+          "badge": "A3高清单页",
+          "format": "A3"
+        },
+        {
+          "title": "12_青春青春_A4两张拼接",
+          "path": "/图像/12_青春青春_A4两张拼接.pdf",
+          "badge": "A4高清拼接",
+          "format": "A4"
+        }
+      ],
+      "parts": {
+        "上低音": {
+          "title": "青春_上低音_分谱_A4",
+          "path": "/大诗歌/乐器分布/上低音/青春/青春_上低音_分谱_A4.pdf",
+          "instrument": "上低音"
+        },
+        "中萨": {
+          "title": "青春_中萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/中萨/青春/青春_中萨_分谱_A4.pdf",
+          "instrument": "中萨"
+        },
+        "大号": {
+          "title": "青春_大号_分谱_A4",
+          "path": "/大诗歌/乐器分布/大号/青春/青春_大号_分谱_A4.pdf",
+          "instrument": "大号"
+        },
+        "大镲": {
+          "title": "青春_大镲_分谱_A4",
+          "path": "/大诗歌/乐器分布/大镲/青春/青春_大镲_分谱_A4.pdf",
+          "instrument": "大镲"
+        },
+        "大鼓": {
+          "title": "青春_大鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/大鼓/青春/青春_大鼓_分谱_A4.pdf",
+          "instrument": "大鼓"
+        },
+        "小号": {
+          "title": "青春_小号_分谱_A4",
+          "path": "/大诗歌/乐器分布/小号/青春/青春_小号_分谱_A4.pdf",
+          "instrument": "小号"
+        },
+        "小鼓": {
+          "title": "青春_小鼓_分谱_A4",
+          "path": "/大诗歌/乐器分布/小鼓/青春/青春_小鼓_分谱_A4.pdf",
+          "instrument": "小鼓"
+        },
+        "次中音": {
+          "title": "青春_次中音_分谱_A4",
+          "path": "/大诗歌/乐器分布/次中音/青春/青春_次中音_分谱_A4.pdf",
+          "instrument": "次中音"
+        },
+        "次萨": {
+          "title": "青春_次萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/次萨/青春/青春_次萨_分谱_A4.pdf",
+          "instrument": "次萨"
+        },
+        "短号": {
+          "title": "青春_短号_分谱_A4",
+          "path": "/大诗歌/乐器分布/短号/青春/青春_短号_分谱_A4.pdf",
+          "instrument": "短号"
+        },
+        "长号": {
+          "title": "青春_长号_分谱_A4",
+          "path": "/大诗歌/乐器分布/长号/青春/青春_长号_分谱_A4.pdf",
+          "instrument": "长号"
+        },
+        "长笛": {
+          "title": "青春_长笛_分谱_A4",
+          "path": "/大诗歌/乐器分布/长笛/青春/青春_长笛_分谱_A4.pdf",
+          "instrument": "长笛"
+        },
+        "高萨": {
+          "title": "青春_高萨_分谱_A4",
+          "path": "/大诗歌/乐器分布/高萨/青春/青春_高萨_分谱_A4.pdf",
+          "instrument": "高萨"
+        },
+        "黑管": {
+          "title": "青春_黑管_分谱_A4",
+          "path": "/大诗歌/乐器分布/黑管/青春/青春_黑管_分谱_A4.pdf",
+          "instrument": "黑管"
+        }
+      },
+      "part_count": 14,
+      "audio": [
+        {
+          "title": "青春全曲合奏试听 (带管乐+打击乐)",
+          "path": "/大诗歌/音乐制作/青春/全曲制作/青春青春_全曲合奏_试听.m4a"
+        }
+      ]
+    },
+    {
+      "id": "da_7",
+      "order": 7,
+      "title": "家乡",
+      "category": "大诗歌",
+      "pinyin": "jx",
+      "aliases": [
+        "家乡啊家乡"
+      ],
+      "full_scores": [
+        {
+          "title": "2_横版简谱总谱双面打印版_37-39",
+          "path": "/大诗歌/家乡/2_横版简谱总谱双面打印版/2_横版简谱总谱双面打印版_37-39.pdf",
+          "badge": "总谱",
+          "format": "A4"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    }
+  ],
+  "xiao_songs": [
+    {
+      "id": "xiao_1",
+      "order": 1,
+      "title": "亲爱的朋友",
+      "category": "小诗歌",
+      "label": "繁+简",
+      "pinyin": "qadpy",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "亲爱的朋友（繁+简）",
+          "path": "/小诗歌/融合版/分曲PDF/01-亲爱的朋友（繁+简）.pdf",
+          "badge": "繁+简"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_2",
+      "order": 2,
+      "title": "神爱世人",
+      "category": "小诗歌",
+      "label": "繁+简",
+      "pinyin": "sasr",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "神爱世人（繁+简）",
+          "path": "/小诗歌/融合版/分曲PDF/02-神爱世人（繁+简）.pdf",
+          "badge": "繁+简"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_3",
+      "order": 3,
+      "title": "你们要赞美耶和华",
+      "category": "小诗歌",
+      "label": "繁+简",
+      "pinyin": "nmyzmyhh",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "你们要赞美耶和华（繁+简）",
+          "path": "/小诗歌/融合版/分曲PDF/03-你们要赞美耶和华（繁+简）.pdf",
+          "badge": "繁+简"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_4",
+      "order": 4,
+      "title": "家乡啊家乡",
+      "category": "小诗歌",
+      "label": "繁+简",
+      "pinyin": "jxajx",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "家乡啊家乡（繁+简）",
+          "path": "/小诗歌/融合版/分曲PDF/04-家乡啊家乡（繁+简）.pdf",
+          "badge": "繁+简"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_5",
+      "order": 5,
+      "title": "我不为自己活",
+      "category": "小诗歌",
+      "label": "简",
+      "pinyin": "wbwzjh",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "我不为自己活（简）",
+          "path": "/小诗歌/融合版/分曲PDF/05-我不为自己活（简）.pdf",
+          "badge": "简"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_6",
+      "order": 6,
+      "title": "弟兄和睦同居",
+      "category": "小诗歌",
+      "label": "简",
+      "pinyin": "dxhmtj",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "弟兄和睦同居（简）",
+          "path": "/小诗歌/融合版/分曲PDF/06-弟兄和睦同居（简）.pdf",
+          "badge": "简"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_7",
+      "order": 7,
+      "title": "我今愿跟随救主",
+      "category": "小诗歌",
+      "label": "简",
+      "pinyin": "wjygsjz",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "我今愿跟随救主（简）",
+          "path": "/小诗歌/融合版/分曲PDF/07-我今愿跟随救主（简）.pdf",
+          "badge": "简"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": [
+        {
+          "title": "10我今愿跟随救主",
+          "path": "/音频/10我今愿跟随救主.mp3"
+        }
+      ]
+    },
+    {
+      "id": "xiao_8",
+      "order": 8,
+      "title": "慈父真神",
+      "category": "小诗歌",
+      "label": "繁+简",
+      "pinyin": "cfzs",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "慈父真神（繁+简）",
+          "path": "/小诗歌/融合版/分曲PDF/08-慈父真神（繁+简）.pdf",
+          "badge": "繁+简"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_9",
+      "order": 9,
+      "title": "失迷的羊",
+      "category": "小诗歌",
+      "label": "繁+简",
+      "pinyin": "smdy",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "失迷的羊（繁+简）",
+          "path": "/小诗歌/融合版/分曲PDF/09-失迷的羊（繁+简）.pdf",
+          "badge": "繁+简"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_10",
+      "order": 10,
+      "title": "这些人是谁、安渡约但波",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "zxrssadydb",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "这些人是谁、安渡约但波（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/10-这些人是谁、安渡约但波（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_11",
+      "order": 11,
+      "title": "有一血泉",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "yyxq",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "有一血泉（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/11-有一血泉（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": [
+        {
+          "title": "03有一血泉以马内利",
+          "path": "/音频/03有一血泉以马内利.mp3"
+        }
+      ]
+    },
+    {
+      "id": "xiao_12",
+      "order": 12,
+      "title": "无论何人",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "wlhr",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "无论何人（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/12-无论何人（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_13",
+      "order": 13,
+      "title": "荒漠甘泉",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "hmgq",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "荒漠甘泉（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/13-荒漠甘泉（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_14",
+      "order": 14,
+      "title": "弟兄姐妹们活在神家里",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "dxjmmhzsjl",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "弟兄姐妹们活在神家里（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/14-弟兄姐妹们活在神家里（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_15",
+      "order": 15,
+      "title": "快营救灭亡人",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "kyjmwr",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "快营救灭亡人（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/15-快营救灭亡人（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_16",
+      "order": 16,
+      "title": "亲爱主、宝贝主！",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "qazbbz",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "亲爱主、宝贝主！（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/16-亲爱主、宝贝主！（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_17",
+      "order": 17,
+      "title": "慢调子",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "mdz",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "慢调子（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/17-慢调子（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_18",
+      "order": 18,
+      "title": "自伯大尼",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "zbdn",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "自伯大尼（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/18-自伯大尼（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": [
+        {
+          "title": "11自伯大尼祢与我们分手后",
+          "path": "/音频/11自伯大尼祢与我们分手后.mp3"
+        }
+      ]
+    },
+    {
+      "id": "xiao_19",
+      "order": 19,
+      "title": "神爱世人",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "sasr",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "神爱世人（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/19-神爱世人（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_20",
+      "order": 20,
+      "title": "末日迫近了",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "mrpjl",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "末日迫近了（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/20-末日迫近了（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_21",
+      "order": 21,
+      "title": "愿神同在",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "ystz",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "愿神同在（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/21-愿神同在（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_22",
+      "order": 22,
+      "title": "有一地比正午更光明",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "yydbzwggm",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "有一地比正午更光明（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/22-有一地比正午更光明（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_23",
+      "order": 23,
+      "title": "复兴你工作主",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "fxngzz",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "复兴你工作主（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/23-复兴你工作主（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_24",
+      "order": 24,
+      "title": "怎能忘记弟兄姐妹",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "znwjdxjm",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "怎能忘记弟兄姐妹（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/24-怎能忘记弟兄姐妹（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_25",
+      "order": 25,
+      "title": "耶稣今留步",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "ysjlb",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "耶稣今留步（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/25-耶稣今留步（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_26",
+      "order": 26,
+      "title": "有权能！",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "yqn",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "有权能！（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/26-有权能！（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_27",
+      "order": 27,
+      "title": "请你该注意",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "qngzy",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "请你该注意（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/27-请你该注意（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_28",
+      "order": 28,
+      "title": "被杀羔羊",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "bsgy",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "被杀羔羊（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/28-被杀羔羊（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_29",
+      "order": 29,
+      "title": "神的帐幕啊！",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "sdzma",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "神的帐幕啊！（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/29-神的帐幕啊！（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_30",
+      "order": 30,
+      "title": "智慧知识比珍珠更美",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "zhzsbzzgm",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "智慧知识比珍珠更美（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/30-智慧知识比珍珠更美（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_31",
+      "order": 31,
+      "title": "我是一只",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "wsyz",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "我是一只（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/31-我是一只（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_32",
+      "order": 32,
+      "title": "路只有两条路",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "lzyltl",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "路只有两条路（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/32-路只有两条路（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_33",
+      "order": 33,
+      "title": "我们照你恩惠话语",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "wmznehhy",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "我们照你恩惠话语（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/33-我们照你恩惠话语（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    },
+    {
+      "id": "xiao_34",
+      "order": 34,
+      "title": "父神那里天上耶路撒冷城",
+      "category": "小诗歌",
+      "label": "繁",
+      "pinyin": "fsnltnylslc",
+      "aliases": [],
+      "full_scores": [
+        {
+          "title": "父神那里天上耶路撒冷城（繁）",
+          "path": "/小诗歌/融合版/分曲PDF/34-父神那里天上耶路撒冷城（繁）.pdf",
+          "badge": "繁"
+        }
+      ],
+      "parts": {},
+      "part_count": 0,
+      "audio": []
+    }
+  ],
+  "full_books": [
+    {
+      "title": "大诗歌简谱总谱全集 (横版双面打印版)",
+      "path": "/大诗歌/2_横版简谱总谱双面打印版.pdf",
+      "category": "大诗歌"
+    },
+    {
+      "title": "小诗歌融合版完整谱集 (34首全集成)",
+      "path": "/小诗歌/融合版/小诗歌融合版_完整谱集.pdf",
+      "category": "小诗歌"
+    }
+  ]
+}

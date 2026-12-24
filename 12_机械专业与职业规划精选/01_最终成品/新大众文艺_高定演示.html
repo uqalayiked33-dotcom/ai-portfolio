@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新大众文艺：当青年“玩”出文化新可能 - 灵动活力演示</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Noto+Serif+SC:wght@600;700&family=PingFang+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F6FB;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(220, 226, 240, 0.8);
+      --violet: #6C5CE7;
+      --violet-light: #EEECFC;
+      --coral: #FF6B6B;
+      --coral-light: #FFF0F0;
+      --yellow: #FFB100;
+      --yellow-light: #FFF8E6;
+      --green: #10AC84;
+      --green-light: #EBF8F4;
+      --cyan: #00B8D4;
+      --cyan-light: #E6F8FB;
+      --text-title: #1C1E30;
+      --text-body: #4A5568;
+      --text-muted: #8C96AA;
+      --shadow-pop: 0 16px 36px rgba(108, 92, 231, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text-body);
+      font-family: 'PingFang SC', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      user-select: none;
+    }
+
+    /* Vibrant Fluid Blobs in Background */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+      animation: float 12s infinite alternate ease-in-out;
+    }
+    .blob-1 { top: -80px; left: -80px; width: 450px; height: 450px; background: #FFD2D2; }
+    .blob-2 { bottom: -100px; right: -80px; width: 500px; height: 500px; background: #E2DEFD; }
+    .blob-3 { top: 30%; right: 15%; width: 350px; height: 350px; background: #FFF0C2; opacity: 0.5; }
+
+    @keyframes float {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(30px) scale(1.05); }
+    }
+
+    .deck-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .slide {
+      position: absolute;
+      width: 90vw;
+      max-width: 1380px;
+      height: 84vh;
+      max-height: 860px;
+      display: none;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 44px 52px;
+      box-shadow: 0 24px 60px rgba(45, 55, 72, 0.08);
+      backdrop-filter: blur(20px);
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .tag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: var(--violet);
+      color: #FFF;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(108, 92, 231, 0.25);
+    }
+
+    .slide-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--text-title);
+      line-height: 1.25;
+    }
+    .slide-subtitle {
+      font-size: 12px;
+      color: var(--cyan);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .content-area {
+      flex: 1;
+      display: flex;
+      gap: 22px;
+      overflow: hidden;
+    }
+
+    .pop-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--card-border);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-pop);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pop-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(108, 92, 231, 0.12);
+    }
+
+    .sticker-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px solid;
+      background: #FFF;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .hud-bar {
+      position: absolute;
+      bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--card-border);
+      padding: 10px 24px;
+      border-radius: 100px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      backdrop-filter: blur(20px);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-body);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 14px;
+      border-radius: 100px;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { color: var(--violet); background: var(--violet-light); }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #D5DBEB;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .dot.active {
+      width: 24px;
+      border-radius: 10px;
+      background: var(--violet);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="deck-container">
+
+    <!-- SLIDE 1 / 5: VIBRANT COVER -->
+    <div class="slide active" id="slide-1">
+      <div style="height: 100%; display: flex; flex-direction: column; justify-content: center; padding-left: 20px; position: relative;">
+        <div style="position: absolute; left: -14px; top: 15%; bottom: 15%; width: 5px; background: linear-gradient(180deg, var(--coral), var(--violet)); border-radius: 4px;"></div>
+        
+        <div style="display: flex; gap: 10px; margin-bottom: 18px;">
+          <div class="tag-badge" style="background: var(--coral);">
+            ✦ “阅见新时代”每周任务
+          </div>
+          <div class="tag-badge" style="background: var(--violet);">
+            关键词：社会主义文化强国
+          </div>
+        </div>
+
+        <h1 style="font-family: 'Noto Serif SC', serif; font-size: 44px; font-weight: 700; color: var(--text-title); line-height: 1.25; margin-bottom: 14px;">
+          野生、解构与活人感：<br>
+          <span style="color: var(--violet); background: linear-gradient(135deg, #6C5CE7 0%, #FF6B6B 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">当青年“玩”出新大众文艺！</span>
+        </h1>
+        <p style="font-size: 13px; color: var(--cyan); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 30px; font-weight: 700;">
+          POP ART ｜ ANIME ｜ MICRO-DRAMA ｜ UP-CREATORS ｜ VIBRANT PERSPECTIVES
+        </p>
+
+        <!-- Floating sticker chips on cover -->
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px;">
+          <span class="sticker-chip" style="color: var(--coral); border-color: var(--coral); background: var(--coral-light);">🎬 动漫《牛来》野生逆袭</span>
+          <span class="sticker-chip" style="color: var(--yellow); border-color: var(--yellow); background: var(--yellow-light);">💌 电影《给阿嬷的情书》</span>
+          <span class="sticker-chip" style="color: var(--violet); border-color: var(--violet); background: var(--violet-light);">🏛️ 《逃出大英博物馆》微剧破圈</span>
+          <span class="sticker-chip" style="color: var(--green); border-color: var(--green); background: var(--green-light);">📺 各领域跨界做UP主</span>
+          <span class="sticker-chip" style="color: var(--cyan); border-color: var(--cyan); background: var(--cyan-light);">🎨 波普艺术与青年二创</span>
+        </div>
+
+        <!-- Team Box -->
+        <div style="background: #F8FAFD; border: 1.5px solid #E2E8F0; border-radius: 18px; padding: 18px 26px; max-width: 880px;">
+          <div style="font-size: 14.5px; font-weight: 700; color: var(--violet); margin-bottom: 6px;">
+            🎯 汇报小组：黄川琪  张骏杰  章文博  胡浩宸  丰怡馨
+          </div>
+          <div style="font-size: 12.5px; color: var(--text-body);">
+            ⏱️ 限时 3~5 分钟互动展示  ｜  📑 课件严格遵守 5 页规范  ｜  💡 拒绝照本宣科，重在鲜活思辨
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 / 5: PHENOMENA -->
+    <div class="slide" id="slide-2">
+      <div class="slide-header">
+        <div>
+          <div class="tag-badge" style="background: var(--coral);">PART 01 ｜ 文化现场</div>
+          <h2 class="slide-title">四个“野生”高能现场：当代年轻人正在玩一种很新的文艺！</h2>
+          <div class="slide-subtitle">WILD CULTURE SCENES: ANIME, FOLK LETTERS, MICRO-DRAMA & UP-CREATORS</div>
+        </div>
+        <div style="font-size: 12px; font-weight: 700; color: var(--violet); background: var(--violet-light); padding: 4px 12px; border-radius: 100px;">PAGE 02 / 05</div>
+      </div>
+      <div class="content-area">
+        <div class="pop-card" style="flex: 1; border-top: 4px solid var(--coral);">
+          <div style="font-size: 11px; font-weight: 800; color: var(--coral); letter-spacing: 0.08em;">01 / 手搓野性</div>
+          <h3 style="font-size: 17px; font-weight: 700; color: var(--text-title); margin: 6px 0 12px 0;">动漫《牛来》草根逆袭</h3>
+          <p style="font-size: 13px; color: var(--text-body); line-height: 1.65;">
+            打破传统院线重工业宣发垄断！凭借野生“手搓感”与无厘头解构切中当代年轻人的精神自嘲与真实“活人感”，引发全网千万级二创狂欢。
+          </p>
+        </div>
+
+        <div class="pop-card" style="flex: 1; border-top: 4px solid var(--yellow);">
+          <div style="font-size: 11px; font-weight: 800; color: var(--yellow); letter-spacing: 0.08em;">02 / 素人真诚</div>
+          <h3 style="font-size: 17px; font-weight: 700; color: var(--text-title); margin: 6px 0 12px 0;">方言电影《给阿嬷的情书》</h3>
+          <p style="font-size: 13px; color: var(--text-body); line-height: 1.65;">
+            全素人班底、零流量明星、零夸张特效！以一封封潮汕“侨批”家书为纽带串起半个世纪的海外乡愁，证明了“真诚才是最高级的技巧”！
+          </p>
+        </div>
+
+        <div class="pop-card" style="flex: 1; border-top: 4px solid var(--violet);">
+          <div style="font-size: 11px; font-weight: 800; color: var(--violet); letter-spacing: 0.08em;">03 / 微剧破圈</div>
+          <h3 style="font-size: 17px; font-weight: 700; color: var(--text-title); margin: 6px 0 12px 0;">《逃出大英博物馆》</h3>
+          <p style="font-size: 13px; color: var(--text-body); line-height: 1.65;">
+            自媒体博主自费拍摄，将海外文物拟人化赋予灵性。短剧不再是低俗土味的代名词，以极度鲜活的网感点燃了全网年轻人的家国认同！
+          </p>
+        </div>
+
+        <div class="pop-card" style="flex: 1; border-top: 4px solid var(--green);">
+          <div style="font-size: 11px; font-weight: 800; color: var(--green); letter-spacing: 0.08em;">04 / 破圈赋能</div>
+          <h3 style="font-size: 17px; font-weight: 700; color: var(--text-title); margin: 6px 0 12px 0;">各行各业“做UP主”</h3>
+          <p style="font-size: 13px; color: var(--text-body); line-height: 1.65;">
+            学者、非遗传人与打工人在B站、小红书化身创作者。高冷严肃的学术象牙塔被生动解构，让传统非遗以平民视角飞入寻常百姓家！
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 / 5: THEORY -->
+    <div class="slide" id="slide-3">
+      <div class="slide-header">
+        <div>
+          <div class="tag-badge" style="background: var(--violet);">PART 02 ｜ 学理碰撞</div>
+          <h2 class="slide-title">双向奔赴：从「延安讲话」人民性，到「波普艺术」万物皆可创</h2>
+          <div class="slide-subtitle">THEORETICAL DIALOGUE: YAN'AN DISCOURSE MEETS POP ART PERSPECTIVE</div>
+        </div>
+        <div style="font-size: 12px; font-weight: 700; color: var(--violet); background: var(--violet-light); padding: 4px 12px; border-radius: 100px;">PAGE 03 / 05</div>
+      </div>
+      <div class="content-area">
+        <div class="pop-card" style="flex: 1; border-left: 5px solid var(--coral); background: var(--coral-light); padding: 32px;">
+          <div style="font-size: 11px; font-weight: 800; color: var(--coral); letter-spacing: 0.08em;">🚩 理论之锚</div>
+          <h3 style="font-size: 20px; font-family: 'Noto Serif SC', serif; color: var(--text-title); margin: 6px 0 12px 0;">
+            延安文艺座谈会精神的人民性
+          </h3>
+          <div style="font-size: 14px; font-style: italic; color: var(--coral); margin-bottom: 16px; font-weight: 600;">
+            “文艺为什么人的问题，是一个根本的问题，原则的问题。”
+          </div>
+          <p style="font-size: 13.5px; color: var(--text-body); line-height: 1.8;">
+            • <strong>从“被书写”到“自己写”的主体觉醒</strong>：过去大众是看客；今天人人手握手机，外卖员写诗、老农打铁、青年做动漫，大众真正成为了时代舞台的“一号主角”！<br><br>
+            • <strong>为文化强国注入充沛的“活人感”</strong>：源自泥土与市井生活的真情实感，构成了社会主义文艺最强韧的生命力。
+          </p>
+        </div>
+
+        <div class="pop-card" style="flex: 1; border-left: 5px solid var(--violet); background: var(--violet-light); padding: 32px;">
+          <div style="font-size: 11px; font-weight: 800; color: var(--violet); letter-spacing: 0.08em;">🎨 学术借镜</div>
+          <h3 style="font-size: 20px; font-family: 'Noto Serif SC', serif; color: var(--text-title); margin: 6px 0 12px 0;">
+            「波普艺术（Pop Art）」的大众解构
+          </h3>
+          <div style="font-size: 14px; font-style: italic; color: var(--violet); margin-bottom: 16px; font-weight: 600;">
+            “将通俗符号转化为艺术，解构精英殿堂，人人都是艺术家。”
+          </div>
+          <p style="font-size: 13.5px; color: var(--text-body); line-height: 1.8;">
+            • <strong>当代青年的“数字波普狂欢”</strong>：弹幕二创、鬼畜视频、表情包与梗文化（如《牛来》热潮），本质是年轻人夺回文化阐释权的“数字波普浪潮”。<br><br>
+            • <strong>警惕文化工业的虚无陷阱</strong>：若仅剩下恶搞与商业变现，易沦为快餐；新大众文艺绝不能只有波普的“壳”，更要有精神的“魂”！
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4 / 5: DIALECTICS -->
+    <div class="slide" id="slide-4">
+      <div class="slide-header">
+        <div>
+          <div class="tag-badge" style="background: var(--yellow); color: #8A5E00;">PART 03 ｜ 思辨交锋</div>
+          <h2 class="slide-title">拒绝非黑即白：在“感官爽点”与“精神留白”之间思辨</h2>
+          <div class="slide-subtitle">DIALECTICAL REFLECTIONS: CULTURAL VITALITY VS. ALGORITHMIC ALIENATION</div>
+        </div>
+        <div style="font-size: 12px; font-weight: 700; color: var(--violet); background: var(--violet-light); padding: 4px 12px; border-radius: 100px;">PAGE 04 / 05</div>
+      </div>
+      <div class="content-area">
+        <div class="pop-card" style="flex: 1; border-color: var(--green); background: var(--green-light); padding: 30px;">
+          <div style="font-size: 12px; font-weight: 800; color: var(--green);">⚡ 灵动脉搏 ｜ 时代生机</div>
+          <h3 style="font-size: 18px; color: var(--text-title); margin: 6px 0 16px 0;">全民族文化主体性的空前觉醒</h3>
+          <ul style="font-size: 13.5px; color: var(--text-body); line-height: 1.8; padding-left: 18px;">
+            <li><strong>活人感与情感疗愈</strong>：《给阿嬷的情书》用在地温情抚慰年轻人的精神内耗。</li>
+            <li><strong>新质生产力赋能文旅</strong>：短剧、动漫联动“跟着短剧去打卡”，极佳灵活性赋能实体文旅与乡村振兴。</li>
+            <li><strong>民间叙事惊艳文化出海</strong>：跨越意识形态隔阂，海外网民为中国网文、短剧、黑神话痴迷。</li>
+          </ul>
+        </div>
+
+        <div class="pop-card" style="flex: 1; border-color: var(--coral); background: var(--coral-light); padding: 30px;">
+          <div style="font-size: 12px; font-weight: 800; color: var(--coral);">⚠️ 警惕陷阱 ｜ 算法异化</div>
+          <h3 style="font-size: 18px; color: var(--text-title); margin: 6px 0 16px 0;">资本诱导与算法裹挟下的文化异化</h3>
+          <ul style="font-size: 13.5px; color: var(--text-body); line-height: 1.8; padding-left: 18px;">
+            <li><strong>流量绑架与无底线爽感</strong>：唯点击率机制导致极端反转、恶俗擦边，导致精神浅表化。</li>
+            <li><strong>泛娱乐化消解历史崇高</strong>：若波普解构失去分寸，容易滑向历史虚无主义，模糊大是大非。</li>
+            <li><strong>AIGC 工业洗稿挤压原创</strong>：算法流水线量产劣质快餐，沉心创作的素人成果面临被掠夺风险。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5 / 5: OPEN MIC DISCUSSION -->
+    <div class="slide" id="slide-5">
+      <div class="slide-header">
+        <div>
+          <div class="tag-badge" style="background: var(--green);">PART 04 ｜ 开放麦研讨</div>
+          <h2 class="slide-title">重磅研讨：新时代，我们如何用“网感”讲好长征故事与解放军形象？</h2>
+          <div class="slide-subtitle">OPEN DISCUSSION: RED NARRATIVES, LONG MARCH & PLA IMAGE IN MODERN MEDIA</div>
+        </div>
+        <div style="font-size: 12px; font-weight: 700; color: var(--violet); background: var(--violet-light); padding: 4px 12px; border-radius: 100px;">PAGE 05 / 05</div>
+      </div>
+      <div class="content-area" style="flex-direction: column; gap: 16px;">
+        <!-- Speech Bubble Callout -->
+        <div style="background: #FFF9E6; border: 2px dashed var(--yellow); border-radius: 20px; padding: 24px 32px;">
+          <div style="font-size: 16px; font-weight: 700; color: #B37D00; margin-bottom: 10px; font-family: 'Noto Serif SC', serif;">
+            🎙️【全班开放麦互动】当红色叙事遇到新大众文艺，怎样让年轻人真正“心流共振”？
+          </div>
+          <div style="font-size: 13.5px; color: var(--text-title); line-height: 1.8;">
+            <strong>1. 去悬浮与活人感</strong>：像电影《给阿嬷的情书》那样，还原当年红军战士同为18、19岁年轻人的热血、朴素牵挂与生死考验，有血有肉才更有感召力；<br>
+            <strong>2. 形式破壁与叙事转译</strong>：借鉴微短剧、动画《牛来》与B站UP主二创思维，用沉浸式微剧、漫画让红色基因跨越次元壁；<br>
+            <strong>3. 守住精神底线</strong>：可以接地气通俗化，但绝不能低俗化；解构的是呆板形式，铸牢的是崇高军魂！
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 16px; flex: 1;">
+          <div class="pop-card" style="flex: 1; padding: 18px 22px; border-color: var(--coral);">
+            <div style="font-size: 13px; font-weight: 700; color: var(--coral);">01 / 价值铸魂</div>
+            <div style="font-size: 12px; color: var(--text-body); margin-top: 4px;">坚守以人民为中心，推动红色文旅融合与传统文化数字化活化。</div>
+          </div>
+          <div class="pop-card" style="flex: 1; padding: 18px 22px; border-color: var(--violet);">
+            <div style="font-size: 13px; font-weight: 700; color: var(--violet);">02 / 制度护航</div>
+            <div style="font-size: 12px; color: var(--text-body); margin-top: 4px;">压实平台责任，打破唯流量论，健全AIGC与版权法治。</div>
+          </div>
+          <div class="pop-card" style="flex: 1; padding: 18px 22px; border-color: var(--green);">
+            <div style="font-size: 13px; font-weight: 700; color: var(--green);">03 / 双向奔赴</div>
+            <div style="font-size: 12px; color: var(--text-body); margin-top: 4px;">高校学者与大家主动下沉‘做UP主’，与广大素人共铸时代经典。</div>
+          </div>
+        </div>
+
+        <div style="text-align: center; font-size: 11px; color: var(--text-muted); padding-top: 4px;">
+          【课程教学规范声明】本课件设计由 AI 辅助整理生成，素材源自国家主流理论期刊、公开文艺作品与学术研讨案例。
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hud-bar">
+    <button class="nav-btn" onclick="prevSlide()">◀ 上一页</button>
+    <div style="display: flex; gap: 8px;" id="dots"></div>
+    <button class="nav-btn" onclick="nextSlide()">下一页 ▶</button>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 5;
+
+    const dots = document.getElementById('dots');
+    for (let i = 1; i <= totalSlides; i++) {
+      const d = document.createElement('div');
+      d.className = `dot ${i === 1 ? 'active' : ''}`;
+      d.onclick = () => goToSlide(i);
+      dots.appendChild(d);
+    }
+
+    function update() {
+      document.querySelectorAll('.slide').forEach((s, idx) => {
+        s.classList.toggle('active', idx + 1 === currentSlide);
+      });
+      document.querySelectorAll('.dot').forEach((d, idx) => {
+        d.classList.toggle('active', idx + 1 === currentSlide);
+      });
+    }
+
+    function nextSlide() { if (currentSlide < totalSlides) { currentSlide++; update(); } }
+    function prevSlide() { if (currentSlide > 1) { currentSlide--; update(); } }
+    function goToSlide(n) { currentSlide = n; update(); }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'Space') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+  </script>
+</body>
+</html>

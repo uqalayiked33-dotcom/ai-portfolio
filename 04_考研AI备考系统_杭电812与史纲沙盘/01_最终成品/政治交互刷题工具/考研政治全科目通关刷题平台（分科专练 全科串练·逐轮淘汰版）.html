@@ -1,0 +1,3281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>2027考研政治全科客观题交互刷题平台 · 逐轮淘汰通关系统</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #ffffff;
+      --surface-container-low: #f8fafc;
+      --surface-container: #f1f5f9;
+      --surface-container-high: #e2e8f0;
+      --surface-card: #ffffff;
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+      --outline: #0f172a;
+      --outline-variant: #cbd5e1;
+      
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #dbeafe;
+      --on-primary-container: #1e3a8a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      
+      --error: #dc2626;
+      --error-container: #fee2e2;
+      --on-error: #ffffff;
+      --on-error-container: #991b1b;
+      
+      --success: #16a34a;
+      --success-container: #dcfce7;
+      --on-success-container: #14532d;
+      
+      --warning: #d97706;
+      --warning-container: #fef3c7;
+      --on-warning-container: #92400e;
+
+      --guess-color: #ea580c;
+      --guess-bg: #ffedd5;
+      --guess-border: #fdba74;
+
+      --highlight-bg: #fef08a;
+      --highlight-text: #854d0e;
+      --highlight-border: #fde047;
+
+      --font-headline: 'Public Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-label: 'Public Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+
+      --rounded: 6px;
+      --rounded-lg: 10px;
+      --rounded-full: 9999px;
+
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.05);
+      --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.04);
+      --transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #090d16;
+      --surface-container-low: #0f172a;
+      --surface-container: #1e293b;
+      --surface-container-high: #334155;
+      --surface-card: #131d31;
+      --on-surface: #f8fafc;
+      --on-surface-variant: #94a3b8;
+      --outline: #f8fafc;
+      --outline-variant: #334155;
+
+      --primary: #38bdf8;
+      --on-primary: #090d16;
+      --primary-container: #1e3a8a;
+      --on-primary-container: #bae6fd;
+      --secondary: #c084fc;
+      --tertiary: #60a5fa;
+
+      --error: #f87171;
+      --error-container: #450a0a;
+      --on-error: #090d16;
+      --on-error-container: #fecaca;
+
+      --success: #4ade80;
+      --success-container: #052e16;
+      --on-success-container: #bbf7d0;
+
+      --warning: #fbbf24;
+      --warning-container: #451a03;
+      --on-warning-container: #fde68a;
+
+      --guess-color: #fb923c;
+      --guess-bg: #431407;
+      --guess-border: #9a3412;
+
+      --highlight-bg: #713f12;
+      --highlight-text: #fef08a;
+      --highlight-border: #a16207;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Accessibility focus */
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Container layout */
+    .app-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      min-height: 100vh;
+    }
+
+    @media (min-width: 768px) {
+      .app-wrapper {
+        padding: var(--space-6);
+        gap: var(--space-5);
+      }
+    }
+
+    /* Top Brand & Controls Header */
+    .app-header {
+      border-bottom: 2px solid var(--outline-variant);
+      padding-bottom: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    @media (min-width: 768px) {
+      .app-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: var(--rounded);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), transform 0.1s;
+      white-space: nowrap;
+      user-select: none;
+      min-height: 40px;
+    }
+
+    .btn:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface-variant);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-accent {
+      background: var(--tertiary);
+      color: #ffffff;
+      border-color: var(--tertiary);
+    }
+
+    .btn-guess {
+      background: var(--surface-card);
+      border: 1.5px dashed var(--guess-border);
+      color: var(--guess-color);
+      font-weight: 700;
+    }
+
+    .btn-guess:hover {
+      background: var(--guess-bg);
+    }
+
+    .btn-guess.is-active {
+      background: var(--guess-color);
+      color: #ffffff;
+      border: 1.5px solid var(--guess-color);
+      box-shadow: 0 0 0 2px var(--guess-bg);
+    }
+
+    .btn-icon {
+      padding: 8px;
+      border-radius: var(--rounded);
+      aspect-ratio: 1;
+    }
+
+    /* Mode Navigation Tabs */
+    .mode-nav-bar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-3);
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2);
+    }
+
+    .mode-tab-btn {
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: var(--rounded);
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      transition: var(--transition);
+    }
+
+    .mode-tab-btn.is-active {
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Subject Sub-Selector */
+    .subject-pill-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+
+    .subject-pill {
+      font-size: 0.825rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .subject-pill:hover {
+      background: var(--surface-container);
+    }
+
+    .subject-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .subject-pill .count-badge {
+      font-size: 0.75rem;
+      padding: 1px 6px;
+      border-radius: var(--rounded-full);
+      background: rgba(0,0,0,0.12);
+    }
+
+    [data-theme="dark"] .subject-pill .count-badge {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* Status Bar & Elimination Tracker */
+    .status-dashboard-strip {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-3) var(--space-4);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-3);
+    }
+
+    @media (min-width: 768px) {
+      .status-dashboard-strip {
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: var(--space-6);
+      }
+    }
+
+    .round-indicator {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .round-tag {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: var(--rounded);
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .progress-bar-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .progress-fill-mastered {
+      background: var(--success);
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill-current {
+      background: var(--primary);
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .elimination-stats-chips {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.775rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .stat-chip.mastered {
+      background: var(--success-container);
+      color: var(--on-success-container);
+      border-color: transparent;
+    }
+
+    .stat-chip.wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: transparent;
+    }
+
+    .stat-chip.guessed {
+      background: var(--guess-bg);
+      color: var(--guess-color);
+      border-color: transparent;
+    }
+
+    /* Main Question Card Arena */
+    .question-arena {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .card {
+      background: var(--surface-card);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: var(--space-6);
+      }
+    }
+
+    .q-header-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--outline-variant);
+      flex-wrap: wrap;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .type-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: var(--rounded);
+      letter-spacing: 0.3px;
+    }
+
+    .type-single {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .type-multi {
+      background: #fae8ff;
+      color: #86198f;
+    }
+
+    [data-theme="dark"] .type-multi {
+      background: #4a044e;
+      color: #f5d0fe;
+    }
+
+    .point-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .q-index-pill {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .q-stem {
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin-bottom: var(--space-5);
+      letter-spacing: -0.01em;
+    }
+
+    /* Options Stack */
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      padding: var(--space-4);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-card);
+      cursor: pointer;
+      transition: border-color var(--transition), background-color var(--transition), transform 0.1s;
+      user-select: none;
+      position: relative;
+    }
+
+    .option-item:hover:not(.locked) {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    .option-item:active:not(.locked) {
+      transform: scale(0.995);
+    }
+
+    .option-item.selected:not(.locked) {
+      border-color: var(--tertiary);
+      background: var(--surface-container-low);
+    }
+
+    .option-key {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .option-item.selected .option-key {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .option-text {
+      flex: 1;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      padding-top: 3px;
+    }
+
+    /* Answered states */
+    .option-item.is-correct {
+      border-color: var(--success) !important;
+      background-color: var(--success-container) !important;
+    }
+
+    .option-item.is-correct .option-key {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .option-item.is-wrong {
+      border-color: var(--error) !important;
+      background-color: var(--error-container) !important;
+    }
+
+    .option-item.is-wrong .option-key {
+      background: var(--error);
+      color: #ffffff;
+      border-color: var(--error);
+    }
+
+    .option-item.is-missed {
+      border-style: dashed !important;
+      border-color: var(--warning) !important;
+      background-color: var(--warning-container) !important;
+    }
+
+    .option-status-icon {
+      margin-left: auto;
+      flex-shrink: 0;
+      padding-top: 4px;
+    }
+
+    /* Actions underneath options */
+    .q-action-bar {
+      margin-top: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    @media (min-width: 640px) {
+      .q-action-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .action-group-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .action-group-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    /* Instant Feedback & Analysis Box */
+    .feedback-box {
+      margin-top: var(--space-5);
+      border-top: 2px dashed var(--outline-variant);
+      padding-top: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .verdict-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .verdict-banner.correct {
+      background: var(--success-container);
+      color: var(--on-success-container);
+      border-color: rgba(22, 163, 74, 0.2);
+    }
+
+    .verdict-banner.wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: rgba(220, 38, 38, 0.2);
+    }
+
+    .verdict-banner.guessed {
+      background: var(--guess-bg);
+      color: var(--guess-color);
+      border-color: var(--guess-border);
+    }
+
+    .verdict-text {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .verdict-hint {
+      font-size: 0.8rem;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    /* Key Highlighting Section */
+    .keywords-section {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .section-mini-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .keywords-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .keyword-pill {
+      background: var(--highlight-bg);
+      color: var(--highlight-text);
+      border: 1px solid var(--highlight-border);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--rounded-full);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    /* Full Analysis Section */
+    .analysis-content {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-4);
+      font-size: 0.925rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+
+    .analysis-content p {
+      margin-bottom: var(--space-2);
+    }
+
+    .analysis-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .analysis-content strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    [data-theme="dark"] .analysis-content strong {
+      color: var(--primary);
+    }
+
+    /* Bottom Nav Bar */
+    .nav-pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    /* Drawer & Modals */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+    }
+
+    .drawer-overlay.is-open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface-card);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xl);
+      animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: var(--space-4);
+      border-bottom: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .modal-body {
+      padding: var(--space-5);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .modal-footer {
+      padding: var(--space-4);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-2);
+      background: var(--surface-container-low);
+    }
+
+    /* Grid Sheet (Question Navigator) */
+    .grid-sheet {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 8px;
+    }
+
+    .grid-item {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .grid-item:hover {
+      border-color: var(--primary);
+    }
+
+    .grid-item.active {
+      box-shadow: 0 0 0 2px var(--primary);
+      font-weight: 900;
+    }
+
+    .grid-item.mastered {
+      background: var(--success-container);
+      color: var(--on-success-container);
+      border-color: var(--success);
+    }
+
+    .grid-item.wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+
+    .grid-item.guessed {
+      background: var(--guess-bg);
+      color: var(--guess-color);
+      border-color: var(--guess-color);
+    }
+
+    .grid-legend {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      font-size: 0.775rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-2);
+      border-top: 1px dashed var(--outline-variant);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* Subject Master Bars */
+    .subject-stat-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sub-stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Round clearance banner */
+    .clearance-hero {
+      text-align: center;
+      padding: var(--space-6) var(--space-4);
+      background: linear-gradient(135deg, var(--surface-container-low), var(--surface-card));
+      border: 2px dashed var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .clearance-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .clearance-desc {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      max-width: 500px;
+    }
+
+    /* Key shortcut reminder */
+    .shortcut-pill {
+      font-size: 0.7rem;
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-family: monospace;
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Footer source note */
+    .app-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-4);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .app-footer {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    /* Animation utility */
+    .pulse-subtle {
+      animation: pulseSubtle 1.8s infinite;
+    }
+
+    @keyframes pulseSubtle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.75; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- Top App Header -->
+    <header class="app-header">
+      <div class="brand-section">
+        <span class="brand-badge">2027 考研政治</span>
+        <div>
+          <h1 class="brand-title">全科客观题智能交互刷题平台</h1>
+          <p class="brand-sub">逐轮淘汰机制 (Round Elimination) · 纯点选即时判分 · 错题与蒙猜精准归集</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn" id="btn-open-grid" onclick="openGridModal()" title="查看答题卡与掌握度看板">
+          <i data-lucide="layout-grid" style="width:16px;height:16px;"></i>
+          <span>进度看板</span>
+        </button>
+
+        <button class="btn" id="btn-theme-toggle" onclick="toggleTheme()" title="切换明亮/护眼暗色模式">
+          <i data-lucide="moon" id="theme-icon" style="width:16px;height:16px;"></i>
+          <span id="theme-text">护眼暗色</span>
+        </button>
+
+        <button class="btn" id="btn-shortcuts" onclick="openShortcutsModal()" title="快捷键说明">
+          <i data-lucide="keyboard" style="width:16px;height:16px;"></i>
+        </button>
+
+        <button class="btn" onclick="resetConfirm()" title="重新开始全部题库">
+          <i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mode Selector Navigation -->
+    <nav class="mode-nav-bar" aria-label="刷题模式选择">
+      <div class="mode-tabs">
+        <button class="mode-tab-btn is-active" id="tab-mode-subject" onclick="switchMode('subject')">
+          <i data-lucide="layers" style="width:18px;height:18px;"></i>
+          <span>【模式 A】分科逐个击破</span>
+        </button>
+        <button class="mode-tab-btn" id="tab-mode-comprehensive" onclick="switchMode('comprehensive')">
+          <i data-lucide="shuffle" style="width:18px;height:18px;"></i>
+          <span>【模式 B】全科综合大串练</span>
+        </button>
+      </div>
+
+      <!-- Subject Sub-row (visible in Subject Mode) -->
+      <div class="subject-pill-row" id="subject-pill-row">
+        <button class="subject-pill is-active" id="pill-sub-all" onclick="selectSubject('all')">
+          <span>全部科目</span>
+          <span class="count-badge" id="count-sub-all">45</span>
+        </button>
+        <button class="subject-pill" id="pill-sub-mayuan" onclick="selectSubject('mayuan')">
+          <span>马克思主义基本原理</span>
+          <span class="count-badge" id="count-sub-mayuan">13</span>
+        </button>
+        <button class="subject-pill" id="pill-sub-xinsixiang" onclick="selectSubject('xinsixiang')">
+          <span>毛中特 · 习近平新思想</span>
+          <span class="count-badge" id="count-sub-xinsixiang">12</span>
+        </button>
+        <button class="subject-pill" id="pill-sub-shigang" onclick="selectSubject('shigang')">
+          <span>中国近现代史纲要</span>
+          <span class="count-badge" id="count-sub-shigang">10</span>
+        </button>
+        <button class="subject-pill" id="pill-sub-sifa" onclick="selectSubject('sifa')">
+          <span>思想道德与法治</span>
+          <span class="count-badge" id="count-sub-sifa">10</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Elimination Status & Funnel Strip -->
+    <div class="status-dashboard-strip">
+      <div class="round-indicator">
+        <div class="round-tag" id="current-round-tag">
+          <i data-lucide="target" style="width:14px;height:14px;"></i>
+          <span id="round-number-text">Round 1 首轮击破</span>
+        </div>
+        <span style="font-size:0.8rem;color:var(--on-surface-variant);" id="mode-badge-desc">分科专练中</span>
+      </div>
+
+      <div class="progress-bar-wrapper">
+        <div class="progress-labels">
+          <span>当前轮次进度：<strong id="prog-fraction">1 / 45</strong></span>
+          <span>真正掌握淘汰率：<strong id="prog-master-rate" style="color:var(--success);">0%</strong></span>
+        </div>
+        <div class="progress-track" title="掌握进度与淘汰比例">
+          <div class="progress-fill-mastered" id="bar-mastered" style="width: 0%;"></div>
+          <div class="progress-fill-current" id="bar-current" style="width: 2%;"></div>
+        </div>
+      </div>
+
+      <div class="elimination-stats-chips">
+        <span class="stat-chip mastered" title="答对且未蒙猜，成功掌握淘汰出库">
+          <i data-lucide="check-circle-2" style="width:12px;height:12px;"></i>
+          <span>已掌握: <b id="stat-count-mastered">0</b></span>
+        </span>
+        <span class="stat-chip wrong" title="回答错误的题目">
+          <i data-lucide="x-circle" style="width:12px;height:12px;"></i>
+          <span>错题: <b id="stat-count-wrong">0</b></span>
+        </span>
+        <span class="stat-chip guessed" title="答对但标记为蒙猜，将在下轮归集复练">
+          <i data-lucide="help-circle" style="width:12px;height:12px;"></i>
+          <span>蒙猜: <b id="stat-count-guessed">0</b></span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Active Question Card Canvas -->
+    <main class="question-arena" id="question-arena">
+      <section class="card" id="q-card" aria-live="polite">
+        
+        <!-- Question Meta Header -->
+        <div class="q-header-meta">
+          <div class="q-badges">
+            <span class="type-badge type-single" id="q-type-badge">单项选择题 1分</span>
+            <span class="point-badge" id="q-subject-badge">马克思主义基本原理</span>
+            <span class="point-badge" id="q-point-badge" style="font-weight:700;color:var(--primary);">哲学基本问题</span>
+            <span id="q-source-tag" class="stat-chip" style="font-size:0.7rem;background:var(--surface-container);">历年真题/大纲考点</span>
+          </div>
+          <div class="q-index-pill" id="q-index-pill">
+            第 <span id="q-num-cur">1</span> / <span id="q-num-total">45</span> 题
+          </div>
+        </div>
+
+        <!-- Question Stem -->
+        <h2 class="q-stem" id="q-stem">
+          题目加载中...
+        </h2>
+
+        <!-- Options Container -->
+        <div class="options-stack" id="options-stack" role="group" aria-label="选项列表">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Action Bar Below Options -->
+        <div class="q-action-bar">
+          <div class="action-group-left">
+            <button class="btn btn-guess" id="btn-guess-toggle" onclick="toggleGuessCurrent()" title="快捷键：G 键">
+              <i data-lucide="help-circle" style="width:16px;height:16px;"></i>
+              <span id="btn-guess-text">我是猜的 / 没把握 (G)</span>
+            </button>
+            <span style="font-size:0.775rem;color:var(--on-surface-variant);" id="guess-tip">
+              蒙对也将被纳入下轮待练
+            </span>
+          </div>
+
+          <div class="action-group-right">
+            <button class="btn" id="btn-favorite" onclick="toggleFavoriteCurrent()" title="收藏此题">
+              <i data-lucide="star" id="icon-fav" style="width:16px;height:16px;"></i>
+              <span id="text-fav">收藏</span>
+            </button>
+
+            <!-- Multi-choice Submit Button -->
+            <button class="btn btn-primary" id="btn-submit-multi" style="display:none;" onclick="submitMultipleChoice()">
+              <i data-lucide="check" style="width:16px;height:16px;"></i>
+              <span>确认提交本题 (Enter)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback & Key Takeaways Panel (Revealed upon answer) -->
+        <div class="feedback-box" id="feedback-box" style="display: none;">
+          <!-- Verdict banner -->
+          <div class="verdict-banner correct" id="verdict-banner">
+            <div class="verdict-text">
+              <i data-lucide="check-circle" id="verdict-icon" style="width:20px;height:20px;"></i>
+              <span id="verdict-title">回答正确！考点已真正掌握</span>
+            </div>
+            <div class="verdict-hint" id="verdict-desc">
+              本题将从下一轮题库中成功剔除
+            </div>
+          </div>
+
+          <!-- Highlight Keywords Capsule -->
+          <div class="keywords-section">
+            <div class="section-mini-title">
+              <i data-lucide="sparkles" style="width:14px;height:14px;color:var(--warning);"></i>
+              <span>速记提分高光词 (Memorization Focus)</span>
+            </div>
+            <div class="keywords-pills-wrap" id="keywords-container">
+              <!-- Dynamically populated keywords -->
+            </div>
+          </div>
+
+          <!-- Full Authoritative Analysis -->
+          <div class="analysis-section">
+            <div class="section-mini-title" style="margin-bottom:var(--space-2);">
+              <i data-lucide="book-open" style="width:14px;height:14px;color:var(--tertiary);"></i>
+              <span>权威命题解析与大纲依据</span>
+            </div>
+            <div class="analysis-content" id="analysis-content">
+              <!-- Dynamically populated analysis -->
+            </div>
+          </div>
+
+          <!-- Next question CTA strip inside feedback -->
+          <div style="display:flex;justify-content:flex-end;gap:var(--space-2);padding-top:var(--space-2);">
+            <button class="btn" onclick="retryCurrentQuestion()" title="清除本题作答记录，重新点选">
+              <i data-lucide="refresh-cw" style="width:14px;height:14px;"></i>
+              <span>重练本题</span>
+            </button>
+            <button class="btn btn-primary" onclick="nextQuestion()" id="btn-feedback-next">
+              <span>下一题 (Enter)</span>
+              <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Bottom Navigation Bar -->
+      <div class="nav-pagination-bar">
+        <button class="btn" id="btn-prev" onclick="prevQuestion()">
+          <i data-lucide="arrow-left" style="width:16px;height:16px;"></i>
+          <span>上一题</span>
+        </button>
+
+        <div style="display:flex;align-items:center;gap:var(--space-3);">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--on-surface-variant);cursor:pointer;">
+            <input type="checkbox" id="check-auto-next" onchange="toggleAutoNext(this.checked)" checked style="cursor:pointer;">
+            <span>单选判分后自动跳下一题</span>
+          </label>
+        </div>
+
+        <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">
+          <span>下一题</span>
+          <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+    </main>
+
+    <!-- Round Clear Hero (shown when current round is completed) -->
+    <section class="clearance-hero" id="round-complete-hero" style="display: none;">
+      <i data-lucide="trophy" style="width:48px;height:48px;color:var(--warning);"></i>
+      <h2 class="clearance-title" id="clearance-hero-title">Round 1 首轮完成！</h2>
+      <p class="clearance-desc" id="clearance-hero-desc">
+        本轮共作答 45 题，其中 32 题已完全掌握并被剔除；剩余 13 题（错题 + 蒙猜题）已自动重组为下一轮待战题库！
+      </p>
+
+      <div style="display:flex;gap:var(--space-3);margin-top:var(--space-3);flex-wrap:wrap;justify-content:center;">
+        <button class="btn btn-primary" id="btn-start-next-round" onclick="startNextRound()" style="font-size:1rem;padding:10px 20px;">
+          <i data-lucide="zap" style="width:18px;height:18px;"></i>
+          <span id="btn-next-round-label">开启第 2 轮歼灭战 (13题)</span>
+        </button>
+
+        <button class="btn" onclick="openGridModal()">
+          <i data-lucide="bar-chart-2" style="width:16px;height:16px;"></i>
+          <span>查看四科分析看板</span>
+        </button>
+
+        <button class="btn" onclick="resetCurrentRound()">
+          <i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i>
+          <span>重新刷这轮</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer Source & Copyright -->
+    <footer class="app-footer">
+      <span>依据《2027年考研政治考点清单》、《马原核心背诵手册》及历年真题精编</span>
+      <span>支持桌面键盘快捷键作答 · 沉浸式提分训练系统</span>
+    </footer>
+
+  </div>
+
+  <!-- MODAL 1: Grid Sheet & Progress Analytics Drawer -->
+  <div class="drawer-overlay" id="modal-grid" onclick="closeOnOverlay(event, 'modal-grid')">
+    <div class="modal-box" style="max-width: 680px;">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i data-lucide="pie-chart" style="width:20px;height:20px;color:var(--primary);"></i>
+          <span>题目导航与科目掌握度分析</span>
+        </h3>
+        <button class="btn btn-icon" onclick="closeModal('modal-grid')">
+          <i data-lucide="x" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Four Subjects Breakdown Cards -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:var(--space-3);">
+          
+          <div class="subject-stat-card">
+            <div class="sub-stat-header">
+              <span style="color:var(--primary);">马克思主义基本原理</span>
+              <span id="stat-mayuan-rate">0% 掌握</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill-mastered" id="bar-sub-mayuan" style="width:0%;"></div>
+            </div>
+            <div style="font-size:0.75rem;color:var(--on-surface-variant);display:flex;justify-content:space-between;">
+              <span id="stat-sub-mayuan-detail">待攻克: 13 题</span>
+              <span>共 13 题</span>
+            </div>
+          </div>
+
+          <div class="subject-stat-card">
+            <div class="sub-stat-header">
+              <span style="color:var(--primary);">毛中特 · 习近平新思想</span>
+              <span id="stat-xinsixiang-rate">0% 掌握</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill-mastered" id="bar-sub-xinsixiang" style="width:0%;"></div>
+            </div>
+            <div style="font-size:0.75rem;color:var(--on-surface-variant);display:flex;justify-content:space-between;">
+              <span id="stat-sub-xinsixiang-detail">待攻克: 12 题</span>
+              <span>共 12 题</span>
+            </div>
+          </div>
+
+          <div class="subject-stat-card">
+            <div class="sub-stat-header">
+              <span style="color:var(--primary);">中国近现代史纲要</span>
+              <span id="stat-shigang-rate">0% 掌握</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill-mastered" id="bar-sub-shigang" style="width:0%;"></div>
+            </div>
+            <div style="font-size:0.75rem;color:var(--on-surface-variant);display:flex;justify-content:space-between;">
+              <span id="stat-sub-shigang-detail">待攻克: 10 题</span>
+              <span>共 10 题</span>
+            </div>
+          </div>
+
+          <div class="subject-stat-card">
+            <div class="sub-stat-header">
+              <span style="color:var(--primary);">思想道德与法治</span>
+              <span id="stat-sifa-rate">0% 掌握</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill-mastered" id="bar-sub-sifa" style="width:0%;"></div>
+            </div>
+            <div style="font-size:0.75rem;color:var(--on-surface-variant);display:flex;justify-content:space-between;">
+              <span id="stat-sub-sifa-detail">待攻克: 10 题</span>
+              <span>共 10 题</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Question Grid -->
+        <div style="display:flex;flex-direction:column;gap:var(--space-2);margin-top:var(--space-2);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.9rem;">本轮题目答题卡速选 (点击直达)：</strong>
+            <span style="font-size:0.8rem;color:var(--on-surface-variant);" id="modal-round-pool-count">共 45 题</span>
+          </div>
+
+          <div class="grid-sheet" id="modal-grid-sheet">
+            <!-- Dynamically populated buttons -->
+          </div>
+
+          <div class="grid-legend">
+            <span style="display:inline-flex;align-items:center;gap:4px;">
+              <span class="legend-dot" style="background:var(--success);"></span>
+              <span>真正掌握 (已淘汰)</span>
+            </span>
+            <span style="display:inline-flex;align-items:center;gap:4px;">
+              <span class="legend-dot" style="background:var(--error);"></span>
+              <span>答错 (待战)</span>
+            </span>
+            <span style="display:inline-flex;align-items:center;gap:4px;">
+              <span class="legend-dot" style="background:var(--guess-color);"></span>
+              <span>猜对 (存疑待战)</span>
+            </span>
+            <span style="display:inline-flex;align-items:center;gap:4px;">
+              <span class="legend-dot" style="background:var(--surface-container-high);"></span>
+              <span>未作答</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="closeModal('modal-grid')">
+          <span>继续刷题</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Keyboard Shortcuts Help -->
+  <div class="drawer-overlay" id="modal-shortcuts" onclick="closeOnOverlay(event, 'modal-shortcuts')">
+    <div class="modal-box" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i data-lucide="keyboard" style="width:20px;height:20px;color:var(--primary);"></i>
+          <span>键盘快捷键与高效刷题技巧</span>
+        </h3>
+        <button class="btn btn-icon" onclick="closeModal('modal-shortcuts')">
+          <i data-lucide="x" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body" style="font-size:0.9rem;">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span>选择选项 A / B / C / D</span>
+            <div>
+              <span class="shortcut-pill">A</span>
+              <span class="shortcut-pill">B</span>
+              <span class="shortcut-pill">C</span>
+              <span class="shortcut-pill">D</span> 或 <span class="shortcut-pill">1-4</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span>标记为【我是猜的 / 没把握】</span>
+            <span class="shortcut-pill">G</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span>提交多选题 / 下一题</span>
+            <span class="shortcut-pill">Enter</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span>翻看上一题 / 下一题</span>
+            <div>
+              <span class="shortcut-pill">← 方向键</span>
+              <span class="shortcut-pill">→ 方向键</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span>打开答题卡看板</span>
+            <span class="shortcut-pill">M</span>
+          </div>
+        </div>
+
+        <div style="margin-top:var(--space-3);padding:var(--space-3);background:var(--surface-container-low);border-radius:var(--rounded);font-size:0.8rem;color:var(--on-surface-variant);line-height:1.6;">
+          <strong>💡 逐轮淘汰提分法则：</strong><br>
+          考研客观题提分最怕“侥幸蒙对”。遇到模棱两可的题目，请果断按下 <span class="shortcut-pill">G</span> 键标记。本轮结束后，系统会自动将“错题”与“猜对题”一并保留进入下一轮，直到真正胸有成竹、毫无盲区！
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="closeModal('modal-shortcuts')">
+          <span>我知道了</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // -------------------------------------------------------------
+    // QUESTION BANK: 45 Rigorous Questions Grounded in User Material
+    // -------------------------------------------------------------
+    const QUESTIONS = [
+      // === SUBJECT 1: 马原 (13 题) ===
+      {
+        id: "MY_01",
+        subject: "mayuan",
+        subjectName: "马克思主义基本原理",
+        type: "single",
+        point: "导论 · 理论渊源与结合",
+        source: "2024年真题第1题",
+        stem: "中国化时代化的马克思主义行，其“魂脉”与“根脉”分别是什么？",
+        options: [
+          { key: "A", text: "马克思主义和中华优秀传统文化" },
+          { key: "B", text: "共产主义社会理想和天下大同理想" },
+          { key: "C", text: "全人类共同价值和社会主义核心价值观" },
+          { key: "D", text: "共产主义远大理想和中国特色社会主义共同理想" }
+        ],
+        answer: "A",
+        keywords: ["魂脉：马克思主义", "根脉：中华优秀传统文化", "两个结合", "文化生命体"],
+        analysis: "<p><strong>【正确答案】A</strong></p><p><strong>【核心点拨】</strong>2024年考研政治第1题真题考查。</p><p>坚守好这个魂和根，是理论创新的基础和前提。<strong>马克思主义是魂脉，中华优秀传统文化是根脉</strong>。只有坚守魂脉和根脉，才能造就一个有机统一的新的文化生命体。B、C、D项分别混入了理想或价值体系概念，均非大纲标准表述。</p>"
+      },
+      {
+        id: "MY_02",
+        subject: "mayuan",
+        subjectName: "马克思主义基本原理",
+        type: "single",
+        point: "唯物论 · 哲学基本问题",
+        source: "冲刺全真模拟卷单选第1题",
+        stem: "恩格斯指出：“全部哲学，特别是近代哲学的重大的基本问题，是思维和存在的关系问题。”这一问题的第一方面是：",
+        options: [
+          { key: "A", text: "思维和存在何者为第一性的问题" },
+          { key: "B", text: "思维和存在有无同一性的问题" },
+          { key: "C", text: "世界是运动的还是静止的问题" },
+          { key: "D", text: "世界是普遍联系还是彼此孤立的问题" }
+        ],
+        answer: "A",
+        keywords: ["何者为第一性", "划分唯物主义与唯心主义唯一标准", "同一性划分可知论不可知论"],
+        analysis: "<p><strong>【正确答案】A</strong></p><p><strong>【考点解析】</strong>哲学基本问题包含两个方面：</p><p>① <strong>第一方面（本原问题）</strong>：思维和存在、精神和物质何者为第一性、何者是本原。对此的不同回答是划分<strong>唯物主义和唯心主义</strong>的唯一标准。</p><p>② <strong>第二方面（同一性问题）</strong>：思维和存在有无同一性，即思维能否认识存在。对此的不同回答是划分<strong>可知论和不可知论</strong>的标准。C、D项涉及的是辩证法与形而上学的对立，不属于哲学基本问题两方面。</p>"
+      },
+      {
+        id: "MY_03",
+        subject: "mayuan",
+        subjectName: "马克思主义基本原理",
+        type: "single",
+        point: "辩证法 · 必然与偶然",
+        source: "2024年真题第2题",
+        stem: "厄尔尼诺等极端异常气候因素对全球农业和生态环境产生重大冲击，这说明偶然因素在事物发展中具有怎样的作用？",
+        options: [
+          { key: "A", text: "决定事物发展总趋势的根本性因素" },
+          { key: "B", text: "事物发展中可有可无的附带因素" },
+          { key: "C", text: "事物发展中不可忽视的重要影响因素" },
+          { key: "D", text: "事物发展过程中确定不移的支配因素" }
+        ],
+        answer: "C",
+        keywords: ["偶然受必然支配", "偶然体现并补充必然", "不可忽视偶然因素", "必然决定总趋势"],
+        analysis: "<p><strong>【正确答案】C</strong></p><p><strong>【考点解析】</strong>唯物辩证法认为必然性与偶然性是对立统一的：</p><p>① 必然性产生于事物内部的根本矛盾，决定事物发展的总趋势；</p><p>② 偶然性产生于非根本矛盾和外部条件，虽然不决定总趋势，但能够<strong>加速或延缓事物发展的进程</strong>，成为不可忽视的影响因素。</p><p>A、D项将偶然性夸大为决定性/根本性因素；B项视偶然性为可有可无，均属错误观点。</p>"
+      },
+      {
+        id: "MY_04",
+        subject: "mayuan",
+        subjectName: "马克思主义基本原理",
+        type: "single",
+        point: "辩证法 · 三大规律对应维度",
+        source: "冲刺全真模拟卷单选第2题",
+        stem: "唯物辩证法的否定之否定规律揭示了事物发展的：",
+        options: [
+          { key: "A", text: "源泉和动力" },
+          { key: "B", text: "形式和状态" },
+          { key: "C", text: "方向和道路" },
+          { key: "D", text: "结构和功能" }
+        ],
+        answer: "C",
+        keywords: ["对立统一揭示动力源泉", "量变质变揭示形式状态", "否定之否定揭示方向道路", "扬弃与前进曲折"],
+        analysis: "<p><strong>【正确答案】C</strong></p><p><strong>【速背口诀】三大规律考查维度对应：</strong></p><p>① <strong>对立统一规律</strong>（实质与核心）——揭示事物发展的<strong>源泉和动力</strong>；</p><p>② <strong>量变质变规律</strong>——揭示事物发展的<strong>形式和状态</strong>；</p><p>③ <strong>否定之否定规律</strong>——揭示事物发展的<strong>方向和道路</strong>（螺旋式上升、波浪式前进）。</p>"
+      },
+      {
+        id: "MY_05",
+        subject: "mayuan",
+        subjectName: "马克思主义基本原理",
+        type: "single",
+        point: "认识论 · 认识发展的根本动力",
+        source: "2024年真题第3题",
+        stem: "北斗卫星导航系统在规模化应用过程中不断升级，催生了高精度定位服务等新兴业态，也反向推动核心算法攻克技术瓶颈。科技进步与认识深化的根本动力是：",
+        options: [
+          { key: "A", text: "既定的科学研究方法规范" },
+          { key: "B", text: "实践主体的纯粹主观意志" },
+          { key: "C", text: "科技工作者的个人探索兴趣" },
+          { key: "D", text: "社会实践发展的客观需要" }
+        ],
+        answer: "D",
+        keywords: ["社会需要推动科学前进", "实践是认识发展的动力", "主观意志非根本动力"],
+        analysis: "<p><strong>【正确答案】D</strong></p><p><strong>【考点解析】</strong>恩格斯著名论断：“社会一旦有技术上的需要，这种需要就会比十所大学更能把科学推向前进。”</p><p><strong>社会实践的需要是认识发展的根本动力</strong>。实践的发展不断提出新课题，提供日益完备的认识工具和技术手段，并锻炼和提高主体的认识能力。A、B、C项为主观或条件因素，不能作为根本动力。</p>"
+      },
+      {
+        id: "MY_06",
+        subject: "mayuan",
+        subjectName: "马克思主义基本原理",
+        type: "single",
+        point: "政经 · 劳动二重性理论",
+        source: "冲刺全真模拟卷单选第4题",
+        stem: "马克思创立的劳动二重性理论是理解马克思主义政治经济学的枢纽。生产商品的劳动二重性是指：",
+        options: [
+          { key: "A", text: "简单劳动和复杂劳动" },
+          { key: "B", text: "具体劳动和抽象劳动" },
+          { key: "C", text: "私人劳动和社会劳动" },
+          { key: "D", text: "必要劳动和剩余劳动" }
+        ],
+        answer: "B",
+        keywords: ["劳动二重性是政经枢纽", "具体劳动形成使用价值", "抽象劳动创造价值", "不可分割的两方面"],
+        analysis: "<p><strong>【正确答案】B</strong></p><p><strong>【考点解析】</strong>商品的二因素（使用价值与价值）是由劳动二重性决定的：</p><p>① <strong>具体劳动</strong>：生产一定使用价值的具体形式的劳动，反映人与自然关系，是自然属性；</p><p>② <strong>抽象劳动</strong>：撇开一切具体形式的无差别的人类劳动的耗费，形成价值实体，反映社会属性。</p><p>注意：二重性不是两次劳动，而是同一劳动过程不可分割的两个方面。</p>"
+      },
+      {
+        id: "MY_07",
+        subject: "mayuan",
+        subjectName: "马克思主义基本原理",
+        type: "single",
+        point: "政经 · 资本主义所有制实质",
+        source: "冲刺全真模拟卷单选第5题",
+        stem: "资本主义所有制在法律外壳掩盖下，其经济实质是：",
+        options: [
+          { key: "A", text: "生产资料在法律上归资本家私人所有" },
+          { key: "B", text: "资本家无偿占有雇佣工人创造的剩余价值" },
+          { key: "C", text: "市场机制下等价交换原则的充分贯彻" },
+          { key: "D", text: "劳动力商品的使用价值归全社会共同享有" }
+        ],
+        answer: "B",
+        keywords: ["占有生产资料", "无偿占有剩余价值", "等价交换掩盖剥削"],
+        analysis: "<p><strong>【正确答案】B</strong></p><p><strong>【考点解析】</strong>资本家凭借对生产资料的占有，在等价交换原则的形式掩盖下，雇佣工人从事劳动，<strong>无偿占有雇佣工人创造的剩余价值</strong>。这就是资本主义所有制的实质。A只是法权表象，B揭示了阶级剥削关系的本质。</p>"
+      },
+      {
+        id: "MY_08",
+        subject: "mayuan",
+        subjectName: "马克思主义基本原理",
+        type: "single",
+        point: "政经 · 资本有机构成提高",
+        source: "2024年真题第4题",
+        stem: "某工厂原有资本中，生产资料价值与工人工资比例为4:1。随着自动化技术改造与追加投资，生产资料价值与工人工资比例变为6:1。这表明该企业：",
+        options: [
+          { key: "A", text: "资本技术构成保持不变" },
+          { key: "B", text: "资本有机构成提高" },
+          { key: "C", text: "可变资本相对量显著增加" },
+          { key: "D", text: "剩余价值率必定随之下降" }
+        ],
+        answer: "B",
+        keywords: ["资本有机构成c:v提高", "由技术构成决定并反映其变化", "形成相对过剩人口"],
+        analysis: "<p><strong>【正确答案】B</strong></p><p><strong>【考点解析】</strong>由技术构成决定并反映技术构成变化的价值构成（c:v）称为<strong>资本有机构成</strong>。</p><p>生产资料价值为c，工人工资为v。从4:1上升到6:1，直接反映了资本有机构成的提高。其长期后果是资本对劳动力的需求相对减少，形成相对过剩人口（失业）。</p>"
+      },
+      {
+        id: "MY_09",
+        subject: "mayuan",
+        subjectName: "马克思主义基本原理",
+        type: "single",
+        point: "政经 · 国家垄断资本主义实质",
+        source: "冲刺全真模拟卷单选第6题",
+        stem: "国家垄断资本主义是国家政权和私人垄断资本融合在一起的垄断资本主义形式。其实质是：",
+        options: [
+          { key: "A", text: "从根本上消除了生产社会化与私人占有的矛盾" },
+          { key: "B", text: "私人垄断资本利用国家机器为其谋取高额垄断利润服务的手段" },
+          { key: "C", text: "社会主义公有制性质经济因素在资本主义体制内的确立" },
+          { key: "D", text: "全体国民普遍享有生产资料决策权和所有权" }
+        ],
+        answer: "B",
+        keywords: ["利用国家机器服务垄断资本", "未改变资本主义剥削本质", "无法消除基本矛盾"],
+        analysis: "<p><strong>【正确答案】B</strong></p><p><strong>【考点解析】</strong>国家垄断资本主义的出现并未改变资本主义私有制和剥削性质，其实质是<strong>私人垄断资本利用国家机器为其谋取高额垄断利润服务的手段</strong>。它不仅没有消除资本主义基本矛盾，反而在更深程度上加剧了这一矛盾。</p>"
+      },
+      {
+        id: "MY_10",
+        subject: "mayuan",
+        subjectName: "马克思主义基本原理",
+        type: "single",
+        point: "科社 · 科学社会主义创立基石",
+        source: "冲刺全真模拟卷单选第7题",
+        stem: "马克思恩格斯在人类思想史上实现了伟大飞跃，使社会主义由空想变为科学的理论基石是：",
+        options: [
+          { key: "A", text: "空想社会主义学说和德国古典哲学" },
+          { key: "B", text: "英国古典政治经济学和细胞学说" },
+          { key: "C", text: "唯物史观和剩余价值学说" },
+          { key: "D", text: "辩证唯物主义世界观和劳动价值论" }
+        ],
+        answer: "C",
+        keywords: ["唯物史观", "剩余价值学说", "两大发现", "使社会主义从空想变为科学"],
+        analysis: "<p><strong>【正确答案】C</strong></p><p><strong>【考点解析】</strong>恩格斯在《反杜林论》中明确指出，<strong>唯物史观和剩余价值学说</strong>这两大伟大发现，揭示了人类社会历史发展的一般规律和资本主义剥削的秘密，使社会主义由空想变成了科学。1848年《共产党宣言》发表标志其问世。</p>"
+      },
+      {
+        id: "MY_11",
+        subject: "mayuan",
+        subjectName: "马克思主义基本原理",
+        type: "multiple",
+        point: "唯物论 · 运动与静止辩证关系",
+        source: "冲刺全真模拟卷多选第17题",
+        stem: "辩证唯物主义认为，运动与静止是对立统一的。下列表述正确的有：",
+        options: [
+          { key: "A", text: "运动是绝对的、无条件的，静止是相对的、有条件的" },
+          { key: "B", text: "静止是物质运动在一定条件下的稳定状态" },
+          { key: "C", text: "动中有静，静中有动，世界上一切事物都是绝对运动和相对静止的统一" },
+          { key: "D", text: "只承认绝对运动而否认相对静止会导致相对主义诡辩论" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        keywords: ["运动绝对静止相对", "动中有静静中有动", "相对主义诡辩论", "形而上学不变论"],
+        analysis: "<p><strong>【正确答案】ABCD 全选</strong></p><p><strong>【考点解析】</strong>运动是物质的存在方式和根本属性，是绝对的；静止是相对的，包括空间位置暂未移动或性质暂未发生根本变化两种状态。否认绝对运动是形而上学不变论；否认相对静止会导致相对主义和诡辩论（如“人一次也不能踏进同一条河流”）。全项均正确。</p>"
+      },
+      {
+        id: "MY_12",
+        subject: "mayuan",
+        subjectName: "马克思主义基本原理",
+        type: "multiple",
+        point: "认识论 · 实践是认识动力的表现",
+        source: "冲刺全真模拟卷多选第18题",
+        stem: "实践是认识发展的动力，这一原理主要表现在哪些方面？",
+        options: [
+          { key: "A", text: "实践的发展不断提出认识的新课题、新要求" },
+          { key: "B", text: "实践为认识发展提供必要的经验材料和技术手段" },
+          { key: "C", text: "实践锻炼和提高了认识主体的认识能力" },
+          { key: "D", text: "实践是检验认识真理性的唯一标准" }
+        ],
+        answer: ["A", "B", "C"],
+        keywords: ["动力三表现：新课题、新手段、提能力", "D属于检验标准而非动力表现"],
+        analysis: "<p><strong>【正确答案】ABC</strong></p><p><strong>【高频命题陷阱】</strong>D项表述本身正确，但它属于“实践是检验真理的唯一标准”，<strong>不属于实践是认识发展的“动力”表现</strong>！实践作为认识发展动力的表现严格限定为ABC三项。错选D是考研政治经典失分陷阱。</p>"
+      },
+      {
+        id: "MY_13",
+        subject: "mayuan",
+        subjectName: "马克思主义基本原理",
+        type: "multiple",
+        point: "政经 · c/v 与固定/流动资本辨析",
+        source: "真题考点对比专题",
+        stem: "在马克思主义政治经济学中，关于不变资本(c)、可变资本(v)、固定资本与流动资本的区分，正确的有：",
+        options: [
+          { key: "A", text: "划分不变资本与可变资本的依据是资本不同部分在剩余价值生产中的不同作用" },
+          { key: "B", text: "不变资本与可变资本的划分揭示了剩余价值产生的唯一源泉是雇佣工人的剩余劳动" },
+          { key: "C", text: "划分固定资本与流动资本的依据是生产资本不同部分在价值周转方式上的不同" },
+          { key: "D", text: "用来购买劳动力的可变资本(v)，在价值周转方式上属于流动资本" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        keywords: ["c/v依据剩余价值生产作用", "固定/流动依据周转方式", "工人工资v在周转上属于流动资本"],
+        analysis: "<p><strong>【正确答案】ABCD 全选</strong></p><p><strong>【考点解析】高频易混对比：</strong></p><p>① 不变资本与可变资本：依据剩余价值生产中的不同作用划分。c转移价值不增殖，v再生产劳动力价值并产生m，揭示了剥削程度；</p><p>② 固定资本与流动资本：依据价值周转方式不同划分。固定资本价值分批转移（厂房机器），流动资本价值一次收回（原料燃料+购买劳动力的v）。因此可变资本v在周转方式上属于流动资本。全选。</p>"
+      },
+
+      // === SUBJECT 2: 毛中特 · 新思想 (12 题) ===
+      {
+        id: "XSX_01",
+        subject: "xinsixiang",
+        subjectName: "毛中特 · 习近平新思想",
+        type: "single",
+        point: "党的领导 · 本质特征与最大优势",
+        source: "冲刺全真模拟卷单选第9题",
+        stem: "中国特色社会主义最本质的特征和中国特色社会主义制度的最大优势是：",
+        options: [
+          { key: "A", text: "人民代表大会制度" },
+          { key: "B", text: "中国共产党领导" },
+          { key: "C", text: "坚持公有制为主体、多种所有制经济共同发展" },
+          { key: "D", text: "坚持全面依法治国与社会主义协商民主" }
+        ],
+        answer: "B",
+        keywords: ["最本质特征：中国共产党领导", "最大优势：中国共产党领导", "最高政治领导力量"],
+        analysis: "<p><strong>【正确答案】B</strong></p><p><strong>【考点解析】</strong>党的二十大报告和宪法序言明确强调：<strong>中国共产党领导是中国特色社会主义最本质的特征，是中国特色社会主义制度的最大优势</strong>，党是最高政治领导力量。A项是我国的根本政治制度，C项是基本经济制度，均非“最本质特征”。</p>"
+      },
+      {
+        id: "XSX_02",
+        subject: "xinsixiang",
+        subjectName: "毛中特 · 习近平新思想",
+        type: "single",
+        point: "高质量发展 · 首要任务定位",
+        source: "冲刺全真模拟卷单选第10题",
+        stem: "党的二十大报告明确指出，全面建设社会主义现代化国家的首要任务是：",
+        options: [
+          { key: "A", text: "推动高质量发展" },
+          { key: "B", text: "发展全过程人民民主" },
+          { key: "C", text: "推进高水平对外开放" },
+          { key: "D", text: "扎实推进全体人民共同富裕" }
+        ],
+        answer: "A",
+        keywords: ["高质量发展是首要任务", "发展是党执政兴国第一要务", "安全是发展的前提保障"],
+        analysis: "<p><strong>【正确答案】A</strong></p><p><strong>【考点速记】必背关键定位：</strong></p><p>① 全面建设社会主义现代化国家的<strong>首要任务</strong>——<strong>推动高质量发展</strong>；</p><p>② 党执政兴国的<strong>第一要务</strong>——发展；</p><p>③ 民族复兴的<strong>根基与国家强盛的前提</strong>——国家安全。B、C、D为重要举措或本质要求，非“首要任务”。</p>"
+      },
+      {
+        id: "XSX_03",
+        subject: "xinsixiang",
+        subjectName: "毛中特 · 习近平新思想",
+        type: "single",
+        point: "新质生产力 · 核心要素界定",
+        source: "冲刺全真模拟卷单选第11题",
+        stem: "习近平总书记强调因地制宜发展新质生产力。新质生产力的核心要素是：",
+        options: [
+          { key: "A", text: "数据要素资源池" },
+          { key: "B", text: "科技创新" },
+          { key: "C", text: "资本集约化投入" },
+          { key: "D", text: "传统劳动密集型产业改造" }
+        ],
+        answer: "B",
+        keywords: ["核心要素：科技创新", "特点是创新，关键在质优", "本质是先进生产力"],
+        analysis: "<p><strong>【正确答案】B</strong></p><p><strong>【大纲标准表述】</strong>新质生产力是创新起主导作用，具有高科技、高效能、高质量特征，符合新发展理念的先进生产力质态。</p><p><strong>特点是创新，关键在质优，本质是先进生产力，核心要素是科技创新</strong>。必须以科技创新引领产业创新。</p>"
+      },
+      {
+        id: "XSX_04",
+        subject: "xinsixiang",
+        subjectName: "毛中特 · 习近平新思想",
+        type: "single",
+        point: "人类命运共同体 · 五大世界特征",
+        source: "冲刺全真模拟卷单选第16题",
+        stem: "推动构建人类命运共同体，中国主张在安全维度上建设的世界是：",
+        options: [
+          { key: "A", text: "持久和平的世界" },
+          { key: "B", text: "普遍安全的世界" },
+          { key: "C", text: "共同繁荣的世界" },
+          { key: "D", text: "清洁美丽的世界" }
+        ],
+        answer: "B",
+        keywords: ["安全对应普遍安全", "政治对应持久和平", "经济对应共同繁荣", "文化对应开放包容", "生态对应清洁美丽"],
+        analysis: "<p><strong>【正确答案】B</strong></p><p><strong>【五位一体世界对应表】</strong></p><p>① 政治上——建设<strong>持久和平</strong>的世界；</p><p>② 安全上——建设<strong>普遍安全</strong>的世界（选B）；</p><p>③ 经济上——建设<strong>共同繁荣</strong>的世界；</p><p>④ 文化上——建设<strong>开放包容</strong>的世界；</p><p>⑤ 生态上——建设<strong>清洁美丽</strong>的世界。</p>"
+      },
+      {
+        id: "XSX_05",
+        subject: "xinsixiang",
+        subjectName: "毛中特 · 习近平新思想",
+        type: "single",
+        point: "辩证思维 · 系统观念与大食品观",
+        source: "2025年真题第1题",
+        stem: "2025年真题第1题。中央提出树立“大农业观、大食品观”，从整体统筹全方位多途径开发食物资源，这突出体现了哪种科学思维方式？",
+        options: [
+          { key: "A", text: "极限思维" },
+          { key: "B", text: "历史思维" },
+          { key: "C", text: "系统思维" },
+          { key: "D", text: "逆向思维" }
+        ],
+        answer: "C",
+        keywords: ["大农业观大食品观", "整体性统筹安排", "系统思维与系统观念"],
+        analysis: "<p><strong>【正确答案】C</strong></p><p><strong>【考点解析】</strong>2025年真题第1题。树立大农业观、大食品观，要求跳出单一耕地视界，面向整个国土资源，统筹森林、草原、江河湖海等全域生态系统多元供给食物，突出体现了<strong>系统思维和系统观念</strong>。</p>"
+      },
+      {
+        id: "XSX_06",
+        subject: "xinsixiang",
+        subjectName: "毛中特 · 习近平新思想",
+        type: "multiple",
+        point: "中国式现代化 · 五大中国特色",
+        source: "冲刺全真模拟卷多选第21题",
+        stem: "中国式现代化既有各国现代化的共同特征，更有基于自己国情的中国特色。其中国特色包括：",
+        options: [
+          { key: "A", text: "人口规模巨大的现代化" },
+          { key: "B", text: "全体人民共同富裕的现代化" },
+          { key: "C", text: "物质文明和精神文明相协调的现代化" },
+          { key: "D", text: "人与自然和谐共生、走和平发展道路的现代化" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        keywords: ["人口规模巨大", "全体人民共同富裕", "两手抓物质精神协调", "和谐共生和平发展"],
+        analysis: "<p><strong>【正确答案】ABCD 全选</strong></p><p><strong>【中国式现代化五大特色】</strong>① 人口规模巨大；② 全体人民共同富裕；③ 物质文明和精神文明相协调；④ 人与自然和谐共生；⑤ 走和平发展道路。ABCD四项全部契合，全选。</p>"
+      },
+      {
+        id: "XSX_07",
+        subject: "xinsixiang",
+        subjectName: "毛中特 · 习近平新思想",
+        type: "multiple",
+        point: "战略布局 · 教育科技人才“三位一体”",
+        source: "冲刺全真模拟卷多选第23题",
+        stem: "党的二十大首次将教育、科技、人才统筹部署、一体贯通。关于三者的战略定位与内在逻辑，表述正确的有：",
+        options: [
+          { key: "A", text: "教育是基础" },
+          { key: "B", text: "科技是关键" },
+          { key: "C", text: "人才是第一资源" },
+          { key: "D", text: "三者是全面建设社会主义现代化国家的基础性、战略性支撑" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        keywords: ["教育是基础", "科技是关键", "人才是第一资源", "基础性战略性支撑"],
+        analysis: "<p><strong>【正确答案】ABCD 全选</strong></p><p><strong>【考点解析】</strong>二十大报告明确提出：<strong>教育是基础、科技是关键、人才是第一资源</strong>，三者一体联动，共同构成了全面建设社会主义现代化国家的基础性、战略性支撑。四项表述完全标准，全选。</p>"
+      },
+      {
+        id: "XSX_08",
+        subject: "xinsixiang",
+        subjectName: "毛中特 · 习近平新思想",
+        type: "multiple",
+        point: "国家安全 · 总体国家安全观架构",
+        source: "冲刺全真模拟卷多选第24题",
+        stem: "总体国家安全观关键在“总体”，必须坚持系统思维统筹各领域安全。其核心架构包括：",
+        options: [
+          { key: "A", text: "以人民安全为宗旨" },
+          { key: "B", text: "以政治安全为根本" },
+          { key: "C", text: "以经济安全为基础" },
+          { key: "D", text: "以军事科技文化社会安全为保障，以促进国际安全为依托" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        keywords: ["人民安全为宗旨", "政治安全为根本", "经济安全为基础", "国际安全为依托"],
+        analysis: "<p><strong>【正确答案】ABCD 全选</strong></p><p><strong>【核心框架速记】总体国家安全观：</strong></p><p>以人民安全为宗旨，以政治安全为根本，以经济安全为基础，以军事科技文化社会安全为保障，以促进国际安全为依托。五位一体联动，ABCD全选。</p>"
+      },
+      {
+        id: "XSX_09",
+        subject: "xinsixiang",
+        subjectName: "毛中特 · 习近平新思想",
+        type: "multiple",
+        point: "执政党建设 · 历史周期率两个答案",
+        source: "二十大重要论述与专题辨析",
+        stem: "勇于自我革命是党跳出历史周期率的第二个答案。关于跳出历史周期率的“两个答案”，表述正确的有：",
+        options: [
+          { key: "A", text: "毛泽东在延安窑洞里给出的第一个答案是“让人民来监督政府”" },
+          { key: "B", text: "党在百年奋斗特别是新时代实践中给出的第二个答案是“自我革命”" },
+          { key: "C", text: "第一个答案强调外部人民监督，第二个答案强调内部刀刃向内，二者相辅相成" },
+          { key: "D", text: "第二个答案的提出表明外部人民监督已不再重要，完全依靠党内自我约束" }
+        ],
+        answer: ["A", "B", "C"],
+        keywords: ["第一个答案：人民监督", "第二个答案：自我革命", "内外互促相辅相成", "D项错误在否定人民监督"],
+        analysis: "<p><strong>【正确答案】ABC</strong></p><p><strong>【高频辨析】</strong>人民监督和自我革命是相辅相成、有机统一的：一个靠人民监督，由外而内；一个靠自我革命，刀刃向内。<strong>二者相辅相成，展现了党对执政规律的深刻把握</strong>。D项否定人民监督，属于绝对化错误选项。</p>"
+      },
+      {
+        id: "XSX_10",
+        subject: "xinsixiang",
+        subjectName: "毛中特 · 习近平新思想",
+        type: "multiple",
+        point: "新发展理念 · 五大维度定位辨析",
+        source: "冲刺全真模拟卷多选第22题",
+        stem: "新发展理念是指引新时代我国经济高质量发展的行动指南。关于五大理念的定位，表述正确的有：",
+        options: [
+          { key: "A", text: "创新是引领发展的第一动力" },
+          { key: "B", text: "协调是持续健康发展的内在要求" },
+          { key: "C", text: "绿色是永续发展的必要条件" },
+          { key: "D", text: "共享是中国特色社会主义的本质要求" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        keywords: ["创新第一动力", "协调内在要求", "绿色必要条件", "开放必由之路", "共享本质要求"],
+        analysis: "<p><strong>【正确答案】ABCD 全选</strong></p><p><strong>【新发展理念必背五重奏】</strong></p><p>① 创新是引领发展的第一动力；② 协调是持续健康发展的内在要求；③ 绿色是永续发展的必要条件；④ 开放是国家繁荣发展的必由之路；⑤ 共享是中国特色社会主义的本质要求。ABCD完全对应，全选。</p>"
+      },
+      {
+        id: "XSX_11",
+        subject: "xinsixiang",
+        subjectName: "毛中特 · 习近平新思想",
+        type: "multiple",
+        point: "全过程人民民主 · 本质特征",
+        source: "真题核心考点专题",
+        stem: "全过程人民民主是社会主义民主政治的本质属性。关于全过程人民民主，下列表述正确的有：",
+        options: [
+          { key: "A", text: "是最广泛、最真实、最管用的社会主义民主" },
+          { key: "B", text: "实现了过程民主和成果民主、程序民主和实质民主的有机统一" },
+          { key: "C", text: "实现了直接民主和间接民主、人民民主和国家意志的有机统一" },
+          { key: "D", text: "彻底排除了代议制民主的一切形式，只实行全民直接表决" }
+        ],
+        answer: ["A", "B", "C"],
+        keywords: ["最广泛最真实最管用", "全链条全方位全覆盖", "四个有机统一", "D选项违背常识人民代表大会即代议制"],
+        analysis: "<p><strong>【正确答案】ABC</strong></p><p><strong>【考点解析】</strong>我国根本政治制度人民代表大会制度正是间接代议民主与广泛协商直接民主的有机结合。D项“排除了代议制”违背我国宪法制度常识。全过程人民民主是最广泛、最真实、最管用的民主，实现了四个维度的统一。故选ABC。</p>"
+      },
+      {
+        id: "XSX_12",
+        subject: "xinsixiang",
+        subjectName: "毛中特 · 习近平新思想",
+        type: "multiple",
+        point: "全面深化改革 · 二十届三中全会原则",
+        source: "二十届三中全会《决定》最新热点",
+        stem: "党的二十届三中全会通过《决定》，总结和运用改革开放以来特别是新时代全面深化改革的宝贵经验，提出进一步全面深化改革必须贯彻的重大原则包括：",
+        options: [
+          { key: "A", text: "坚持党的全面领导、坚持以人民为中心" },
+          { key: "B", text: "坚持守正创新" },
+          { key: "C", text: "坚持以制度建设为主线、坚持全面依法治国" },
+          { key: "D", text: "坚持系统观念" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        keywords: ["六项重大原则", "党的全面领导", "以人民为中心", "守正创新", "以制度建设为主线", "全面依法治国", "系统观念"],
+        analysis: "<p><strong>【正确答案】ABCD 全选</strong></p><p><strong>【二十届三中全会核心提分考点】进一步深化改革“六项原则”：</strong></p><p>坚持党的全面领导；坚持以人民为中心；坚持守正创新；坚持以制度建设为主线；坚持全面依法治国；坚持系统观念。ABCD全部覆盖，全选。</p>"
+      },
+
+      // === SUBJECT 3: 史纲 (10 题) ===
+      {
+        id: "SG_01",
+        subject: "shigang",
+        subjectName: "中国近现代史纲要",
+        type: "single",
+        point: "近代风云 · 睁眼看世界第一人",
+        source: "冲刺全真模拟卷单选第12题",
+        stem: "鸦片战争后，中国民族意识开始觉醒。近代中国睁眼看世界的第一人是：",
+        options: [
+          { key: "A", text: "魏源" },
+          { key: "B", text: "林则徐" },
+          { key: "C", text: "严复" },
+          { key: "D", text: "孙中山" }
+        ],
+        answer: "B",
+        keywords: ["林则徐：睁眼看世界第一人", "魏源：师夷长技以制夷", "严复：救亡决论/天演论", "孙中山：振兴中华"],
+        analysis: "<p><strong>【正确答案】B</strong></p><p><strong>【史纲经典辨析】</strong></p><p>① <strong>林则徐</strong>——近代中国<strong>睁眼看世界的第一人</strong>，组织编译《四洲志》；</p><p>② <strong>魏源</strong>——在《四洲志》基础上编纂《海国图志》，首倡<strong>“师夷长技以制夷”</strong>；</p><p>③ 严复——翻译《天演论》，喊出“救亡”口号；④ 孙中山——首倡“振兴中华”。</p>"
+      },
+      {
+        id: "SG_02",
+        subject: "shigang",
+        subjectName: "中国近现代史纲要",
+        type: "single",
+        point: "辛亥革命 · 第一部资产阶级宪法性质法典",
+        source: "冲刺全真模拟卷单选第13题",
+        stem: "1912年3月，孙中山代表临时参议院颁布的中国历史上第一部具有资产阶级共和国宪法性质的法典是：",
+        options: [
+          { key: "A", text: "《钦定宪法大纲》" },
+          { key: "B", text: "《中华民国临时约法》" },
+          { key: "C", text: "《中华民国约法》" },
+          { key: "D", text: "《中国人民政治协商会议共同纲领》" }
+        ],
+        answer: "B",
+        keywords: ["中华民国临时约法", "主权在民", "三权分立", "责任内阁制", "第一部资产阶级宪法性质法典"],
+        analysis: "<p><strong>【正确答案】B</strong></p><p><strong>【考点解析】</strong>《中华民国临时约法》规定主权在民、三权分立、责任内阁制，是中国历史上<strong>第一部具有资产阶级共和国宪法性质的法典</strong>。A是清末预备立宪产物；C是袁世凯撕毁约法制定的独裁工具；D具有新中国临时宪法性质。</p>"
+      },
+      {
+        id: "SG_03",
+        subject: "shigang",
+        subjectName: "中国近现代史纲要",
+        type: "single",
+        point: "长征与转折 · 遵义会议历史地位",
+        source: "冲刺全真模拟卷单选第14题",
+        stem: "标志着中国共产党在政治上开始走向成熟、在极其危急关头挽救了党和红军的伟大历史转折会议是：",
+        options: [
+          { key: "A", text: "八七会议" },
+          { key: "B", text: "古田会议" },
+          { key: "C", text: "遵义会议" },
+          { key: "D", text: "瓦窑堡会议" }
+        ],
+        answer: "C",
+        keywords: ["遵义会议1935年", "政治上走向成熟标志", "军事和组织问题", "挽救了党挽救了红军"],
+        analysis: "<p><strong>【正确答案】C</strong></p><p><strong>【考点解析】</strong>1935年召开的<strong>遵义会议</strong>集中解决了当时具有决定意义的军事问题和组织问题，确立了毛泽东在红军和党中央的领导地位，<strong>标志着中国共产党在政治上走向成熟</strong>。A是纠正陈独秀右倾投降主义；B确立思想建党政治建军；D提出抗日民族统一战线新政策。</p>"
+      },
+      {
+        id: "SG_04",
+        subject: "shigang",
+        subjectName: "中国近现代史纲要",
+        type: "single",
+        point: "抗日战争 · 毛泽东思想成熟标志",
+        source: "史纲核心文献考查专题",
+        stem: "抗日战争时期，毛泽东系统阐明了新民主主义革命的政治、经济和文化纲领，标志着毛泽东思想得到多方面展开而达到成熟的著作是：",
+        options: [
+          { key: "A", text: "《星星之火，可以燎原》" },
+          { key: "B", text: "《新民主主义论》" },
+          { key: "C", text: "《反对本本主义》" },
+          { key: "D", text: "《论人民民主专政》" }
+        ],
+        answer: "B",
+        keywords: ["新民主主义论", "毛泽东思想达到成熟标志", "政治经济文化纲领"],
+        analysis: "<p><strong>【正确答案】B</strong></p><p><strong>【考点解析】经典著作阶段对应：</strong></p><p>① 形成标志（土地革命时期）——《星星之火，可以燎原》《反对本本主义》（提出农村包围城市理论与实事求是思想）；</p><p>② <strong>成熟标志（抗战时期）</strong>——<strong>《新民主主义论》</strong>；</p><p>③ 继续发展（解放战争及建国后）——《论人民民主专政》《论十大关系》。</p>"
+      },
+      {
+        id: "SG_05",
+        subject: "shigang",
+        subjectName: "中国近现代史纲要",
+        type: "single",
+        point: "解放战争 · 中共七届二中全会",
+        source: "史纲核心会议专题",
+        stem: "1949年春在西柏坡召开，决定全党工作重心由乡村转移到城市，并告诫全党务必保持谦虚谨慎、艰苦奋斗的会议是：",
+        options: [
+          { key: "A", text: "洛川会议" },
+          { key: "B", text: "中共七大" },
+          { key: "C", text: "中共七届二中全会" },
+          { key: "D", text: "中共八大" }
+        ],
+        answer: "C",
+        keywords: ["中共七届二中全会", "西柏坡", "工作重心由乡村转入城市", "两个务必"],
+        analysis: "<p><strong>【正确答案】C</strong></p><p><strong>【考点解析】</strong>中共七届二中全会明确指出党的工作重心由乡村转移到城市；规定了革命胜利后在政治、经济、外交方面的基本政策；提出了“两个务必”的思想（谦虚谨慎、艰苦奋斗）。</p>"
+      },
+      {
+        id: "SG_06",
+        subject: "shigang",
+        subjectName: "中国近现代史纲要",
+        type: "multiple",
+        point: "辛亥革命 · 历史功绩与历史局限",
+        source: "冲刺全真模拟卷多选第25题",
+        stem: "辛亥革命是一次比较完全意义上的反帝反封建资产阶级民主革命。下列关于辛亥革命的评价，正确的有：",
+        options: [
+          { key: "A", text: "结束了统治中国两千多年的封建君主专制制度" },
+          { key: "B", text: "建立了中国历史上第一个资产阶级共和政府" },
+          { key: "C", text: "推动了思想解放，使民主共和观念深入人心" },
+          { key: "D", text: "彻底改变了旧中国半殖民地半封建的社会性质" }
+        ],
+        answer: ["A", "B", "C"],
+        keywords: ["结束君主专制", "建立共和政府", "民主共和深入人心", "D项错误未改变半殖民地半封建性质"],
+        analysis: "<p><strong>【正确答案】ABC</strong></p><p><strong>【核心陷阱辨析】</strong>辛亥革命虽然推翻了清王朝统治，建立了中华民国，但<strong>并未改变旧中国半殖民地半封建的社会性质，没有完成反帝反封建的历史任务</strong>。D项将革命成果绝对化，是经典错误选项。ABC均为其历史功绩。</p>"
+      },
+      {
+        id: "SG_07",
+        subject: "shigang",
+        subjectName: "中国近现代史纲要",
+        type: "multiple",
+        point: "土地革命 · 三大奠基性会议与建军原则",
+        source: "史纲第五章考点综合",
+        stem: "1927年大革命失败后，中国共产党人在严酷斗争中探索中国革命新道路。下列历史事件及其意义对应正确的有：",
+        options: [
+          { key: "A", text: "八七会议确定了土地革命和武装反抗国民党反动统治的总方针，毛泽东提出“政权是由枪杆子中取得的”" },
+          { key: "B", text: "三湾改编确立了“党指挥枪”和“支部建在连上”原则，奠定了建设新型人民军队的基础" },
+          { key: "C", text: "古田会议确立了思想建党、政治建军的原则" },
+          { key: "D", text: "遵义会议系统解决了全党的政治路线和思想路线问题" }
+        ],
+        answer: ["A", "B", "C"],
+        keywords: ["八七会议枪杆子出政权", "三湾改编支部建在连上", "古田会议思想建党政治建军", "D项遵义会议解决军事和组织问题"],
+        analysis: "<p><strong>【正确答案】ABC</strong></p><p><strong>【高频易错辨析】</strong>遵义会议在长征紧急关头，<strong>集中解决了当时最紧迫的军事问题和组织问题</strong>；全党政治路线解决于瓦窑堡会议，思想路线解决于延安整风运动与中共七大。D项混淆了会议内容，ABC全正确。</p>"
+      },
+      {
+        id: "SG_08",
+        subject: "shigang",
+        subjectName: "中国近现代史纲要",
+        type: "multiple",
+        point: "抗日战争 · 《论持久战》三大阶段",
+        source: "冲刺全真模拟卷多选第26题",
+        stem: "毛泽东在1938年发表《论持久战》，系统驳斥了“亡国论”和“速胜论”。科学预见的抗日战争经历的三个发展阶段包括：",
+        options: [
+          { key: "A", text: "战略防御阶段" },
+          { key: "B", text: "战略相持阶段" },
+          { key: "C", text: "战略反攻阶段" },
+          { key: "D", text: "战略决战阶段" }
+        ],
+        answer: ["A", "B", "C"],
+        keywords: ["战略防御", "战略相持（最关键阶段）", "战略反攻", "无战略决战阶段"],
+        analysis: "<p><strong>【正确答案】ABC</strong></p><p><strong>【考点解析】</strong>《论持久战》明确预见抗战将经历战略防御、战略相持、战略反攻三个阶段。其中<strong>战略相持阶段是持久抗战转折的最关键阶段</strong>。没有“战略决战阶段”（该词汇用于解放战争三大战役）。故选ABC。</p>"
+      },
+      {
+        id: "SG_09",
+        subject: "shigang",
+        subjectName: "中国近现代史纲要",
+        type: "multiple",
+        point: "延安整风 · 核心任务与三项内容",
+        source: "冲刺全真模拟卷多选第27题",
+        stem: "1941年开始的延安整风运动是中国共产党历史上一次深刻的马克思主义思想教育运动。其主要整风内容包括：",
+        options: [
+          { key: "A", text: "反对主观主义以整顿学风" },
+          { key: "B", text: "反对宗派主义以整顿党风" },
+          { key: "C", text: "反对党八股以整顿文风" },
+          { key: "D", text: "反对官僚主义以整顿政风" }
+        ],
+        answer: ["A", "B", "C"],
+        keywords: ["整顿学风：反主观主义（最主要任务）", "整顿党风：反宗派主义", "整顿文风：反党八股"],
+        analysis: "<p><strong>【正确答案】ABC</strong></p><p><strong>【考点解析】延安整风三项内容：</strong></p><p>反对主观主义以整顿学风、反对宗派主义以整顿党风、反对党八股以整顿文风。其中<strong>反对主观主义是整风运动的最主要任务</strong>，主观主义的实质是理论脱离实际，其表现为教条主义和经验主义（教条主义危害最大）。</p>"
+      },
+      {
+        id: "SG_10",
+        subject: "shigang",
+        subjectName: "中国近现代史纲要",
+        type: "multiple",
+        point: "抗战统一战线 · 策略总方针与原则",
+        source: "史纲第六章统战策略专题",
+        stem: "在抗日民族统一战线中，中国共产党坚持独立自主原则，实行的策略总方针包括：",
+        options: [
+          { key: "A", text: "发展进步势力" },
+          { key: "B", text: "争取中间势力" },
+          { key: "C", text: "孤立顽固势力" },
+          { key: "D", text: "既联合又斗争，以斗争求团结" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        keywords: ["发展进步势力", "争取中间势力", "孤立顽固势力", "独立自主原则", "以斗争求团结"],
+        analysis: "<p><strong>【正确答案】ABCD 全选</strong></p><p><strong>【考点解析】</strong>中国共产党在抗日民族统一战线中的策略总方针是：<strong>“发展进步势力、争取中间势力、孤立顽固势力”</strong>；原则是坚持独立自主，在同顽固派斗争中坚持有理、有利、有节，做到既联合又斗争、以斗争求团结。全选。</p>"
+      },
+
+      // === SUBJECT 4: 思法 (10 题) ===
+      {
+        id: "SF_01",
+        subject: "sifa",
+        subjectName: "思想道德与法治",
+        type: "single",
+        point: "人生观 · 衡量人生价值的根本尺度",
+        source: "冲刺全真模拟卷单选第15题",
+        stem: "科学评价人生价值的方法在于坚持能力大小与贡献尽力相统一。衡量一个人人生价值大小的根本尺度是：",
+        options: [
+          { key: "A", text: "个人拥有物质财富与社会名望的高低" },
+          { key: "B", text: "个人在社会生活中的政治地位和权利" },
+          { key: "C", text: "劳动以及对社会的贡献" },
+          { key: "D", text: "个人自我价值是否得到充分且完全的满足" }
+        ],
+        answer: "C",
+        keywords: ["根本尺度：劳动及社会贡献", "人生的真正价值在于奉献", "自我价值与社会价值"],
+        analysis: "<p><strong>【正确答案】C</strong></p><p><strong>【考点解析】</strong>人生价值包括自我价值与社会价值两个方面。<strong>人生的真正价值在于奉献</strong>，衡量一个人人生价值大小的根本尺度是看他<strong>通过劳动对社会和人民所作的实际贡献</strong>。A、B、D均背离了马克思主义价值观立场。</p>"
+      },
+      {
+        id: "SF_02",
+        subject: "sifa",
+        subjectName: "思想道德与法治",
+        type: "single",
+        point: "理想信念 · 个人理想与社会理想",
+        source: "思法第二章核心考点",
+        stem: "青年人在确定自己的人生理想时，应当正确处理个人理想与社会理想的关系。下列认识正确的是：",
+        options: [
+          { key: "A", text: "个人理想决定并指引着社会理想的前进方向" },
+          { key: "B", text: "社会理想指引和规定个人理想，个人理想从属于社会理想" },
+          { key: "C", text: "社会理想只是所有个体纯粹私人理想的机械累加" },
+          { key: "D", text: "当个人理想与社会理想发生冲突时，应优先满足个人利益追求" }
+        ],
+        answer: "B",
+        keywords: ["社会理想指引个人理想", "个人理想从属于社会理想", "冲突时服从社会理想"],
+        analysis: "<p><strong>【正确答案】B</strong></p><p><strong>【考点解析】辩证关系要点：</strong></p><p>① 社会理想指引和规定着个人理想，个人理想从属于社会理想；</p><p>② 个人理想是社会理想的有机组成部分；</p><p>③ 当二者发生冲突时，个人理想应当服从于社会理想。B项表述准确无误。</p>"
+      },
+      {
+        id: "SF_03",
+        subject: "sifa",
+        subjectName: "思想道德与法治",
+        type: "single",
+        point: "道德建设 · 社会主义道德建设核心",
+        source: "冲刺全真模拟卷多选题变式考查",
+        stem: "社会主义道德建设体现着社会主义性质和历史发展方向。我国社会主义道德建设的核心是：",
+        options: [
+          { key: "A", text: "为人民服务" },
+          { key: "B", text: "集体主义" },
+          { key: "C", text: "诚实守信" },
+          { key: "D", text: "爱国主义" }
+        ],
+        answer: "A",
+        keywords: ["核心：为人民服务", "原则：集体主义", "重点：诚实守信"],
+        analysis: "<p><strong>【正确答案】A</strong></p><p><strong>【必背口诀】社会主义道德建设结构：</strong></p><p>① <strong>核心</strong>——<strong>为人民服务</strong>；</p><p>② <strong>原则</strong>——<strong>集体主义</strong>；</p><p>③ <strong>重点</strong>——诚实守信；</p><p>④ 道德基础——社会公德、职业道德、家庭美德、个人品德。</p>"
+      },
+      {
+        id: "SF_04",
+        subject: "sifa",
+        subjectName: "思想道德与法治",
+        type: "single",
+        point: "习近平法治思想 · 首要任务定位",
+        source: "思法第六章“十一个坚持”",
+        stem: "习近平法治思想是全面依法治国的根本遵循。在“十一个坚持”中，被确立为全面依法治国“首要任务”的是：",
+        options: [
+          { key: "A", text: "坚持党对全面依法治国的领导" },
+          { key: "B", text: "坚持以人民为中心" },
+          { key: "C", text: "坚持依宪治国、依宪执政" },
+          { key: "D", text: "坚持建设中国特色社会主义法治体系" }
+        ],
+        answer: "C",
+        keywords: ["首要任务：依宪治国依宪执政", "根本保证：党的领导", "本质要求：以人民为中心", "总抓手：法治体系"],
+        analysis: "<p><strong>【正确答案】C</strong></p><p><strong>【习近平法治思想“十一个坚持”核心定位】：</strong></p><p>① 坚持党对全面依法治国的领导——<strong>根本保证</strong>；</p><p>② 坚持以人民为中心——<strong>本质要求</strong>；</p><p>③ 坚持依宪治国、依宪执政——<strong>首要任务</strong>（选C）；</p><p>④ 坚持建设中国特色社会主义法治体系——<strong>总抓手</strong>。</p>"
+      },
+      {
+        id: "SF_05",
+        subject: "sifa",
+        subjectName: "思想道德与法治",
+        type: "multiple",
+        point: "人生观 · 自我价值与社会价值辨证关系",
+        source: "冲刺全真模拟卷多选第29题",
+        stem: "人生价值内在地包含着人生的自我价值和社会价值两个方面。关于二者的辩证关系，下列表述正确的有：",
+        options: [
+          { key: "A", text: "人生的自我价值是个体生存和发展的必要条件" },
+          { key: "B", text: "人生的社会价值是社会存在和发展的必然要求" },
+          { key: "C", text: "一个人的自我价值是社会价值实现的根本保障" },
+          { key: "D", text: "一个人社会价值的实现往往是其自我价值实现的基础" }
+        ],
+        answer: ["A", "B", "D"],
+        keywords: ["自我价值是前提", "社会价值是保障", "社会价值是自我价值的基础", "C项因果颠倒"],
+        analysis: "<p><strong>【正确答案】ABD</strong></p><p><strong>【考点解析】</strong>人生的自我价值是个体生存和发展的前提条件；人生的社会价值是社会存在和发展的必然要求。<strong>人生的社会价值是自我价值实现的基础和保障</strong>。C项颠倒了关系，错把自我价值说成保障。故选ABD。</p>"
+      },
+      {
+        id: "SF_06",
+        subject: "sifa",
+        subjectName: "思想道德与法治",
+        type: "multiple",
+        point: "核心价值观 · 三大显著特征",
+        source: "思法第四章道义力量专题",
+        stem: "社会主义核心价值观凝结着全体人民共同的价值追求，展现出强大的道义力量。其显著特征包括：",
+        options: [
+          { key: "A", text: "先进性：反映人类社会发展进步的价值理念" },
+          { key: "B", text: "人民性：彰显人民至上的崇高价值立场" },
+          { key: "C", text: "真实性：因真实而强大，是全体人民认同并践行的真理" },
+          { key: "D", text: "超验性：脱离社会历史实践和现实阶级关系的抽象教条" }
+        ],
+        answer: ["A", "B", "C"],
+        keywords: ["先进性", "人民性", "真实性", "D项错在违背唯物史观，无抽象超越真理"],
+        analysis: "<p><strong>【正确答案】ABC</strong></p><p><strong>【考点解析】</strong>社会主义核心价值观的显著特征是<strong>先进性、人民性、真实性</strong>。马克思主义认为一切价值观都植根于具体的物质生活条件与社会实践，不存在脱离社会历史的超验绝对真理。D项是资产阶级普世价值观的唯心主义虚构。故选ABC。</p>"
+      },
+      {
+        id: "SF_07",
+        subject: "sifa",
+        subjectName: "思想道德与法治",
+        type: "multiple",
+        point: "法治思维 · 五大基本内容",
+        source: "冲刺全真模拟卷多选第31题",
+        stem: "法治思维是运用法律原则、规则思考和处理问题的思维方式。法治思维的基本内容包括：",
+        options: [
+          { key: "A", text: "法律至上" },
+          { key: "B", text: "权力制约" },
+          { key: "C", text: "公平正义" },
+          { key: "D", text: "权利保障与正当程序" }
+        ],
+        answer: ["A", "B", "C", "D"],
+        keywords: ["法律至上", "权力制约", "公平正义", "权利保障", "正当程序"],
+        analysis: "<p><strong>【正确答案】ABCD 全选</strong></p><p><strong>【法治思维五大支柱】：</strong></p><p>① 法律至上；② 权力制约；③ 公平正义；④ 权利保障；⑤ 正当程序。ABCD四项全部符合教材标准定义，全选。</p>"
+      },
+      {
+        id: "SF_08",
+        subject: "sifa",
+        subjectName: "思想道德与法治",
+        type: "multiple",
+        point: "法律权利与义务 · 辩证统一关系",
+        source: "思法第六章权利义务专题",
+        stem: "法律权利与法律义务是法治理论的核心范畴。关于二者的辩证关系，表述正确的有：",
+        options: [
+          { key: "A", text: "法律权利和法律义务相互依存，不可分割" },
+          { key: "B", text: "法律权利和法律义务是目的与手段的关系" },
+          { key: "C", text: "法律权利和法律义务还表现为复合性的关系（如劳动权和受教育权既是权利又是义务）" },
+          { key: "D", text: "享有权利可以超越法定边界，无需承担相应法定救济义务" }
+        ],
+        answer: ["A", "B", "C"],
+        keywords: ["相互依存不可分割", "目的与手段互促", "复合性（劳动与受教育既是权利又是义务）", "D项错误权利不得滥用"],
+        analysis: "<p><strong>【正确答案】ABC</strong></p><p><strong>【考点解析】</strong>权利与义务相辅相成：① 相互依存；② 目的与手段；③ 复合性（宪法规定公民有劳动的权利和义务，有受教育的权利和义务）。任何权利行使都必须在法定限度内，不能损害国家集体利益和他人合法权利。D错误，选ABC。</p>"
+      },
+      {
+        id: "SF_09",
+        subject: "sifa",
+        subjectName: "思想道德与法治",
+        type: "multiple",
+        point: "法治与德治 · 结合与互促",
+        source: "思法第六章德法兼修专题",
+        stem: "建设社会主义法治国家，必须坚持依法治国和以德治国相结合。下列表述准确反映二者关系的有：",
+        options: [
+          { key: "A", text: "法安天下，德润人心" },
+          { key: "B", text: "法律是底线的道德，道德是内心的法律" },
+          { key: "C", text: "法治和德治相辅相成、相互促进、不可偏废" },
+          { key: "D", text: "法治的发展最终将完全取代道德的调节功能" }
+        ],
+        answer: ["A", "B", "C"],
+        keywords: ["法安天下德润人心", "法律是底线道德，道德是内心法律", "相辅相成不可偏废", "D项企图取代违背唯物史观"],
+        analysis: "<p><strong>【正确答案】ABC</strong></p><p><strong>【考点解析】</strong>习近平总书记强调“法安天下，德润人心”。法治重在规范外在行为，德治重在滋润内在心灵。法治和德治相辅相成，绝不能相互替代。D项企图以法治消灭道德，完全错误。选ABC。</p>"
+      },
+      {
+        id: "SF_10",
+        subject: "sifa",
+        subjectName: "思想道德与法治",
+        type: "multiple",
+        point: "理想信念 · 青年奋斗与实践知行",
+        source: "思法第一章青年使命专题",
+        stem: "新时代青年将个人奋斗融入实现中华民族伟大复兴的中国梦，应当：",
+        options: [
+          { key: "A", text: "扣好人生第一粒扣子，树立坚定的马克思主义信仰" },
+          { key: "B", text: "把艰苦奋斗作为实现崇高理想的根本途径" },
+          { key: "C", text: "在知行合一中经受风雨磨砺，练就过硬本领" },
+          { key: "D", text: "追求崇高理想就必须脱离平凡岗位，只参与国家重特大工程" }
+        ],
+        answer: ["A", "B", "C"],
+        keywords: ["扣好人生第一粒扣子", "艰苦奋斗是根本途径", "知行合一", "平凡岗位铸就非凡业绩"],
+        analysis: "<p><strong>【正确答案】ABC</strong></p><p><strong>【考点解析】</strong>实现理想的根本途径是<strong>艰苦奋斗</strong>。伟大出于平凡，把崇高理想同脚踏实地做好本职工作结合起来，在任何平凡岗位上都能奉献力量。D项“必须脱离平凡岗位”思想错误。故选ABC。</p>"
+      }
+    ];
+
+    // -------------------------------------------------------------
+    // APPLICATION STATE MANAGEMENT
+    // -------------------------------------------------------------
+    let state = {
+      mode: 'subject',              // 'subject' or 'comprehensive'
+      selectedSubject: 'all',       // 'all', 'mayuan', 'xinsixiang', 'shigang', 'sifa'
+      round: 1,                     // Round Elimination round number
+      currentIndex: 0,              // Current index within current round pool
+      answers: {},                  // qId -> { selected: 'A'|['A','B'], isCorrect: bool, isSubmitted: bool }
+      guesses: {},                  // qId -> true/false
+      eliminated: {},               // qId -> true (completely mastered & eliminated)
+      favorites: {},                // qId -> true
+      theme: 'light',
+      autoNext: true,
+      currentMultiSelected: []      // temporary selection for multi-choice
+    };
+
+    // Current active question pool for this round
+    let currentRoundPool = [];
+
+    // -------------------------------------------------------------
+    // INITIALIZATION & SHIM STORAGE SYNC
+    // -------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', async () => {
+      // 1. Try restore state from Notebook shim API
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.mode) state.mode = saved.mode;
+            if (saved.selectedSubject) state.selectedSubject = saved.selectedSubject;
+            if (saved.round) state.round = saved.round;
+            if (saved.answers) state.answers = saved.answers;
+            if (saved.guesses) state.guesses = saved.guesses;
+            if (saved.eliminated) state.eliminated = saved.eliminated;
+            if (saved.favorites) state.favorites = saved.favorites;
+            if (saved.theme) state.theme = saved.theme;
+            if (typeof saved.autoNext === 'boolean') state.autoNext = saved.autoNext;
+          }
+        }
+      } catch (err) {
+        // Fallback gracefully
+      }
+
+      // Apply theme
+      applyTheme(state.theme);
+
+      // Setup UI controls
+      const autoNextCheck = document.getElementById('check-auto-next');
+      if (autoNextCheck) autoNextCheck.checked = state.autoNext;
+
+      // Calculate initial pool & render
+      updateQuestionPool();
+      renderCurrentQuestion();
+      updateDashboardStats();
+
+      // Keyboard listener
+      window.addEventListener('keydown', handleKeyboardShortcuts);
+
+      // Lucide icon helper
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            mode: state.mode,
+            selectedSubject: state.selectedSubject,
+            round: state.round,
+            answers: state.answers,
+            guesses: state.guesses,
+            eliminated: state.eliminated,
+            favorites: state.favorites,
+            theme: state.theme,
+            autoNext: state.autoNext
+          });
+        }
+      } catch (e) {
+        // Hermetic fallback
+      }
+    }
+
+    // -------------------------------------------------------------
+    // POOL CALCULATION & ROUND ELIMINATION
+    // -------------------------------------------------------------
+    function updateQuestionPool() {
+      let pool = QUESTIONS;
+
+      // If in subject mode and specific subject selected
+      if (state.mode === 'subject' && state.selectedSubject !== 'all') {
+        pool = pool.filter(q => q.subject === state.selectedSubject);
+      }
+
+      // Elimination filtering:
+      // If round >= 2, only keep questions that were NOT eliminated in previous rounds
+      if (state.round > 1) {
+        currentRoundPool = pool.filter(q => !state.eliminated[q.id]);
+      } else {
+        currentRoundPool = pool;
+      }
+
+      // Bounds protection
+      if (state.currentIndex >= currentRoundPool.length) {
+        state.currentIndex = Math.max(0, currentRoundPool.length - 1);
+      }
+    }
+
+    // -------------------------------------------------------------
+    // QUESTION RENDERING & OPTION INTERACTION
+    // -------------------------------------------------------------
+    function renderCurrentQuestion() {
+      const arena = document.getElementById('question-arena');
+      const roundHero = document.getElementById('round-complete-hero');
+
+      // Check if current pool is empty or round cleared
+      if (currentRoundPool.length === 0) {
+        showRoundClearHero();
+        return;
+      }
+
+      if (roundHero) roundHero.style.display = 'none';
+      if (arena) arena.style.display = 'flex';
+
+      const q = currentRoundPool[state.currentIndex];
+      if (!q) return;
+
+      // Update Top Question Meta
+      const typeBadge = document.getElementById('q-type-badge');
+      if (typeBadge) {
+        if (q.type === 'single') {
+          typeBadge.textContent = '单项选择题 1分 (点击即判)';
+          typeBadge.className = 'type-badge type-single';
+        } else {
+          typeBadge.textContent = '多项选择题 2分 (错选/漏选不给分)';
+          typeBadge.className = 'type-badge type-multi';
+        }
+      }
+
+      const subBadge = document.getElementById('q-subject-badge');
+      if (subBadge) subBadge.textContent = q.subjectName;
+
+      const pointBadge = document.getElementById('q-point-badge');
+      if (pointBadge) pointBadge.textContent = q.point;
+
+      const sourceTag = document.getElementById('q-source-tag');
+      if (sourceTag) sourceTag.textContent = q.source || '精编核心考点';
+
+      const numCur = document.getElementById('q-num-cur');
+      const numTotal = document.getElementById('q-num-total');
+      if (numCur) numCur.textContent = state.currentIndex + 1;
+      if (numTotal) numTotal.textContent = currentRoundPool.length;
+
+      // Question Stem
+      const stemEl = document.getElementById('q-stem');
+      if (stemEl) stemEl.textContent = `${state.currentIndex + 1}. ${q.stem}`;
+
+      // Reset temporary multi-selection to recorded or empty
+      const answerRecord = state.answers[q.id];
+      const isAnswered = answerRecord && answerRecord.isSubmitted;
+
+      if (q.type === 'multiple') {
+        state.currentMultiSelected = (answerRecord && Array.isArray(answerRecord.selected)) 
+          ? [...answerRecord.selected] 
+          : [];
+      }
+
+      // Render Options
+      const optionsStack = document.getElementById('options-stack');
+      if (optionsStack) {
+        optionsStack.innerHTML = '';
+
+        q.options.forEach(opt => {
+          const optDiv = document.createElement('div');
+          optDiv.className = 'option-item';
+          optDiv.id = `opt-${opt.key}`;
+          optDiv.setAttribute('role', q.type === 'single' ? 'radio' : 'checkbox');
+          optDiv.setAttribute('tabindex', '0');
+
+          // Selection highlight
+          if (q.type === 'single') {
+            if (answerRecord && answerRecord.selected === opt.key) {
+              optDiv.classList.add('selected');
+            }
+          } else {
+            if (state.currentMultiSelected.includes(opt.key)) {
+              optDiv.classList.add('selected');
+            }
+          }
+
+          // If already submitted, apply feedback classes
+          if (isAnswered) {
+            optDiv.classList.add('locked');
+            if (q.type === 'single') {
+              if (opt.key === q.answer) {
+                optDiv.classList.add('is-correct');
+              } else if (answerRecord.selected === opt.key) {
+                optDiv.classList.add('is-wrong');
+              }
+            } else {
+              // Multiple choice feedback
+              const isCorrectOpt = q.answer.includes(opt.key);
+              const isUserPicked = answerRecord.selected.includes(opt.key);
+
+              if (isCorrectOpt && isUserPicked) {
+                optDiv.classList.add('is-correct');
+              } else if (!isCorrectOpt && isUserPicked) {
+                optDiv.classList.add('is-wrong');
+              } else if (isCorrectOpt && !isUserPicked) {
+                optDiv.classList.add('is-missed');
+              }
+            }
+          }
+
+          // Inner content
+          optDiv.innerHTML = `
+            <div class="option-key">${opt.key}</div>
+            <div class="option-text">${opt.text}</div>
+            <div class="option-status-icon">
+              ${renderOptionStatusIcon(q, opt.key, isAnswered, answerRecord)}
+            </div>
+          `;
+
+          // Click handler
+          optDiv.onclick = () => handleOptionClick(opt.key);
+          optionsStack.appendChild(optDiv);
+        });
+      }
+
+      // Update "Guess" Button State
+      updateGuessButton(q.id);
+
+      // Update "Favorite" Button State
+      updateFavButton(q.id);
+
+      // Multi-choice submit button visibility
+      const btnMulti = document.getElementById('btn-submit-multi');
+      if (btnMulti) {
+        if (q.type === 'multiple' && !isAnswered) {
+          btnMulti.style.display = 'inline-flex';
+        } else {
+          btnMulti.style.display = 'none';
+        }
+      }
+
+      // Feedback Box rendering
+      const feedbackBox = document.getElementById('feedback-box');
+      if (feedbackBox) {
+        if (isAnswered) {
+          feedbackBox.style.display = 'flex';
+          renderFeedbackDetails(q, answerRecord);
+        } else {
+          feedbackBox.style.display = 'none';
+        }
+      }
+
+      // Re-trigger icon creation
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      // Update Navigation Buttons (prev / next disable states)
+      const btnPrev = document.getElementById('btn-prev');
+      if (btnPrev) {
+        btnPrev.disabled = state.currentIndex === 0;
+      }
+
+      updateDashboardStats();
+    }
+
+    function renderOptionStatusIcon(q, key, isAnswered, answerRecord) {
+      if (!isAnswered) return '';
+      if (q.type === 'single') {
+        if (key === q.answer) {
+          return '<i data-lucide="check-circle-2" style="color:var(--success);width:18px;height:18px;"></i>';
+        }
+        if (answerRecord.selected === key) {
+          return '<i data-lucide="x-circle" style="color:var(--error);width:18px;height:18px;"></i>';
+        }
+      } else {
+        const isTarget = q.answer.includes(key);
+        const isChosen = answerRecord.selected && answerRecord.selected.includes(key);
+        if (isTarget && isChosen) {
+          return '<i data-lucide="check" style="color:var(--success);width:18px;height:18px;"></i>';
+        }
+        if (!isTarget && isChosen) {
+          return '<i data-lucide="x" style="color:var(--error);width:18px;height:18px;"></i>';
+        }
+        if (isTarget && !isChosen) {
+          return '<span style="font-size:0.75rem;font-weight:700;color:var(--warning);">漏选</span>';
+        }
+      }
+      return '';
+    }
+
+    // Handle user clicking an option
+    function handleOptionClick(key) {
+      const q = currentRoundPool[state.currentIndex];
+      if (!q) return;
+
+      const record = state.answers[q.id];
+      if (record && record.isSubmitted) {
+        return; // already submitted
+      }
+
+      if (q.type === 'single') {
+        // Single choice: Pure click instant grading!
+        const isCorrect = (key === q.answer);
+        state.answers[q.id] = {
+          selected: key,
+          isCorrect: isCorrect,
+          isSubmitted: true
+        };
+
+        // If correct and NOT guessed, mark as eliminated
+        if (isCorrect && !state.guesses[q.id]) {
+          state.eliminated[q.id] = true;
+        } else {
+          delete state.eliminated[q.id];
+        }
+
+        persistState();
+        renderCurrentQuestion();
+
+        // If autoNext is on and answer is correct, delay 1.4s then advance
+        if (state.autoNext && isCorrect) {
+          setTimeout(() => {
+            // Only auto-jump if still on the same question
+            const curQ = currentRoundPool[state.currentIndex];
+            if (curQ && curQ.id === q.id) {
+              nextQuestion();
+            }
+          }, 1400);
+        }
+
+      } else {
+        // Multiple choice: Toggle selection
+        const idx = state.currentMultiSelected.indexOf(key);
+        if (idx >= 0) {
+          state.currentMultiSelected.splice(idx, 1);
+        } else {
+          state.currentMultiSelected.push(key);
+        }
+        state.currentMultiSelected.sort();
+
+        // Visually toggle option item
+        const el = document.getElementById(`opt-${key}`);
+        if (el) {
+          if (state.currentMultiSelected.includes(key)) {
+            el.classList.add('selected');
+          } else {
+            el.classList.remove('selected');
+          }
+        }
+      }
+    }
+
+    // Submit Multiple Choice Question
+    function submitMultipleChoice() {
+      const q = currentRoundPool[state.currentIndex];
+      if (!q || q.type !== 'multiple') return;
+
+      if (!state.currentMultiSelected || state.currentMultiSelected.length === 0) {
+        alert('请至少选择一个选项后再点击确认提交！');
+        return;
+      }
+
+      // Check correctness (exact array match)
+      const isCorrect = (
+        state.currentMultiSelected.length === q.answer.length &&
+        state.currentMultiSelected.every(v => q.answer.includes(v))
+      );
+
+      state.answers[q.id] = {
+        selected: [...state.currentMultiSelected],
+        isCorrect: isCorrect,
+        isSubmitted: true
+      };
+
+      if (isCorrect && !state.guesses[q.id]) {
+        state.eliminated[q.id] = true;
+      } else {
+        delete state.eliminated[q.id];
+      }
+
+      persistState();
+      renderCurrentQuestion();
+    }
+
+    // -------------------------------------------------------------
+    // "我是猜的" (GUESS) TOGGLE & ROUND ELIMINATION RULES
+    // -------------------------------------------------------------
+    function toggleGuessCurrent() {
+      const q = currentRoundPool[state.currentIndex];
+      if (!q) return;
+
+      state.guesses[q.id] = !state.guesses[q.id];
+
+      // Re-evaluate elimination status if question is already answered
+      const record = state.answers[q.id];
+      if (record && record.isSubmitted) {
+        if (record.isCorrect && !state.guesses[q.id]) {
+          state.eliminated[q.id] = true;
+        } else {
+          // If marked as guess or wrong, remove from eliminated!
+          delete state.eliminated[q.id];
+        }
+      }
+
+      persistState();
+      updateGuessButton(q.id);
+      renderCurrentQuestion();
+    }
+
+    function updateGuessButton(qId) {
+      const btn = document.getElementById('btn-guess-toggle');
+      const text = document.getElementById('btn-guess-text');
+      const isGuessed = !!state.guesses[qId];
+
+      if (btn && text) {
+        if (isGuessed) {
+          btn.classList.add('is-active');
+          text.textContent = '已标记为【猜题 / 存疑】(G)';
+        } else {
+          btn.classList.remove('is-active');
+          text.textContent = '我是猜的 / 没把握 (G)';
+        }
+      }
+    }
+
+    // Toggle Favorite
+    function toggleFavoriteCurrent() {
+      const q = currentRoundPool[state.currentIndex];
+      if (!q) return;
+
+      state.favorites[q.id] = !state.favorites[q.id];
+      persistState();
+      updateFavButton(q.id);
+    }
+
+    function updateFavButton(qId) {
+      const text = document.getElementById('text-fav');
+      const icon = document.getElementById('icon-fav');
+      const isFav = !!state.favorites[qId];
+
+      if (text) text.textContent = isFav ? '已收藏' : '收藏';
+      if (icon) {
+        if (isFav) {
+          icon.style.color = 'var(--warning)';
+          icon.setAttribute('fill', 'var(--warning)');
+        } else {
+          icon.style.color = 'currentColor';
+          icon.removeAttribute('fill');
+        }
+      }
+    }
+
+    // -------------------------------------------------------------
+    // FEEDBACK & ANALYSIS DISPLAY
+    // -------------------------------------------------------------
+    function renderFeedbackDetails(q, answerRecord) {
+      const banner = document.getElementById('verdict-banner');
+      const title = document.getElementById('verdict-title');
+      const desc = document.getElementById('verdict-desc');
+      const icon = document.getElementById('verdict-icon');
+
+      const isGuess = !!state.guesses[q.id];
+
+      if (answerRecord.isCorrect) {
+        if (isGuess) {
+          // Correct but guessed: Weak point retention!
+          if (banner) banner.className = 'verdict-banner guessed';
+          if (title) title.textContent = '⚠️ 答对但标记为【蒙猜】！盲区已锁定';
+          if (desc) desc.textContent = '科学提分：蒙对不等于真正掌握！本题将无缝归集入下一轮题库继续复练。';
+          if (icon) icon.setAttribute('data-lucide', 'help-circle');
+        } else {
+          // Truly mastered
+          if (banner) banner.className = 'verdict-banner correct';
+          if (title) title.textContent = '🎯 回答正确！本考点已真正掌握';
+          if (desc) desc.textContent = '已达到淘汰标准，本题已从后续轮次题库中成功剔除出库。';
+          if (icon) icon.setAttribute('data-lucide', 'check-circle-2');
+        }
+      } else {
+        // Wrong answer
+        if (banner) banner.className = 'verdict-banner wrong';
+        if (title) title.textContent = '❌ 回答错误！强化命题陷阱';
+        if (desc) desc.textContent = `正确答案为：【${Array.isArray(q.answer) ? q.answer.join('') : q.answer}】，已作为待歼灭错题保留。`;
+        if (icon) icon.setAttribute('data-lucide', 'x-circle');
+      }
+
+      // Keywords Pills
+      const keywordsContainer = document.getElementById('keywords-container');
+      if (keywordsContainer) {
+        keywordsContainer.innerHTML = '';
+        if (q.keywords && q.keywords.length > 0) {
+          q.keywords.forEach(kw => {
+            const pill = document.createElement('span');
+            pill.className = 'keyword-pill';
+            pill.textContent = kw;
+            keywordsContainer.appendChild(pill);
+          });
+        }
+      }
+
+      // Analysis Text
+      const analysisEl = document.getElementById('analysis-content');
+      if (analysisEl) {
+        analysisEl.innerHTML = q.analysis || '<p>暂无解析</p>';
+      }
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // Reset current question attempt
+    function retryCurrentQuestion() {
+      const q = currentRoundPool[state.currentIndex];
+      if (!q) return;
+
+      delete state.answers[q.id];
+      delete state.eliminated[q.id];
+      state.currentMultiSelected = [];
+      persistState();
+      renderCurrentQuestion();
+    }
+
+    // -------------------------------------------------------------
+    // NAVIGATION & PAGINATION
+    // -------------------------------------------------------------
+    function nextQuestion() {
+      if (state.currentIndex < currentRoundPool.length - 1) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        // Reached end of current round! Check if round is complete
+        checkRoundCompletion();
+      }
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function jumpToQuestion(index) {
+      if (index >= 0 && index < currentRoundPool.length) {
+        state.currentIndex = index;
+        renderCurrentQuestion();
+        closeModal('modal-grid');
+      }
+    }
+
+    // -------------------------------------------------------------
+    // ROUND COMPLETION & ELIMINATION ENGINE
+    // -------------------------------------------------------------
+    function checkRoundCompletion() {
+      // Count answered questions in current pool
+      const answeredCount = currentRoundPool.filter(q => state.answers[q.id] && state.answers[q.id].isSubmitted).length;
+
+      if (answeredCount === currentRoundPool.length) {
+        // ALL questions in this round have been attempted!
+        showRoundClearHero();
+      } else {
+        // Not all questions answered, jump to the first unanswered
+        const firstUnansweredIndex = currentRoundPool.findIndex(q => !state.answers[q.id] || !state.answers[q.id].isSubmitted);
+        if (firstUnansweredIndex >= 0) {
+          state.currentIndex = firstUnansweredIndex;
+          renderCurrentQuestion();
+        } else {
+          showRoundClearHero();
+        }
+      }
+    }
+
+    function showRoundClearHero() {
+      const arena = document.getElementById('question-arena');
+      const roundHero = document.getElementById('round-complete-hero');
+
+      if (arena) arena.style.display = 'none';
+      if (roundHero) roundHero.style.display = 'flex';
+
+      const poolTotal = currentRoundPool.length;
+
+      // Count stats for this pool
+      const wrongList = currentRoundPool.filter(q => {
+        const a = state.answers[q.id];
+        return a && a.isSubmitted && !a.isCorrect;
+      });
+
+      const guessedCorrectList = currentRoundPool.filter(q => {
+        const a = state.answers[q.id];
+        return a && a.isSubmitted && a.isCorrect && state.guesses[q.id];
+      });
+
+      const trulyMasteredList = currentRoundPool.filter(q => {
+        const a = state.answers[q.id];
+        return a && a.isSubmitted && a.isCorrect && !state.guesses[q.id];
+      });
+
+      const remainingToFight = wrongList.length + guessedCorrectList.length;
+
+      const titleEl = document.getElementById('clearance-hero-title');
+      const descEl = document.getElementById('clearance-hero-desc');
+      const btnNextRound = document.getElementById('btn-start-next-round');
+      const btnNextRoundLabel = document.getElementById('btn-next-round-label');
+
+      if (remainingToFight === 0 && poolTotal > 0) {
+        // 100% CLEAR!
+        if (titleEl) titleEl.textContent = `🎉 恭喜达成 ROUND ${state.round} 全科大满贯！`;
+        if (descEl) descEl.textContent = `太强了！当前题库中的全部 ${poolTotal} 道客观题核心考点已 100% 真正掌握，零错题、零蒙猜！`;
+        if (btnNextRound) {
+          btnNextRound.onclick = resetCurrentRound;
+          if (btnNextRoundLabel) btnNextRoundLabel.textContent = '重置本题库再刷一轮';
+        }
+      } else {
+        // Need next round
+        if (titleEl) titleEl.textContent = `Round ${state.round} 本轮刷题完成！`;
+        if (descEl) {
+          descEl.innerHTML = `
+            本轮共刷 <strong>${poolTotal}</strong> 题：<br>
+            ✅ <strong>${trulyMasteredList.length}</strong> 题真正掌握，已成功淘汰剔除！<br>
+            ❌ <strong>${wrongList.length}</strong> 题答错 + ⚠️ <strong>${guessedCorrectList.length}</strong> 题蒙对（存疑），共 <strong>${remainingToFight}</strong> 题已自动归集为下一轮精准歼灭题库！
+          `;
+        }
+        if (btnNextRound) {
+          btnNextRound.onclick = startNextRound;
+          if (btnNextRoundLabel) {
+            btnNextRoundLabel.textContent = `开启第 ${state.round + 1} 轮精准歼灭战 (共 ${remainingToFight} 题)`;
+          }
+        }
+      }
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function startNextRound() {
+      // Increment round
+      state.round++;
+      
+      // Update pool with only non-eliminated questions
+      updateQuestionPool();
+
+      // Reset answers and guesses for the active questions in the fresh round
+      currentRoundPool.forEach(q => {
+        delete state.answers[q.id];
+        delete state.guesses[q.id];
+      });
+
+      state.currentIndex = 0;
+      persistState();
+
+      renderCurrentQuestion();
+      updateDashboardStats();
+    }
+
+    function resetCurrentRound() {
+      currentRoundPool.forEach(q => {
+        delete state.answers[q.id];
+        delete state.guesses[q.id];
+        delete state.eliminated[q.id];
+      });
+      state.currentIndex = 0;
+      persistState();
+      renderCurrentQuestion();
+      updateDashboardStats();
+    }
+
+    function resetConfirm() {
+      if (confirm('确定要重置所有做题记录、轮次与掌握进度吗？')) {
+        state.round = 1;
+        state.currentIndex = 0;
+        state.answers = {};
+        state.guesses = {};
+        state.eliminated = {};
+        state.favorites = {};
+        persistState();
+        updateQuestionPool();
+        renderCurrentQuestion();
+        updateDashboardStats();
+      }
+    }
+
+    // -------------------------------------------------------------
+    // MODE & SUBJECT SWITCHING
+    // -------------------------------------------------------------
+    function switchMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+
+      // Update UI Tabs
+      const tabSubject = document.getElementById('tab-mode-subject');
+      const tabComp = document.getElementById('tab-mode-comprehensive');
+      const subRow = document.getElementById('subject-pill-row');
+      const modeDesc = document.getElementById('mode-badge-desc');
+
+      if (newMode === 'subject') {
+        if (tabSubject) tabSubject.classList.add('is-active');
+        if (tabComp) tabComp.classList.remove('is-active');
+        if (subRow) subRow.style.display = 'flex';
+        if (modeDesc) modeDesc.textContent = '分科逐个击破';
+      } else {
+        if (tabComp) tabComp.classList.add('is-active');
+        if (tabSubject) tabSubject.classList.remove('is-active');
+        if (subRow) subRow.style.display = 'none';
+        if (modeDesc) modeDesc.textContent = '全科综合大串练 (45题)';
+      }
+
+      state.currentIndex = 0;
+      updateQuestionPool();
+      renderCurrentQuestion();
+      updateDashboardStats();
+      persistState();
+    }
+
+    function selectSubject(sub) {
+      state.selectedSubject = sub;
+
+      const pills = document.querySelectorAll('.subject-pill');
+      pills.forEach(p => p.classList.remove('is-active'));
+
+      const activePill = document.getElementById(`pill-sub-${sub}`);
+      if (activePill) activePill.classList.add('is-active');
+
+      state.currentIndex = 0;
+      updateQuestionPool();
+      renderCurrentQuestion();
+      updateDashboardStats();
+      persistState();
+    }
+
+    // -------------------------------------------------------------
+    // PROGRESS & DASHBOARD STATS CALCULATION
+    // -------------------------------------------------------------
+    function updateDashboardStats() {
+      const roundTag = document.getElementById('round-number-text');
+      if (roundTag) roundTag.textContent = `Round ${state.round} ${state.round === 1 ? '首轮攻坚' : '精准歼灭'}`;
+
+      const progFraction = document.getElementById('prog-fraction');
+      if (progFraction) {
+        progFraction.textContent = `${state.currentIndex + 1} / ${Math.max(1, currentRoundPool.length)}`;
+      }
+
+      // Mastered count across active pool vs all
+      const totalMastered = Object.keys(state.eliminated).length;
+      const totalQuestions = QUESTIONS.length;
+      const rate = Math.round((totalMastered / totalQuestions) * 100);
+
+      const rateEl = document.getElementById('prog-master-rate');
+      if (rateEl) rateEl.textContent = `${rate}%`;
+
+      const barMastered = document.getElementById('bar-mastered');
+      if (barMastered) barMastered.style.width = `${rate}%`;
+
+      const barCurrent = document.getElementById('bar-current');
+      if (barCurrent && currentRoundPool.length > 0) {
+        const curProgress = Math.round(((state.currentIndex + 1) / currentRoundPool.length) * (100 - rate));
+        barCurrent.style.width = `${curProgress}%`;
+      }
+
+      // Stats counts
+      const statMasteredEl = document.getElementById('stat-count-mastered');
+      if (statMasteredEl) statMasteredEl.textContent = totalMastered;
+
+      let wrongCount = 0;
+      let guessCount = 0;
+      QUESTIONS.forEach(q => {
+        const a = state.answers[q.id];
+        if (a && a.isSubmitted) {
+          if (!a.isCorrect) wrongCount++;
+          if (a.isCorrect && state.guesses[q.id]) guessCount++;
+        }
+      });
+
+      const statWrongEl = document.getElementById('stat-count-wrong');
+      if (statWrongEl) statWrongEl.textContent = wrongCount;
+
+      const statGuessedEl = document.getElementById('stat-count-guessed');
+      if (statGuessedEl) statGuessedEl.textContent = guessCount;
+
+      // Update Subject Breakdown in Drawer
+      updateSubjectBars();
+    }
+
+    function updateSubjectBars() {
+      const subs = [
+        { id: 'mayuan', total: 13 },
+        { id: 'xinsixiang', total: 12 },
+        { id: 'shigang', total: 10 },
+        { id: 'sifa', total: 10 }
+      ];
+
+      subs.forEach(s => {
+        const subQuestions = QUESTIONS.filter(q => q.subject === s.id);
+        const subMastered = subQuestions.filter(q => state.eliminated[q.id]).length;
+        const rate = Math.round((subMastered / s.total) * 100);
+
+        const rateEl = document.getElementById(`stat-${s.id}-rate`);
+        if (rateEl) rateEl.textContent = `${rate}% (${subMastered}/${s.total})`;
+
+        const barEl = document.getElementById(`bar-sub-${s.id}`);
+        if (barEl) barEl.style.width = `${rate}%`;
+
+        const detailEl = document.getElementById(`stat-sub-${s.id}-detail`);
+        if (detailEl) {
+          const remaining = s.total - subMastered;
+          detailEl.textContent = remaining > 0 ? `待攻克: ${remaining} 题` : '🎉 已全部通关！';
+        }
+      });
+    }
+
+    // -------------------------------------------------------------
+    // MODAL DIALOGS & GRID SHEET BUILDER
+    // -------------------------------------------------------------
+    function openGridModal() {
+      const modal = document.getElementById('modal-grid');
+      if (!modal) return;
+
+      const gridSheet = document.getElementById('modal-grid-sheet');
+      const poolCountEl = document.getElementById('modal-round-pool-count');
+
+      if (poolCountEl) {
+        poolCountEl.textContent = `本轮共 ${currentRoundPool.length} 题`;
+      }
+
+      if (gridSheet) {
+        gridSheet.innerHTML = '';
+        currentRoundPool.forEach((q, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'grid-item';
+          btn.textContent = idx + 1;
+          btn.title = `${q.point} (${q.type === 'single' ? '单选' : '多选'})`;
+
+          if (idx === state.currentIndex) {
+            btn.classList.add('active');
+          }
+
+          // State colors
+          const a = state.answers[q.id];
+          const isGuessed = !!state.guesses[q.id];
+
+          if (state.eliminated[q.id]) {
+            btn.classList.add('mastered');
+          } else if (a && a.isSubmitted) {
+            if (!a.isCorrect) {
+              btn.classList.add('wrong');
+            } else if (isGuessed) {
+              btn.classList.add('guessed');
+            }
+          }
+
+          btn.onclick = () => jumpToQuestion(idx);
+          gridSheet.appendChild(btn);
+        });
+      }
+
+      modal.classList.add('is-open');
+    }
+
+    function openShortcutsModal() {
+      const modal = document.getElementById('modal-shortcuts');
+      if (modal) modal.classList.add('is-open');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.remove('is-open');
+    }
+
+    function closeOnOverlay(e, id) {
+      if (e.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    // -------------------------------------------------------------
+    // THEME & PREFERENCES
+    // -------------------------------------------------------------
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const icon = document.getElementById('theme-icon');
+      const text = document.getElementById('theme-text');
+
+      if (icon) {
+        icon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
+      }
+      if (text) {
+        text.textContent = theme === 'dark' ? '清爽明亮' : '护眼暗色';
+      }
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function toggleTheme() {
+      const newTheme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(newTheme);
+      persistState();
+    }
+
+    function toggleAutoNext(val) {
+      state.autoNext = val;
+      persistState();
+    }
+
+    // -------------------------------------------------------------
+    // KEYBOARD SHORTCUTS HANDLER
+    // -------------------------------------------------------------
+    function handleKeyboardShortcuts(e) {
+      // Ignore if user is typing in an input
+      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+
+      const key = e.key.toUpperCase();
+
+      // Options: A, B, C, D or 1, 2, 3, 4
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        e.preventDefault();
+        handleOptionClick(key);
+      } else if (['1', '2', '3', '4'].includes(e.key)) {
+        e.preventDefault();
+        const map = { '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
+        handleOptionClick(map[e.key]);
+      } else if (key === 'G') {
+        // Toggle guess
+        e.preventDefault();
+        toggleGuessCurrent();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = currentRoundPool[state.currentIndex];
+        if (q && q.type === 'multiple') {
+          const rec = state.answers[q.id];
+          if (!rec || !rec.isSubmitted) {
+            submitMultipleChoice();
+            return;
+          }
+        }
+        nextQuestion();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextQuestion();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevQuestion();
+      } else if (key === 'M') {
+        e.preventDefault();
+        openGridModal();
+      }
+    }
+  </script>
+</body>
+</html>

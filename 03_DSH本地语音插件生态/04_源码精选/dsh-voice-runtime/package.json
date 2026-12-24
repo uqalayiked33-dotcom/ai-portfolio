@@ -1,0 +1,75 @@
+{
+  "name": "dsh-voice-runtime",
+  "version": "0.2.0",
+  "description": "Voice interaction runtime plugin for DeepSeek Harness (DSH) — host-side microphone capture, FasterWhisper ASR, /voice command and a chat-composer voice button. · DSH 语音交互插件：宿主端录音、FasterWhisper 语音识别、/voice 命令与输入框语音按钮。",
+  "license": "MIT",
+  "type": "module",
+  "main": "./voice.js",
+  "exports": {
+    ".": "./voice.js",
+    "./client": "./client.js",
+    "./typert": "./typert.host.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "voice.js",
+    "client.js",
+    "typert.host.js",
+    "cordis.patch.yml",
+    "lib/",
+    "providers/",
+    "orchestrator/",
+    "session/",
+    "ui/",
+    "commands/",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./client.js",
+    "./voice.js",
+    "*.css"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/uqalayiked33-dotcom/dsh-voice-runtime.git"
+  },
+  "homepage": "https://github.com/uqalayiked33-dotcom/dsh-voice-runtime#readme",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "voice",
+    "asr",
+    "whisper",
+    "speech-to-text",
+    "tts",
+    "microphone"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=0.1.0",
+    "@deepseek-ai/dsh-llm": ">=0.1.0"
+  },
+  "dependencies": {
+    "zod": "^4.4.3"
+  },
+  "scripts": {
+    "check": "node --check voice.js && node --check client.js && node --check typert.host.js && node --check providers/microphone/native.js",
+    "prepack": "npm run check"
+  }
+}

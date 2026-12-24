@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>基督教会乐队 · 专用歌谱系统</title>
+  <style>
+    :root {
+      --bg: #F8FAF9;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F3;
+      --border: #E2E8E4;
+      --text: #1E2922;
+      --text-muted: #64746A;
+      --primary: #15803D;
+      --primary-hover: #166534;
+      --primary-light: #DCFCE7;
+      --primary-text: #14532D;
+      --accent: #D97706;
+      --accent-light: #FEF3C7;
+      --shadow: 0 4px 16px -2px rgba(0,0,0,0.06), 0 2px 6px -1px rgba(0,0,0,0.04);
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    /* 谱架暗夜护眼模式（舞台/昏暗排练场专用） */
+    body.dark-mode {
+      --bg: #121513;
+      --surface: #1A1F1C;
+      --surface-2: #242B27;
+      --border: #2D3730;
+      --text: #E5E7EB;
+      --text-muted: #9CA3AF;
+      --primary: #22C55E;
+      --primary-hover: #16A34A;
+      --primary-light: #163821;
+      --primary-text: #86EFAC;
+      --accent: #F59E0B;
+      --accent-light: #3D290B;
+      --shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 顶部导航条 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-icon {
+      font-size: 26px;
+      background: var(--primary-light);
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+    }
+    .brand-text h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--text);
+    }
+    .brand-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 搜索栏 */
+    .search-container {
+      flex: 1;
+      max-width: 460px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 40px 0 38px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    .search-icon-left {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      opacity: 0.5;
+    }
+    .search-clear-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    /* 顶部右侧工具 */
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tool-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .tool-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--primary);
+    }
+
+    /* 主容器 */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    /* 核心导航区：大诗歌、小诗歌、全部 */
+    .section-nav {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .category-buttons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .cat-btn {
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .cat-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+    }
+    .cat-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.08);
+    }
+    .cat-btn.active .cat-badge {
+      background: rgba(255,255,255,0.25);
+      color: #FFFFFF;
+    }
+
+    /* 视角切换器：按诗歌找 vs 按乐器找 */
+    .view-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px dashed var(--border);
+      padding-top: 14px;
+      flex-wrap: wrap;
+    }
+    .view-toggles {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .view-toggle-btn {
+      padding: 6px 16px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .view-toggle-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .summary-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 乐器分类快捷网格 */
+    .instruments-panel {
+      margin-top: 14px;
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .inst-group-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .inst-group-row:last-child { margin-bottom: 0; }
+    .inst-group-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      width: 60px;
+      flex-shrink: 0;
+    }
+    .inst-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .inst-chip {
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .inst-chip:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-text);
+    }
+    .inst-chip.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* 歌单网格区 */
+    .songs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .song-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+    .song-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -4px rgba(0,0,0,0.08);
+      border-color: var(--primary);
+    }
+    .card-top {
+      margin-bottom: 12px;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .tag-da {
+      background: #E0E7FF;
+      color: #3730A3;
+    }
+    body.dark-mode .tag-da {
+      background: #282C4A;
+      color: #A5B4FC;
+    }
+    .tag-xiao {
+      background: var(--primary-light);
+      color: var(--primary-text);
+    }
+    .order-badge {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .song-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .song-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .card-parts-preview {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .mini-chip {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .btn-action {
+      flex: 1;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .btn-action:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .btn-action.primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+    .btn-action.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* 乐器视角专用视图 */
+    .instrument-view-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .inst-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .inst-title {
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 歌谱弹窗/全屏查看器 (Sheet Modal) */
+    .sheet-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      flex-direction: column;
+    }
+    .sheet-modal.open {
+      display: flex;
+    }
+    .modal-bar {
+      height: 60px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .modal-song-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .modal-song-info h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .score-selector-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 65vw;
+      padding: 4px 0;
+    }
+    .score-tab {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .score-tab:hover {
+      border-color: var(--primary);
+    }
+    .score-tab.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+    .modal-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-tool-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.15s;
+    }
+    .modal-tool-btn:hover {
+      background: var(--border);
+    }
+    .modal-close-btn {
+      background: #EF4444;
+      color: #FFFFFF;
+      border-color: #EF4444;
+    }
+    .modal-close-btn:hover {
+      background: #DC2626;
+    }
+
+    /* PDF 预览容器 */
+    .pdf-viewer-frame {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      background: #2E3330;
+      border: none;
+    }
+
+    /* 音频播放浮动控制条 */
+    .audio-player-bar {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      padding: 8px 16px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 60;
+      max-width: 420px;
+    }
+    .audio-player-bar.show {
+      display: flex;
+    }
+
+    /* 空状态 */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .empty-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .header-inner { flex-direction: column; align-items: stretch; }
+      .search-container { max-width: 100%; }
+      .cat-buttons { width: 100%; }
+      .cat-btn { flex: 1; justify-content: center; padding: 0 10px; font-size: 14px; }
+      .songs-grid { grid-template-columns: 1fr; }
+      .score-selector-tabs { max-width: 50vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="resetFilters()">
+        <div class="brand-icon">🎺</div>
+        <div class="brand-text">
+          <h1>乐队歌谱管理系统</h1>
+          <p>基督教会管乐与打击乐队 · 专用排练系统</p>
+        </div>
+      </div>
+
+      <!-- 搜索框 -->
+      <div class="search-container">
+        <span class="search-icon-left">🔍</span>
+        <input 
+          type="text" 
+          id="searchInput" 
+          class="search-input" 
+          placeholder="搜索诗歌名、拼音缩写 (如: 青春 / qc / 宝血 / hlly)..." 
+          autocomplete="off"
+        />
+        <button id="searchClearBtn" class="search-clear-btn" onclick="clearSearch()">✕</button>
+      </div>
+
+      <!-- 工具栏 -->
+      <div class="header-tools">
+        <button class="tool-btn" id="fullCollectionBtn" onclick="openFullBookModal()">
+          📚 完整谱集
+        </button>
+        <button class="tool-btn" id="themeToggleBtn" onclick="toggleTheme()">
+          🌙 护眼模式
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main>
+    <!-- 核心过滤导航面板 -->
+    <div class="section-nav">
+      <!-- 大诗歌、小诗歌两个主分类按钮 -->
+      <div class="category-buttons">
+        <button class="cat-btn active" id="btnCatAll" onclick="setCategory('all')">
+          🎼 全部诗歌 <span class="cat-badge" id="badgeAll">41</span>
+        </button>
+        <button class="cat-btn" id="btnCatDa" onclick="setCategory('da')">
+          📖 大诗歌 (合奏总谱+各分谱) <span class="cat-badge" id="badgeDa">7</span>
+        </button>
+        <button class="cat-btn" id="btnCatXiao" onclick="setCategory('xiao')">
+          🎵 小诗歌 (融合版全套) <span class="cat-badge" id="badgeXiao">34</span>
+        </button>
+      </div>
+
+      <!-- 视角切换 & 统计 -->
+      <div class="view-switch-row">
+        <div class="view-toggles">
+          <button class="view-toggle-btn active" id="btnViewSongs" onclick="setViewMode('songs')">
+            📑 按诗歌找
+          </button>
+          <button class="view-toggle-btn" id="btnViewInst" onclick="setViewMode('instruments')">
+            🎺 按乐器找
+          </button>
+        </div>
+
+        <div class="summary-text" id="summaryText">
+          共收录 41 首诗歌，14 种乐器分谱
+        </div>
+      </div>
+
+      <!-- 下方的乐器分类选择网格 -->
+      <div class="instruments-panel" id="instFilterPanel">
+        <div class="inst-group-row">
+          <span class="inst-group-label">全部乐器</span>
+          <div class="inst-chips">
+            <button class="inst-chip active" id="instChipAll" onclick="selectInstrumentFilter('')">
+              全部乐器
+            </button>
+          </div>
+        </div>
+        <div class="inst-group-row">
+          <span class="inst-group-label">🎺 铜管组</span>
+          <div class="inst-chips" id="chipsBrass"></div>
+        </div>
+        <div class="inst-group-row">
+          <span class="inst-group-label">🎷 木管组</span>
+          <div class="inst-chips" id="chipsWoodwind"></div>
+        </div>
+        <div class="inst-group-row">
+          <span class="inst-group-label">🥁 打击乐</span>
+          <div class="inst-chips" id="chipsPercussion"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 视图 1：按诗歌浏览 -->
+    <div id="songsViewContainer">
+      <div class="songs-grid" id="songsGrid">
+        <!-- 动态渲染歌曲卡片 -->
+      </div>
+    </div>
+
+    <!-- 视图 2：按乐器浏览 -->
+    <div id="instrumentsViewContainer" style="display: none;">
+      <div class="instrument-view-container">
+        <div class="inst-header">
+          <div class="inst-title" id="instViewTitle">
+            🎺 小号分谱专区
+          </div>
+          <div class="summary-text" id="instSongCount">6 首诗歌可用</div>
+        </div>
+        <div class="songs-grid" id="instSongsGrid">
+          <!-- 动态渲染特定乐器的分谱列表 -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 歌谱弹窗查看器 (全屏内嵌 PDF 预览) -->
+  <div class="sheet-modal" id="sheetModal">
+    <div class="modal-bar">
+      <div class="modal-song-info">
+        <span id="modalSongBadge" class="tag tag-da">大诗歌</span>
+        <h3 id="modalSongTitle">青春</h3>
+      </div>
+
+      <!-- 分谱 / 总谱切换标签条 -->
+      <div class="score-selector-tabs" id="modalScoreTabs">
+        <!-- 动态生成切换按钮：总谱 (A3)、总谱 (A4)、小号、中萨、长号... -->
+      </div>
+
+      <div class="modal-tools">
+        <button class="modal-tool-btn" title="在新标签页全屏打开" onclick="openCurrentInNewTab()">↗</button>
+        <button class="modal-tool-btn modal-close-btn" title="关闭查看 (ESC)" onclick="closeSheetModal()">✕</button>
+      </div>
+    </div>
+
+    <!-- PDF 嵌入器 -->
+    <iframe id="pdfFrame" class="pdf-viewer-frame" src=""></iframe>
+  </div>
+
+  <!-- 完整总谱合集弹窗 -->
+  <div class="sheet-modal" id="fullBookModal">
+    <div class="modal-bar">
+      <div class="modal-song-info">
+        <span class="tag tag-da">合集</span>
+        <h3>完整整本总谱谱集</h3>
+      </div>
+      <div class="score-selector-tabs">
+        <button class="score-tab active" onclick="loadFullBook('/大诗歌/2_横版简谱总谱双面打印版.pdf', this)">
+          大诗歌总谱双面打印全本 (76MB)
+        </button>
+        <button class="score-tab" onclick="loadFullBook('/小诗歌/融合版/小诗歌融合版_完整谱集.pdf', this)">
+          小诗歌融合版完整谱集 (34首)
+        </button>
+      </div>
+      <div class="modal-tools">
+        <button class="modal-tool-btn modal-close-btn" onclick="closeFullBookModal()">✕</button>
+      </div>
+    </div>
+    <iframe id="fullBookPdfFrame" class="pdf-viewer-frame" src=""></iframe>
+  </div>
+
+  <!-- 音频试听浮动条 -->
+  <div class="audio-player-bar" id="audioBar">
+    <span style="font-size:20px;">🎵</span>
+    <div style="flex:1; overflow:hidden;">
+      <div style="font-size:12px; font-weight:700; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;" id="audioTitle">
+        音频试听
+      </div>
+      <audio id="audioElement" controls style="height:28px; width:220px; outline:none;"></audio>
+    </div>
+    <button style="border:none; background:none; font-size:14px; cursor:pointer;" onclick="hideAudio()">✕</button>
+  </div>
+
+  <script>
+    // 全局数据状态
+    let CATALOG = null;
+    let currentCategory = 'all'; // 'all', 'da', 'xiao'
+    let currentViewMode = 'songs'; // 'songs', 'instruments'
+    let selectedInstrument = ''; // e.g., '小号'
+    let searchQuery = '';
+    let currentViewingSong = null;
+    let currentScorePath = '';
+
+    // 页面启动
+    window.addEventListener('DOMContentLoaded', async () => {
+      await fetchCatalog();
+      setupEventListeners();
+    });
+
+    async function fetchCatalog() {
+      try {
+        const res = await fetch('/api/catalog');
+        CATALOG = await res.json();
+        renderInstrumentsPanel();
+        renderView();
+      } catch (err) {
+        console.error('加载目录失败:', err);
+      }
+    }
+
+    function setupEventListeners() {
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        document.getElementById('searchClearBtn').style.display = searchQuery ? 'block' : 'none';
+        renderView();
+      });
+
+      // 键盘快捷键
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSheetModal();
+          closeFullBookModal();
+        }
+        if (e.key === '/' && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      searchQuery = '';
+      document.getElementById('searchClearBtn').style.display = 'none';
+      renderView();
+    }
+
+    function resetFilters() {
+      currentCategory = 'all';
+      currentViewMode = 'songs';
+      selectedInstrument = '';
+      clearSearch();
+      updateCategoryButtonStyles();
+      updateViewModeStyles();
+      renderInstrumentsPanel();
+      renderView();
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      updateCategoryButtonStyles();
+      renderView();
+    }
+
+    function updateCategoryButtonStyles() {
+      document.getElementById('btnCatAll').classList.toggle('active', currentCategory === 'all');
+      document.getElementById('btnCatDa').classList.toggle('active', currentCategory === 'da');
+      document.getElementById('btnCatXiao').classList.toggle('active', currentCategory === 'xiao');
+    }
+
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      updateViewModeStyles();
+      renderView();
+    }
+
+    function updateViewModeStyles() {
+      document.getElementById('btnViewSongs').classList.toggle('active', currentViewMode === 'songs');
+      document.getElementById('btnViewInst').classList.toggle('active', currentViewMode === 'instruments');
+
+      document.getElementById('songsViewContainer').style.display = currentViewMode === 'songs' ? 'block' : 'none';
+      document.getElementById('instrumentsViewContainer').style.display = currentViewMode === 'instruments' ? 'block' : 'none';
+    }
+
+    // 渲染乐器快捷选择栏
+    function renderInstrumentsPanel() {
+      if (!CATALOG) return;
+
+      const brassEl = document.getElementById('chipsBrass');
+      const woodEl = document.getElementById('chipsWoodwind');
+      const percEl = document.getElementById('chipsPercussion');
+
+      brassEl.innerHTML = '';
+      woodEl.innerHTML = '';
+      percEl.innerHTML = '';
+
+      CATALOG.instruments.forEach(inst => {
+        const btn = document.createElement('button');
+        btn.className = `inst-chip ${selectedInstrument === inst.name ? 'active' : ''}`;
+        btn.innerHTML = `${inst.icon} ${inst.name} <span style="font-size:11px; opacity:0.8;">(${inst.song_count})</span>`;
+        btn.onclick = () => selectInstrumentFilter(inst.name);
+
+        if (inst.group === '铜管组') brassEl.appendChild(btn);
+        else if (inst.group === '木管组') woodEl.appendChild(btn);
+        else percEl.appendChild(btn);
+      });
+
+      document.getElementById('instChipAll').className = `inst-chip ${!selectedInstrument ? 'active' : ''}`;
+    }
+
+    function selectInstrumentFilter(instName) {
+      if (selectedInstrument === instName) {
+        selectedInstrument = '';
+      } else {
+        selectedInstrument = instName;
+      }
+      renderInstrumentsPanel();
+
+      if (currentViewMode === 'instruments' && selectedInstrument) {
+        renderInstrumentsView();
+      } else {
+        renderView();
+      }
+    }
+
+    // 主视图渲染调度
+    function renderView() {
+      if (!CATALOG) return;
+
+      if (currentViewMode === 'songs') {
+        renderSongsGrid();
+      } else {
+        renderInstrumentsView();
+      }
+    }
+
+    // 渲染诗歌网格 (按诗歌找)
+    function renderSongsGrid() {
+      const grid = document.getElementById('songsGrid');
+      grid.innerHTML = '';
+
+      let songs = [];
+      if (currentCategory === 'all' || currentCategory === 'da') {
+        songs = songs.concat(CATALOG.da_songs);
+      }
+      if (currentCategory === 'all' || currentCategory === 'xiao') {
+        songs = songs.concat(CATALOG.xiao_songs);
+      }
+
+      // 乐器筛选过滤
+      if (selectedInstrument) {
+        songs = songs.filter(s => s.parts && s.parts[selectedInstrument]);
+      }
+
+      // 搜索过滤 (支持汉字、别名、拼音缩写)
+      if (searchQuery) {
+        songs = songs.filter(s => {
+          const title = s.title.toLowerCase();
+          const pinyin = (s.pinyin || '').toLowerCase();
+          const aliases = (s.aliases || []).join(' ').toLowerCase();
+          const label = (s.label || '').toLowerCase();
+          return title.includes(searchQuery) ||
+                 pinyin.includes(searchQuery) ||
+                 aliases.includes(searchQuery) ||
+                 label.includes(searchQuery);
+        });
+      }
+
+      // 更新汇总文字
+      document.getElementById('summaryText').textContent = `当前展示 ${songs.length} 首诗歌${selectedInstrument ? ` (已过滤: ${selectedInstrument})` : ''}`;
+
+      if (songs.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="empty-icon">🔍</div>
+            <h3>未找到符合条件的诗歌</h3>
+            <p style="color:var(--text-muted); font-size:14px; margin-top:6px;">请尝试更换搜索词或点击“全部诗歌”</p>
+          </div>
+        `;
+        return;
+      }
+
+      songs.forEach(song => {
+        const card = document.createElement('div');
+        card.className = 'song-card';
+
+        const isDa = song.category === '大诗歌';
+        const badgeClass = isDa ? 'tag-da' : 'tag-xiao';
+        const badgeText = isDa ? '大诗歌' : `小诗歌 #${song.order}`;
+
+        // 分谱标签预览
+        let partsHtml = '';
+        if (song.part_count > 0) {
+          const instKeys = Object.keys(song.parts).slice(0, 5);
+          partsHtml = instKeys.map(k => `<span class="mini-chip">${k}</span>`).join('');
+          if (song.part_count > 5) partsHtml += `<span class="mini-chip">+${song.part_count - 5}</span>`;
+        } else {
+          partsHtml = `<span class="mini-chip">总谱/简谱</span>`;
+        }
+
+        // 音频标记
+        const hasAudio = song.audio && song.audio.length > 0;
+
+        card.innerHTML = `
+          <div class="card-top" onclick="openSongModal('${song.id}')">
+            <div class="card-meta">
+              <span class="tag ${badgeClass}">${badgeText}</span>
+              ${hasAudio ? '<span title="有音频试听" style="font-size:13px;">🎧 伴奏</span>' : ''}
+            </div>
+            <div class="song-title">${song.title}</div>
+            <div class="song-sub">${isDa ? (song.aliases && song.aliases.length ? `别名: ${song.aliases.join(', ')}` : '管乐总谱与多声部') : (song.label ? `版式: ${song.label}` : '小诗歌融合版')}</div>
+            <div class="card-parts-preview">
+              ${partsHtml}
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-action primary" onclick="event.stopPropagation(); quickOpenScore('${song.id}', 'full')">
+              📖 看总谱
+            </button>
+            ${isDa ? `
+              <button class="btn-action" onclick="event.stopPropagation(); openSongModal('${song.id}')">
+                🎺 选分谱 (${song.part_count})
+              </button>
+            ` : `
+              <button class="btn-action" onclick="event.stopPropagation(); quickOpenScore('${song.id}', 'full')">
+                🎼 查看曲谱
+              </button>
+            `}
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    // 渲染按乐器找视图
+    function renderInstrumentsView() {
+      const activeInst = selectedInstrument || '小号';
+      const instData = CATALOG.instruments.find(i => i.name === activeInst);
+      if (!instData) return;
+
+      document.getElementById('instViewTitle').innerHTML = `${instData.icon} ${instData.name} · 专属分谱库`;
+      document.getElementById('instSongCount').textContent = `共 ${instData.song_count} 首诗歌可直接演奏`;
+
+      const grid = document.getElementById('instSongsGrid');
+      grid.innerHTML = '';
+
+      let songs = instData.songs;
+      if (searchQuery) {
+        songs = songs.filter(s => s.song_title.toLowerCase().includes(searchQuery));
+      }
+
+      songs.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'song-card';
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="tag tag-da">${instData.name}专用分谱</span>
+              <span class="order-badge">A4版式</span>
+            </div>
+            <div class="song-title">${item.song_title}</div>
+            <div class="song-sub">${item.score_title}</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-action primary" onclick="viewScoreDirect('${item.score_title}', '${item.path}', '${item.song_title}', '${item.song_id}')">
+              🎺 立即打开${instData.name}分谱
+            </button>
+            <button class="btn-action" onclick="openSongModal('${item.song_id}')">
+              🏆 看该曲总谱
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // 打开诗歌弹窗选择谱面 (总谱 / 某乐器分谱)
+    function openSongModal(songId, defaultPart = null) {
+      const song = [...CATALOG.da_songs, ...CATALOG.xiao_songs].find(s => s.id === songId);
+      if (!song) return;
+
+      currentViewingSong = song;
+      document.getElementById('modalSongTitle').textContent = song.title;
+      document.getElementById('modalSongBadge').textContent = song.category;
+      document.getElementById('modalSongBadge').className = song.category === '大诗歌' ? 'tag tag-da' : 'tag tag-xiao';
+
+      // 构建顶部分谱/总谱切换条
+      const tabsContainer = document.getElementById('modalScoreTabs');
+      tabsContainer.innerHTML = '';
+
+      let firstScorePath = '';
+
+      // 1. 总谱选项
+      if (song.full_scores && song.full_scores.length > 0) {
+        song.full_scores.forEach((fs, i) => {
+          const tab = document.createElement('button');
+          tab.className = `score-tab ${i === 0 && !defaultPart ? 'active' : ''}`;
+          tab.textContent = `🏆 ${fs.badge || fs.title}`;
+          tab.onclick = () => switchModalScore(fs.path, tab);
+          tabsContainer.appendChild(tab);
+          if (i === 0 && !firstScorePath) firstScorePath = fs.path;
+        });
+      }
+
+      // 2. 乐器分谱选项
+      if (song.parts) {
+        Object.keys(song.parts).forEach(inst => {
+          const p = song.parts[inst];
+          const isTarget = defaultPart === inst;
+          const tab = document.createElement('button');
+          tab.className = `score-tab ${isTarget ? 'active' : ''}`;
+          tab.textContent = `🎺 ${inst}`;
+          tab.onclick = () => switchModalScore(p.path, tab);
+          tabsContainer.appendChild(tab);
+          if (isTarget) firstScorePath = p.path;
+        });
+      }
+
+      // 如果有音频，浮动显示试听器
+      if (song.audio && song.audio.length > 0) {
+        playAudio(song.audio[0].title, song.audio[0].path);
+      }
+
+      // 加载首选歌谱
+      const scoreToLoad = firstScorePath || (song.full_scores[0] ? song.full_scores[0].path : '');
+      if (scoreToLoad) {
+        switchModalScore(scoreToLoad);
+      }
+
+      document.getElementById('sheetModal').classList.add('open');
+    }
+
+    function switchModalScore(path, clickedTab = null) {
+      currentScorePath = path;
+      document.getElementById('pdfFrame').src = path;
+
+      if (clickedTab) {
+        document.querySelectorAll('#modalScoreTabs .score-tab').forEach(t => t.classList.remove('active'));
+        clickedTab.classList.add('active');
+      }
+    }
+
+    function quickOpenScore(songId, type) {
+      openSongModal(songId);
+    }
+
+    function viewScoreDirect(scoreTitle, scorePath, songTitle, songId) {
+      currentScorePath = scorePath;
+      document.getElementById('modalSongTitle').textContent = `${songTitle} · ${scoreTitle}`;
+      document.getElementById('modalSongBadge').textContent = '分谱';
+      
+      const tabsContainer = document.getElementById('modalScoreTabs');
+      tabsContainer.innerHTML = `
+        <button class="score-tab active">当前分谱: ${scoreTitle}</button>
+        <button class="score-tab" onclick="openSongModal('${songId}')">🔄 切换其他声部 / 总谱</button>
+      `;
+
+      document.getElementById('pdfFrame').src = scorePath;
+      document.getElementById('sheetModal').classList.add('open');
+    }
+
+    function closeSheetModal() {
+      document.getElementById('sheetModal').classList.remove('open');
+      document.getElementById('pdfFrame').src = '';
+    }
+
+    function openCurrentInNewTab() {
+      if (currentScorePath) {
+        window.open(currentScorePath, '_blank');
+      }
+    }
+
+    // 完整谱集弹窗
+    function openFullBookModal() {
+      document.getElementById('fullBookModal').classList.add('open');
+      loadFullBook('/大诗歌/2_横版简谱总谱双面打印版.pdf', null);
+    }
+
+    function loadFullBook(path, tab) {
+      document.getElementById('fullBookPdfFrame').src = path;
+      if (tab) {
+        tab.parentElement.querySelectorAll('.score-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      }
+    }
+
+    function closeFullBookModal() {
+      document.getElementById('fullBookModal').classList.remove('open');
+      document.getElementById('fullBookPdfFrame').src = '';
+    }
+
+    // 音频播放浮动条控制
+    function playAudio(title, path) {
+      const bar = document.getElementById('audioBar');
+      const audio = document.getElementById('audioElement');
+      document.getElementById('audioTitle').textContent = title;
+      audio.src = path;
+      bar.classList.add('show');
+    }
+
+    function hideAudio() {
+      const audio = document.getElementById('audioElement');
+      audio.pause();
+      document.getElementById('audioBar').classList.remove('show');
+    }
+
+    // 暗黑模式切换
+    function toggleTheme() {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      document.getElementById('themeToggleBtn').innerHTML = isDark ? '☀️ 白天模式' : '🌙 护眼模式';
+    }
+  </script>
+</body>
+</html>

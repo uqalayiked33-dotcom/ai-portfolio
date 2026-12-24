@@ -1,0 +1,10 @@
+{
+  "shots": 56,
+  "seconds": 300,
+  "passed": 56,
+  "sizes": "1920x1080",
+  "prompts": 56,
+  "video_generated": false,
+  "unique_image_files": 56,
+  "ending_anchor_shot": "S056"
+}

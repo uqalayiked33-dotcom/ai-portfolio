@@ -1,0 +1,15 @@
+{
+  "name": "dsh-hello-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./hello.ts",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.yml"
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis": "latest"
+  }
+}

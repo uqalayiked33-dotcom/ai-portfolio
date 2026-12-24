@@ -1,0 +1,24 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+._*
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Large binaries (host via GitHub Releases)
+*.mp4
+*.m4a
+*.mov
+*.apk
+
+# Secrets & Credentials (safety guard)
+.env
+.env.*
+*.jks
+*.keystore
+*.credentials.yaml
+.wb_token

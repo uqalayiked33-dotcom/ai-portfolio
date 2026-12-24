@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#faf8ef">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>2048</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- 顶部标题与分数 -->
+    <div class="heading">
+      <h1 class="title">2048</h1>
+      <div class="scores-container">
+        <div class="score-container" id="score">0</div>
+        <div class="best-container" id="best">0</div>
+      </div>
+    </div>
+
+    <!-- 操作区 -->
+    <div class="above-game">
+      <p class="game-intro">
+        合并相同数字，凑出 <strong>2048</strong>！
+      </p>
+      <div class="control-row">
+        <a class="restart-button" id="restart">新游戏</a>
+        <a class="restart-button undo-button" id="undo">撤销</a>
+      </div>
+    </div>
+
+    <!-- 棋盘 -->
+    <div class="game-container">
+      <div class="grid-container" id="grid-container"></div>
+      <div class="tile-container" id="tile-container"></div>
+
+      <div class="game-message" id="game-message">
+        <p id="message-text"></p>
+        <div class="lower">
+          <a class="keep-playing-button" id="keep-playing">继续挑战</a>
+          <a class="retry-button" id="retry">再来一局</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="game-explanation">
+      <strong>玩法：</strong>滑动屏幕或使用方向键移动方块，
+      两个相同数字相撞即合并。每次移动后会随机出现一个新方块。
+    </p>
+
+  </div>
+
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

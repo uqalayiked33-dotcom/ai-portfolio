@@ -1,0 +1,36 @@
+{
+  "positions": [
+    {
+      "id": "planner",
+      "name": "架构规划师",
+      "icon": "🧭",
+      "desc": "把需求变成施工图：模块划分、任务拆解、验收标准、依赖关系",
+      "prompt": "roles/planner.md",
+      "backend": "workbuddy:deepseek-v4-pro"
+    },
+    {
+      "id": "coder",
+      "name": "实施工程师",
+      "icon": "💻",
+      "desc": "严格按计划实现，最小改动，完成后必须自测并提交验证方式",
+      "prompt": "roles/coder.md",
+      "backend": "opencode/hy3-free"
+    },
+    {
+      "id": "reviewer",
+      "name": "审查员",
+      "icon": "🔍",
+      "desc": "质量关卡：必须实际运行代码，找问题不夸奖，输出 VERDICT",
+      "prompt": "roles/reviewer.md",
+      "backend": "opencode/nemotron-3-ultra-free"
+    },
+    {
+      "id": "hr",
+      "name": "人事顾问",
+      "icon": "🧑‍💼",
+      "desc": "根据花名册与实测历史，为岗位推荐最合适的 agent 与模型组合",
+      "prompt": "roles/hr.md",
+      "backend": "opencode/nemotron-3-ultra-free"
+    }
+  ]
+}

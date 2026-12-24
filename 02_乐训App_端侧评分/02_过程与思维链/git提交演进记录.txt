@@ -1,0 +1,83 @@
+2026-08-28 | a6df828 | v1 收口补丁：补 PWA 图标 + sw.js 离线缓存图标
+
+ gen-icons.mjs |  89 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ icon-192.png  | Bin 0 -> 941 bytes
+ icon-512.png  | Bin 0 -> 3902 bytes
+ sw.js         |   2 ++
+ 4 files changed, 91 insertions(+)
+2026-08-28 | b594e4a | v1 原型增量：力度维度+结构化错误清单+乐器选择+雷达/时间轴+IndexedDB乐器元数据
+
+ .gitignore                                         |   6 +
+ data/instruments.json                              |  27 ++
+ data/weights.json                                  | 116 +++++---
+ docs/architecture-v1.md                            | 294 ++++++++++++++++++++
+ ...256\276\350\256\241\350\246\201\346\261\202.md" |   1 +
+ index.html                                         |  49 +++-
+ src/analysis/features.js                           |  83 +++++-
+ src/instrument/instrument.js                       |  86 ++++++
+ src/main.js                                        |  98 ++++++-
+ src/pwa/db.js                                      |  13 +-
+ src/scoring/errors.js                              | 106 +++++++
+ src/scoring/rhythm.js                              | 306 +++++++++++++++------
+ src/ui/radar.js                                    |  90 ++++++
+ src/ui/timeline.js                                 | 100 +++++++
+ tests/features.test.js                             |  91 ++++++
+ tests/run.js                                       |   2 +-
+ tests/scoring.test.js                              |  74 ++++-
+ 17 files changed, 1401 insertions(+), 141 deletions(-)
+2026-08-27 | 4e32fc6 | 跨 agent 同步(A+B): AGENTS 加 EXCHANGE 约定; .gitignore comms/; 回填归置对话到 comms/EXCHANGE.md
+
+ .gitignore | 3 +++
+ AGENTS.md  | 1 +
+ 2 files changed, 4 insertions(+)
+2026-08-27 | 2800a41 | AGENTS.md 修正: 独立平级路径+WORKBENCH_ALLOW_ROOTS 联动(此前误留嵌套路径); 追加归置决策
+
+ AGENTS.md            | 4 ++--
+ context/DECISIONS.md | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+2026-08-27 | dd2237f | 结构归一: 迁入协作平台/workbench/projects/乐训(二级子项目); AGENTS.md 更新根路径与上级关系
+
+ AGENTS.md | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+2026-08-27 | 67c07ee | 再调整：乐训独立归置回 ~/Desktop/乐训，与协作平台平级联动
+
+ AGENTS.md            | 6 +++---
+ context/DECISIONS.md | 1 +
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+2026-08-27 | 8a9e2d1 | 迁移：乐训迁入协作平台二级（projects/乐训），更新唯一路径与决策记录
+
+ AGENTS.md            | 8 ++++----
+ context/DECISIONS.md | 1 +
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+2026-08-27 | 75bbbab | 基线：M1 节奏训练 MVP（脚手架+PWA壳+theory+节拍器+录音+节奏评分+模板评语+IndexedDB存档）
+
+ .dsh/skills/audio-analysis/SKILL.md                |  42 ++++
+ .dsh/skills/chinese-network-backend/SKILL.md       |  31 +++
+ .dsh/skills/instrument-training/SKILL.md           |  30 +++
+ .dsh/skills/music-theory/SKILL.md                  |  23 ++
+ .dsh/skills/recording-upload/SKILL.md              |  25 ++
+ .dsh/skills/rhythm-training/SKILL.md               |  22 ++
+ .dsh/skills/scoring-evaluation/SKILL.md            |  38 +++
+ .dsh/skills/web-pwa/SKILL.md                       |  21 ++
+ .gitignore                                         |  33 +++
+ AGENTS.md                                          |  48 ++++
+ PLAN.md                                            |  94 ++++++++
+ context/DECISIONS.md                               |   4 +
+ data/weights.json                                  |  48 ++++
+ ...256\276\350\256\241\350\246\201\346\261\202.md" | 241 +++++++++++++++++++
+ index.html                                         |  83 +++++++
+ manifest.webmanifest                               |  26 +++
+ package.json                                       |  11 +
+ src/analysis/features.js                           | 153 +++++++++++++
+ src/analysis/vendor/aubio.wasm                     |   0
+ src/main.js                                        | 244 ++++++++++++++++++++
+ src/pwa/db.js                                      | 145 ++++++++++++
+ src/recording/recorder.js                          | 154 +++++++++++++
+ src/rhythm/metronome.js                            | 133 +++++++++++
+ src/scoring/rhythm.js                              | 254 +++++++++++++++++++++
+ src/theory/theory.js                               | 110 +++++++++
+ sw.js                                              |  43 ++++
+ tests/run.js                                       |  22 ++
+ tests/scoring.test.js                              | 124 ++++++++++
+ tests/theory.test.js                               | 119 ++++++++++
+ 29 files changed, 2321 insertions(+)

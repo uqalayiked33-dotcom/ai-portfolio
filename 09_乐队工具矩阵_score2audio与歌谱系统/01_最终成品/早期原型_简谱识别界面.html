@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>简谱翻译 - 多音轨简谱播放器</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: #1a1a2e; color: #e0e0e0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+header { text-align: center; padding: 30px 0 20px; }
+header h1 { font-size: 2rem; color: #e8b730; margin-bottom: 6px; }
+header p { color: #888; font-size: 0.95rem; }
+main { width: 100%; max-width: 820px; display: flex; flex-direction: column; gap: 16px; }
+.card { background: #16213e; border-radius: 12px; padding: 20px 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+.card h2 { font-size: 1.1rem; color: #e8b730; margin-bottom: 14px; font-weight: 600; }
+textarea { width: 100%; height: 72px; background: #0f3460; border: 2px solid #1a4a7a; border-radius: 8px; color: #e0e0e0; font-size: 1rem; padding: 12px; resize: vertical; font-family: "SF Mono","Fira Code","Menlo",monospace; outline: none; transition: border-color 0.2s; }
+textarea:focus { border-color: #e8b730; }
+.btn { padding: 8px 18px; border: none; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.btn-primary { background: #e8b730; color: #1a1a2e; } .btn-primary:hover { background: #f0c944; }
+.btn-secondary { background: #0f3460; color: #e0e0e0; border: 1px solid #1a4a7a; } .btn-secondary:hover { background: #1a4a7a; }
+.btn-danger { background: transparent; color: #e74c3c; border: 1px solid #5a2a2a; padding: 6px 12px; font-size: 0.85rem; } .btn-danger:hover { background: #3a1a1a; }
+.btn-sm { padding: 5px 12px; font-size: 0.8rem; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.controls-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.tempo-group { display: flex; align-items: center; gap: 8px; color: #999; font-size: 0.9rem; }
+.timesig-group { display: flex; align-items: center; gap: 6px; color: #999; font-size: 0.9rem; }
+.timesig-group select { background: #0f3460; border: 1px solid #1a4a7a; border-radius: 6px; color: #e0e0e0; padding: 5px 8px; font-size: 0.85rem; outline: none; cursor: pointer; }
+.timesig-group select:focus { border-color: #e8b730; }
+.tempo-group input { width: 58px; background: #0f3460; border: 1px solid #1a4a7a; border-radius: 6px; color: #e0e0e0; padding: 5px 8px; font-size: 0.9rem; text-align: center; outline: none; }
+.tempo-group input:focus { border-color: #e8b730; }
+.parsed-notes { background: #0f3460; border-radius: 8px; padding: 10px 14px; min-height: 36px; font-family: "SF Mono","Fira Code","Menlo",monospace; font-size: 0.82rem; color: #7ec8e3; line-height: 1.5; word-break: break-all; }
+.error-msg { color: #e74c3c; font-size: 0.8rem; margin-top: 4px; display: none; }
+.help-section { margin-top: 8px; }
+.help-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; font-size: 0.82rem; color: #888; }
+.help-grid code { background: #0f3460; padding: 2px 6px; border-radius: 4px; color: #e8b730; font-size: 0.82rem; }
+.progress-bar { width: 100%; height: 4px; background: #0f3460; border-radius: 2px; margin-top: 12px; overflow: hidden; }
+.progress-fill { height: 100%; background: #e8b730; width: 0%; transition: width 0.1s linear; }
+.track-card { background: #16213e; border-radius: 12px; padding: 16px 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); border-left: 3px solid #1a4a7a; }
+.track-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.track-label { color: #e8b730; font-weight: 700; font-size: 0.95rem; min-width: 50px; }
+.mute-btn { padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; border: 1px solid #1a4a7a; background: #0f3460; color: #e0e0e0; transition: all 0.2s; }
+.mute-btn.muted { background: #5a2020; border-color: #8a3030; color: #e74c3c; }
+.accent-toggle { display: flex; align-items: center; gap: 4px; color: #999; font-size: 0.85rem; cursor: pointer; white-space: nowrap; }
+.accent-toggle input[type="checkbox"] { accent-color: #e8b730; cursor: pointer; }
+footer { text-align: center; padding: 20px; color: #555; font-size: 0.8rem; }
+#btnAddTrack { margin-left: auto; }
+#scoreContainer { min-height: 200px; }
+#scoreContainer svg { max-width: 100%; height: auto; display: block; }
+.export-menu { position: absolute; top: 100%; right: 0; background: #0f3460; border: 1px solid #1a4a7a; border-radius: 8px; padding: 4px 0; z-index: 10; min-width: 140px; box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
+.export-item { padding: 8px 16px; cursor: pointer; font-size: 0.85rem; color: #e0e0e0; white-space: nowrap; }
+.export-item:hover { background: #1a4a7a; }
+@media print { header, .controls-card, #trackList, .help-section, footer, .score-section button, #btnExport, #btnAddTrack, #btnShowScore { display: none !important; } .score-section { display: block !important; box-shadow: none; background: #fff; } .score-section h2 { color: #000; } #scoreContainer { min-height: auto; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<header><h1>多音轨简谱翻译</h1><p>输入多声部简谱 → 同时播放</p></header>
+<main>
+<section class="card controls-card">
+<div class="controls-row">
+<button class="btn btn-primary" id="btnPlay">▶ 全部播放</button>
+<button class="btn btn-secondary" id="btnStop" disabled>■ 停止</button>
+<div class="timesig-group"><span>调号</span><select id="keySelect"><option value="C">C</option><option value="G">G</option><option value="D">D</option><option value="A">A</option><option value="E">E</option><option value="F">F</option><option value="Bb">Bb</option><option value="Eb">Eb</option></select></div>
+<div class="timesig-group"><span>拍号</span><select id="timeSigSelect"><option value="2,4">2/4</option><option value="3,4">3/4</option><option value="4,4" selected>4/4</option><option value="3,8">3/8</option><option value="6,8">6/8</option></select></div>
+<div class="tempo-group"><span>速度</span><input type="number" id="tempoInput" value="100" min="30" max="300"><span>BPM</span></div>
+<button class="btn btn-secondary" id="btnAddTrack">+ 添加音轨</button>
+<button class="btn btn-secondary btn-sm" id="btnShowScore">🎼 乐谱</button>
+<div class="timesig-group" style="position:relative"><button class="btn btn-secondary btn-sm" id="btnExport">📥 导出 ▾</button><div class="export-menu" id="exportMenu" style="display:none"><div class="export-item" data-action="midi">导出 MIDI</div><div class="export-item" data-action="print">打印 / PDF</div></div></div>
+</div>
+<div class="progress-bar" id="progressBar" style="display:none"><div class="progress-fill" id="progressFill"></div></div>
+</section>
+<section id="trackList"></section>
+<section class="card score-section" id="scoreSection" style="display:none">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0"><button class="btn btn-sm" id="btnViewJianpu" style="background:#e8b730;color:#1a1a2e">简谱</button><button class="btn btn-sm" id="btnViewStaff" style="margin-left:4px">五线谱</button></h2><button class="btn btn-secondary btn-sm" id="btnHideScore">✕ 关闭乐谱</button></div>
+<div id="scoreContainer" style="overflow-x:auto;min-height:200px"></div>
+</section>
+<section class="card help-section"><h2>❓ 输入格式说明</h2><div class="help-grid">
+<div><code>[K:G]</code> 行内转调</div><div><code>[T:120]</code> 行内变速</div>
+<div><code>[M:3/4]</code> 行内改拍号</div><div><code>1 ~ 1</code> 同音连线</div>
+<div><code>[ppp]-[fff]</code> 力度</div><div><code>[<] [>]</code> 渐强/渐弱</div>
+<div><code>1! X1!</code> 重音记号</div><div><code>[X1] X X</code> 默认鼓组</div>
+<div><code>X0</code>通用 <code>X1</code>低鼓 <code>X2</code>军鼓 <code>X3</code>踩镲 <code>X4</code>吊镲</div><div><code>1-7</code> 基本音符</div>
+<div><code>0</code> 休止符</div><div><code>^1/_1</code> 高低八度</div>
+<div><code>1 -</code> 增时线</div><div><code>1_ 1__ 1___</code> 减时线</div>
+<div><code>1.</code> 附点音符</div><div><code>| / ||</code> 小节线</div>
+</div></section>
+</main>
+<footer>简谱翻译 v0.3 · 多音轨 · SVG简谱引擎</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vexflow@3.0.9/releases/vexflow-debug.js"></script>
+<script>
+///// ============ 简谱解析器 ============
+const SCALE_INTERVALS=[0,2,4,5,7,9,11];
+const SHARP_NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const FLAT_NAMES=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const KEY_TONICS={C:60,G:67,D:62,A:69,E:64,F:65,Bb:58,Eb:63};
+function getKeyScaleNotes(key){const t=KEY_TONICS[key],f=key.includes('b'),n=f?FLAT_NAMES:SHARP_NAMES;return SCALE_INTERVALS.map(i=>{const m=t+i,o=Math.floor(m/12)-1;return n[m%12]+o})}
+function beatsToToneDuration(b){const e=0.001;return Math.abs(b-4)<e?'1n':Math.abs(b-3)<e?'2n.':Math.abs(b-2)<e?'2n':Math.abs(b-1.5)<e?'4n.':Math.abs(b-1)<e?'4n':Math.abs(b-0.75)<e?'8n.':Math.abs(b-0.5)<e?'8n':Math.abs(b-0.375)<e?'16n.':Math.abs(b-0.25)<e?'16n':Math.abs(b-0.1875)<e?'32n.':Math.abs(b-0.125)<e?'32n':'4n'}
+function parseJianpu(input,bPM=4,bU=4,key='C'){
+let nrm=input.replace(/\|\|/g,'\x00').replace(/\|/g,' | ').replace(/~/g,' ~ ').replace(/\x00/g,' || ').replace(/\](\S)/g,'] $1').replace(/(\S)\[/g,'$1 [').replace(/\s+/g,' ').trim();
+let tokens=nrm.split(/\s+/),notes=[],measures=[],mTS=[],errors=[],cMB=0,bS=4/bU,tieT=null,pTS=null,cPT=0;
+function lastNote(){for(let j=notes.length-1;j>=0;j--){let t=notes[j].type;if(t==='note'||t==='rest'||t==='perc')return notes[j]}return null}
+function pushMBC(){measures.push(cMB);mTS.push({beatsPerMeasure:bPM,beatUnit:bU});cMB=0}
+function buildPitch(num,os){let sn=getKeyScaleNotes(key),bp=sn[num-1],os2=bp.match(/\d+$/)[0],bo=parseInt(os2),nl=bp.replace(/\d+$/,'');return nl+(bo+os)}
+for(let i=0;i<tokens.length;i++){let tk=tokens[i];
+let km=tk.match(/^\[K:(C|G|D|A|E|F|Bb|Eb)\]$/i);if(km){key=km[1].charAt(0).toUpperCase()+km[1].slice(1).toLowerCase();notes.push({type:'keyChange',key});continue}
+let tm=tk.match(/^\[T:(\d+)\]$/i);if(tm){notes.push({type:'tempoChange',tempo:Math.max(20,Math.min(400,parseInt(tm[1],10)))});continue}
+let pm=tk.match(/^\[X([0-4])\]$/i);if(pm){cPT=parseInt(pm[1],10);notes.push({type:'percPrefix',percType:cPT});continue}
+let dm=tk.match(/^\[(ppp|pp|p|mp|mf|f|ff|fff|sfz)\]$/i);if(dm){let lv=dm[1].toLowerCase(),vm={ppp:0.15,pp:0.25,p:0.4,mp:0.55,mf:0.7,f:0.85,ff:0.95,fff:1.0,sfz:1.0};notes.push({type:'dynamics',level:lv,velocity:vm[lv]});continue}
+if(tk==='[<]'||tk==='[>]'){notes.push({type:'crescendo',dir:tk==='[<]'?1:-1});continue}
+let mm=tk.match(/^\[M:(\d+)[\/,](\d+)\]$/i);if(mm){let nb=parseInt(mm[1],10),nu=parseInt(mm[2],10);notes.push({type:'timeSigChange',beatsPerMeasure:nb,beatUnit:nu});if(cMB===0){bPM=nb;bU=nu;bS=4/nu;pTS=null}else{pTS={beatsPerMeasure:nb,beatUnit:nu}}continue}
+if(tk==='|'||tk==='||'){notes.push({type:'bar',double:tk==='||'});pushMBC();if(pTS){bPM=pTS.beatsPerMeasure;bU=pTS.beatUnit;bS=4/bU;pTS=null}if(tieT)tieT._crossBar=true;if(tk==='||'){if(tieT)tieT=null;break}continue}
+if(tk==='~'){if(tieT){errors.push(`连续的连线 "~" (位置 ${i+1})`);tieT=null;continue}let pr=lastNote();if(!pr){errors.push(`连线 "~" 必须跟在音符后面 (位置 ${i+1})`);continue}tieT=pr;tieT._crossBar=false;continue}
+if(/^-+$/.test(tk)){let pr=tieT||lastNote();if(pr){pr.beats+=tk.length*bS;if(pr.beats>4)pr.beats=4;pr.duration=beatsToToneDuration(pr.beats);cMB+=tk.length*bS}else{errors.push(`增时线 "-" 必须跟在音符后面 (位置 ${i+1})`)}continue}
+if(tk==='!'){let pr=lastNote();if(pr&&(pr.type==='note'||pr.type==='perc')){pr.accent=true}else{errors.push(`重音 "!" 必须跟在音符后面 (位置 ${i+1})`)}continue}
+let pcM=tk.match(/^([Xx])(\d{0,2})(!?)([\-_]*)(\.*)$/);if(pcM){let[,,ts2,as,pDM,pDT]=pcM,ac=!!as,pt=ts2?parseInt(ts2,10):cPT,b2=1*bS;for(let ch of pDM){if(ch==='-')b2+=1*bS;else if(ch==='_')b2/=2}if(b2>4)b2=4;if(pDT.length===1)b2*=1.5;else if(pDT.length===2)b2*=1.75;let td=beatsToToneDuration(b2);cMB+=b2;if(tieT){let cb=tieT._crossBar;if(tieT.type==='perc'&&tieT.percType===pt){if(!cb){tieT.beats+=b2;tieT.duration=beatsToToneDuration(tieT.beats);tieT=null;continue}tieT=null;notes.push({type:'perc',percType:pt,duration:td,beats:b2,tied:true,accent:ac});continue}errors.push(`连线前后音色不同 (位置 ${i+1})`);tieT=null}notes.push({type:'perc',percType:pt,duration:td,beats:b2,accent:ac});continue}
+let match=tk.match(/^([\^_]*)([0-7])(!?)([\-_]*)(\.*)$/);if(!match){errors.push(`无法识别的符号: "${tk}" (位置 ${i+1})`);continue}
+let[,om,ns,as,dm2,dt]=match,ac=!!as,num=parseInt(ns),os=0;for(let ch of om){if(ch==='^')os++;else if(ch==='_')os--}let b2=1*bS;for(let ch of dm2){if(ch==='-')b2+=1*bS;else if(ch==='_')b2/=2}if(b2>4)b2=4;if(dt.length===1)b2*=1.5;else if(dt.length===2)b2*=1.75;let td=beatsToToneDuration(b2);cMB+=b2;
+if(tieT){let cb=tieT._crossBar;if(num===0&&tieT.type==='rest'){if(!cb){tieT.beats+=b2;tieT.duration=beatsToToneDuration(tieT.beats);tieT=null;continue}}else if(num!==0&&tieT.type==='note'&&tieT.num===num&&tieT.octaveShift===os){if(!cb){tieT.beats+=b2;tieT.duration=beatsToToneDuration(tieT.beats);tieT=null;continue}tieT=null;notes.push({type:'note',pitch:buildPitch(num,os),duration:td,beats:b2,num,octaveShift:os,tied:true,accent:ac});continue}else if(tieT.type==='perc'){errors.push(`连线前后音色不同 (位置 ${i+1})`)}else{errors.push(`连线前后音高不同 (位置 ${i+1})`)}tieT=null}
+if(num===0){notes.push({type:'rest',duration:td,beats:b2})}else{notes.push({type:'note',pitch:buildPitch(num,os),duration:td,beats:b2,num,octaveShift:os,accent:ac})}}
+if(cMB>0){measures.push(cMB);mTS.push({beatsPerMeasure:bPM,beatUnit:bU})}
+for(let m=0;m<measures.length;m++){let ex=mTS[m]?mTS[m].beatsPerMeasure:bPM,a2=Math.round(measures[m]*1000)/1000,f2=m===0,l2=m===measures.length-1&&notes.some(n=>n.type==='bar'&&n.double);if(f2&&a2<ex&&measures.length>1)continue;if(l2&&a2<ex&&measures.length>1)continue;if(Math.abs(a2-ex)>0.001)errors.push(`第 ${m+1} 小节有 ${a2} 拍，应为 ${ex} 拍`)}
+return{notes,errors,measures,measureTimeSigs:mTS}}
+function formatParsed(r){let{notes,measures,measureTimeSigs}=r,ini=measureTimeSigs[0]||{beatsPerMeasure:4,beatUnit:4},html=`<span style="color:#e8b730;font-weight:bold">${ini.beatsPerMeasure}/${ini.beatUnit}</span> `,mi=0,ce=ini.beatsPerMeasure;for(let n of notes){if(n.type==='keyChange')html+=` <strong style="color:#f0a050">[K:${n.key}]</strong> `;else if(n.type==='tempoChange')html+=` <strong style="color:#50d0a0">[T:${n.tempo}]</strong> `;else if(n.type==='timeSigChange'){ce=n.beatsPerMeasure;html+=` <strong style="color:#e8b730">[M:${n.beatsPerMeasure}/${n.beatUnit}]</strong> `}else if(n.type==='percPrefix')html+=` <strong style="color:#d0b060">[X${n.percType}]</strong> `;else if(n.type==='dynamics')html+=` <strong style="color:#a0d0ff">[${n.level}]</strong> `;else if(n.type==='crescendo')html+=` <strong style="color:#a0d0ff">[${n.dir===1?'<':'>'}]</strong> `;else if(n.type==='bar'){let c=measures[mi]!==undefined?Math.round(measures[mi]*1000)/1000:'?',ok=Math.abs(c-ce)<0.01,cl=ok?'#e8b730':'#e74c3c';html+=` <strong style="color:${cl}">|</strong><sub style="color:${cl};font-size:0.7em">${c}</sub> `;mi++;if(mi<measureTimeSigs.length)ce=measureTimeSigs[mi].beatsPerMeasure}else if(n.type==='rest')html+=`<span style="color:#666">0</span><sub>${n.duration}</sub> `;else if(n.type==='perc')html+=`${n.accent?'<span style="color:#ff6644">></span>':''}<span style="color:#e8b730">X${n.percType||''}</span><sub>${n.duration}</sub> `;else if(n.tied)html+=`<span style="color:#e8b730">~</span>${n.accent?'<span style="color:#ff6644">></span>':''}<span style="color:#7ec8e3">${n.pitch}</span><sub>${n.duration}</sub> `;else html+=`${n.accent?'<span style="color:#ff6644">></span>':''}<span style="color:#7ec8e3">${n.pitch}</span><sub>${n.duration}</sub> `}if(mi<measures.length){let c=Math.round(measures[mi]*1000)/1000,ok=Math.abs(c-ce)<0.01;html+=`<sub style="color:${ok?'#999':'#e74c3c'};font-size:0.7em">(${c}拍)</sub>`}return html}
+
+///// ============ 乐器/采样 ============
+const PIANO_BASE='https://tonejs.github.io/audio/salamander/',PIANO_URLS={};(function(){['A0','C1','D#1','F#1','A1','C2','D#2','F#2','A2','C3','D#3','F#3','A3','C4','D#4','F#4','A4','C5','D#5','F#5','A5','C6','D#6','F#6','A6','C7','D#7','F#7','A7','C8'].forEach(n=>{PIANO_URLS[n]=n.replace('#','s')+'.mp3'})})();
+const CASIO_BASE='https://tonejs.github.io/audio/casio/',CASIO_URLS={};(function(){['G#1','A1','A#1','B1','C2','C#2','D2','D#2','E2','F2','F#2','G2','A2'].forEach(n=>{CASIO_URLS[n]=n.replace('#','s')+'.mp3'})})();
+let pianoSampler=null,pianoLoadFailed=false,casioSampler=null,casioLoadFailed=false;
+function loadSampler(u,b,r){return new Promise(res=>{let s=new Tone.Sampler({urls:u,baseUrl:b,release:r,onload:()=>res(s)});setTimeout(()=>{if(!s.loaded){s.dispose();res(null)}},15000)})}
+async function getPianoSampler(){if(pianoSampler&&pianoSampler.loaded)return pianoSampler;if(pianoLoadFailed)return null;let s=await loadSampler(PIANO_URLS,PIANO_BASE,1.8);if(s){pianoSampler=s}else{pianoLoadFailed=true}return s}
+async function getCasioSampler(){if(casioSampler&&casioSampler.loaded)return casioSampler;if(casioLoadFailed)return null;let s=await loadSampler(CASIO_URLS,CASIO_BASE,1.2);if(s){casioSampler=s}else{casioLoadFailed=true}return s}
+function createSamplerFallback(n){if(n==='piano')return new Tone.FMSynth({harmonicity:3.5,modulationIndex:14,oscillator:{type:'sine'},envelope:{attack:0.003,decay:2.5,sustain:0,release:1.8},modulationEnvelope:{attack:0.003,decay:0.8,sustain:0,release:0.8},volume:-8});if(n==='trumpet')return new Tone.FMSynth({harmonicity:1,modulationIndex:8,oscillator:{type:'sawtooth'},envelope:{attack:0.03,decay:0.2,sustain:0.65,release:0.3},modulationEnvelope:{attack:0.02,decay:0.15,sustain:0.1,release:0.1},volume:-10});return new Tone.FMSynth({harmonicity:2,modulationIndex:10,oscillator:{type:'sine'},envelope:{attack:0.01,decay:1.2,sustain:0,release:0.8},modulationEnvelope:{attack:0.01,decay:0.4,sustain:0,release:0.4},volume:-10})}
+
+///// ============ 播放器 ============
+let currentSession=null,isPlaying=false;
+function createDrumSynths(r){return{0:new Tone.MembraneSynth({pitchDecay:0.05,octaves:5,oscillator:{type:'sine'},envelope:{attack:0.001,decay:0.2,sustain:0,release:0.1},volume:-6}).connect(r).toDestination(),1:new Tone.MembraneSynth({pitchDecay:0.03,octaves:1,oscillator:{type:'sine'},envelope:{attack:0.001,decay:0.3,sustain:0,release:0.15},volume:-4}).connect(r).toDestination(),2:new Tone.NoiseSynth({noise:{type:'white'},envelope:{attack:0.001,decay:0.12,sustain:0,release:0.05},volume:-10}).connect(r).toDestination(),3:new Tone.NoiseSynth({noise:{type:'white'},envelope:{attack:0.001,decay:0.04,sustain:0,release:0.01},volume:-14}).connect(r).toDestination(),4:new Tone.NoiseSynth({noise:{type:'white'},envelope:{attack:0.002,decay:0.8,sustain:0,release:0.2},volume:-12}).connect(r).toDestination()}}
+async function playAllTracks(td,tempo){await Tone.start();if(currentSession)currentSession.dispose();let rvb=new Tone.Reverb({decay:1.6,wet:0.28}).toDestination(),drumS=createDrumSynths(rvb),synthP=[],tracks=td;for(let ti=0;ti<td.length;ti++){let t=td[ti];if(t.muted){synthP.push(null);continue}let synth,isS=false;if(t.instrument==='piano'||t.instrument==='casio'){synth=t.instrument==='piano'?await getPianoSampler():await getCasioSampler();if(!synth)synth=createSamplerFallback(t.instrument);else isS=true}else{synth=createSamplerFallback(t.instrument)}synth.connect(rvb);synthP.push({synth,isS})}
+let mergedT=[];for(let ti=0;ti<td.length;ti++){let t=td[ti];if(t.muted){mergedT.push([]);continue}let merged=[];for(let n of t.notes){if(n.tied&&merged.length>0){let pi=merged.length-1;while(pi>=0&&merged[pi].type!=='note'&&merged[pi].type!=='rest'&&merged[pi].type!=='perc')pi--;if(pi>=0){let pr=merged[pi];if((pr.type==='note'&&pr.pitch===n.pitch)||(pr.type==='perc'&&pr.percType===n.percType)){pr.beats+=n.beats;pr.duration=beatsToToneDuration(pr.beats);if(n.accent)pr.accent=true;continue}}}merged.push(n)}mergedT.push(merged)}
+for(let mg of mergedT){let cv=0.7;for(let i=0;i<mg.length;i++){let n=mg[i];if(n.type==='dynamics'){cv=n.velocity;continue}if(n.type==='crescendo'){let d=n.dir,sv=cv,j=i+1;for(;j<mg.length;j++){if(mg[j].type==='dynamics'||mg[j].type==='crescendo')break}let ev=j<mg.length&&mg[j].type==='dynamics'?mg[j].velocity:(d===1?1.0:0.2),nn=[];for(let k=i+1;k<j;k++){let t=mg[k].type;if(t==='note'||t==='perc'||t==='rest')nn.push(k)}if(nn.length>0){for(let ni=0;ni<nn.length;ni++){let tt=nn.length===1?1:ni/(nn.length-1);mg[nn[ni]]._velocity=sv+(ev-sv)*tt}}cv=j<mg.length&&mg[j].type==='dynamics'?mg[j].velocity:ev;continue}}}
+let now=Tone.now(),maxE=0,accSpikes=[];for(let ti=0;ti<td.length;ti++){if(synthP[ti]===null)continue;let mg=mergedT[ti],pool=synthP[ti],el=0,ct=tempo,cv=0.7;for(let n of mg){if(n.type==='bar'||n.type==='keyChange'||n.type==='timeSigChange'||n.type==='percPrefix'||n.type==='crescendo')continue;if(n.type==='tempoChange'){ct=n.tempo;continue}if(n.type==='dynamics'){cv=n.velocity;continue}let b=n.beats||1,ds=(b*60)/ct,st=now+el;if(n.type==='note'){pool.synth.triggerAttackRelease(n.pitch,ds*0.9,st,1.0);if(n.accent&&td[ti].accentEnabled){let sp=new Tone.Synth({oscillator:{type:'triangle'},envelope:{attack:0.001,decay:0.12,sustain:0,release:0.06},volume:-4}).connect(rvb).toDestination();sp.triggerAttackRelease(n.pitch,Math.max(0.10,ds*0.25),st);sp.triggerAttackRelease(Tone.Frequency(n.pitch).transpose(19).toNote(),Math.max(0.06,ds*0.15),st+0.005);accSpikes.push(sp)}}else if(n.type==='perc'){let dr=drumS[n.percType]||drumS[0];if(n.percType===2||n.percType===3||n.percType===4)dr.triggerAttackRelease(ds*0.8,st,1.0);else dr.triggerAttackRelease('C2',ds*0.8,st,1.0)}el+=ds}if(el>maxE)maxE=el}
+let totalMs=maxE*1000,sT=performance.now(),aid,ctimer;function up(){let p=performance.now()-sT,pct=Math.min((p/totalMs)*100,100);document.getElementById('progressFill').style.width=pct+'%';if(p<totalMs&&isPlaying){aid=requestAnimationFrame(up)}else{document.getElementById('progressFill').style.width='100%';ctimer=setTimeout(()=>stopPlayback(),350)}}aid=requestAnimationFrame(up);currentSession={synthP,drumS,rvb,accSpikes,dispose(){cancelAnimationFrame(aid);clearTimeout(ctimer);Object.values(drumS).forEach(d=>d.dispose());accSpikes.forEach(s=>s.dispose());for(let p of synthP){if(!p)continue;if(p.isS)p.synth.disconnect(rvb);else p.synth.dispose()}rvb.dispose()}}}
+function stopPlayback(){if(currentSession){currentSession.dispose();currentSession=null}isPlaying=false;updateButtons(false);document.getElementById('progressFill').style.width='0%';document.getElementById('progressBar').style.display='none'}
+function updateButtons(p){let b=document.getElementById('btnPlay');b.disabled=p;b.textContent=p?'▶ 播放中':'▶ 全部播放';document.getElementById('btnStop').disabled=!p}
+
+///// ============ 音轨管理 ============
+let trackCounter=0;const tracks=[],TRACK_INSTRUMENTS=[{value:'piano',label:'钢琴 (88键采样)'},{value:'casio',label:'卡西欧电子琴 (采样)'},{value:'trumpet',label:'小号 (FM合成)'}];
+function createTrackElement(){let id=++trackCounter,card=document.createElement('div');card.className='track-card';card.innerHTML=`<div class="track-header"><span class="track-label">音轨 ${id}</span><div class="timesig-group"><span>音色</span><select class="track-instrument" data-id="${id}">${TRACK_INSTRUMENTS.map(t=>`<option value="${t.value}">${t.label}</option>`).join('')}</select></div><label class="accent-toggle"><input type="checkbox" class="track-accent" data-id="${id}" checked> 重音</label><button class="mute-btn track-mute" data-id="${id}">🔊</button><button class="btn btn-danger track-remove" data-id="${id}">✕</button></div><textarea class="track-textarea" data-id="${id}" placeholder="音轨 ${id}: 1 2 3 | 5 6 5 - ||"></textarea><div class="error-msg track-error" data-id="${id}"></div><div class="parsed-notes track-parsed" data-id="${id}">等待输入...</div>`;let ta=card.querySelector('.track-textarea'),is=card.querySelector('.track-instrument'),mb=card.querySelector('.track-mute'),ee=card.querySelector('.track-error'),pe=card.querySelector('.track-parsed'),rb=card.querySelector('.track-remove'),ac=card.querySelector('.track-accent');ta.addEventListener('input',()=>updateTrackDisplay(id));is.addEventListener('change',()=>updateTrackDisplay(id));mb.addEventListener('click',()=>{let t=tracks.find(t=>t.id===id);if(t){t.muted=!t.muted;mb.textContent=t.muted?'🔇':'🔊';mb.classList.toggle('muted',t.muted)}});rb.addEventListener('click',()=>{if(tracks.length<=1)return;card.remove();let i=tracks.findIndex(t=>t.id===id);if(i!==-1)tracks.splice(i,1)});ac.addEventListener('change',()=>{let t=tracks.find(t=>t.id===id);if(t)t.accentEnabled=ac.checked});document.getElementById('keySelect').addEventListener('change',()=>updateTrackDisplay(id));document.getElementById('timeSigSelect').addEventListener('change',()=>updateTrackDisplay(id));let track={id,el:card,textarea:ta,instrSelect:is,muteBtn:mb,errorEl:ee,parsedEl:pe,muted:false,accentEnabled:true};tracks.push(track);document.getElementById('trackList').appendChild(card);updateTrackDisplay(id)}
+function updateTrackDisplay(id){let t=tracks.find(t=>t.id===id);if(!t)return;let input=t.textarea.value,bPM=parseInt(document.getElementById('timeSigSelect').value.split(',')[0],10),bU=parseInt(document.getElementById('timeSigSelect').value.split(',')[1],10),key=document.getElementById('keySelect').value,r=parseJianpu(input,bPM,bU,key);t.parsedEl.innerHTML=formatParsed(r);t.errorEl.style.display=r.errors.length?'block':'none';t.errorEl.textContent=r.errors.join('; ');t._lastResult=r}
+function getTimeSignature(){let v=document.getElementById('timeSigSelect').value,[a,b]=v.split(',').map(Number);return{beatsPerMeasure:a,beatUnit:b}}
+function getTrackData(){return tracks.map(t=>({instrument:t.instrSelect.value,muted:t.muted,accentEnabled:t.accentEnabled,notes:(t._lastResult||{notes:[],errors:[]}).notes,errors:(t._lastResult||{notes:[],errors:[]}).errors}))}
+
+///// ============ 全局事件 ============
+document.getElementById('btnAddTrack').addEventListener('click',createTrackElement);
+document.getElementById('btnPlay').addEventListener('click',async()=>{let td=getTrackData(),at=td.filter(t=>!t.muted);if(at.length===0){alert('没有可播放的音轨');return}let allE=[];for(let t of td){if(t.errors.length)allE.push(...t.errors)}if(allE.length){alert('部分音轨有错误:\n'+allE.join('\n'));return}let tempo=parseInt(document.getElementById('tempoInput').value)||100;document.getElementById('progressBar').style.display='block';document.getElementById('progressFill').style.width='0%';isPlaying=true;updateButtons(true);let bp=document.getElementById('btnPlay');bp.textContent='⏳ 加载中...';try{await playAllTracks(td,tempo)}catch(e){console.error(e);stopPlayback()}});
+document.getElementById('btnStop').addEventListener('click',stopPlayback);
+document.getElementById('tempoInput').addEventListener('change',function(){if(this.value<30)this.value=30;if(this.value>300)this.value=300});
+createTrackElement();
+setTimeout(()=>{if(tracks.length===1){tracks[0].textarea.value='1 2 3 5 | 6 5 3 - | 1_ 2_ 3_ 5_ 6_ 5_ 3_ 2_ | 1 - - - ||';updateTrackDisplay(tracks[0].id)}},100);
+
+///// ============ 乐谱渲染 ============
+let currentView='jianpu';
+document.getElementById('btnViewJianpu').addEventListener('click',()=>{currentView='jianpu';document.getElementById('btnViewJianpu').style.background='#e8b730';document.getElementById('btnViewJianpu').style.color='#1a1a2e';document.getElementById('btnViewStaff').style.background='';document.getElementById('btnViewStaff').style.color='';renderScore()});
+document.getElementById('btnViewStaff').addEventListener('click',()=>{currentView='staff';document.getElementById('btnViewStaff').style.background='#e8b730';document.getElementById('btnViewStaff').style.color='#1a1a2e';document.getElementById('btnViewJianpu').style.background='';document.getElementById('btnViewJianpu').style.color='';renderScore()});
+document.getElementById('btnShowScore').addEventListener('click',()=>{document.getElementById('scoreSection').style.display='block';renderScore()});
+document.getElementById('btnHideScore').addEventListener('click',()=>{document.getElementById('scoreSection').style.display='none'});
+function renderScore(){if(currentView==='jianpu')renderJianpu();else renderStaff()}
+
+/* ---- SVG 简谱渲染引擎 ---- */
+function svgE(t,a){let e=document.createElementNS('http://www.w3.org/2000/svg',t);for(let[k,v]of Object.entries(a||{}))e.setAttribute(k,v);return e}
+function renderJianpu(){
+let c=document.getElementById('scoreContainer'),td=getTrackData().filter(t=>!t.muted&&t.notes.length>0);
+if(td.length===0){c.innerHTML='<span style="color:#999">没有可显示的音轨</span>';return}
+let ts=getTimeSignature(),bpm=ts.beatsPerMeasure;
+let bw=58,BAR_W=2,pxLeft=24,pxTop=36,barH=60,noteY=pxTop+28,rhyY=noteY+12,dotUpY=noteY-20,dotDownY=noteY+20;
+let lines=[],lineH=barH+36,maxW=Math.max(c.clientWidth||760,600);
+
+for(let ti=0;ti<td.length;ti++){
+let notes=td[ti].notes;
+let meas=[],cur=[];
+for(let n of notes){if(n.type==='bar'){meas.push(cur);cur=[]}else cur.push(n)}if(cur.length)meas.push(cur);
+let mws=meas.map(m=>{let s=0;for(let n of m)if(n.type==='note'||n.type==='rest'||n.type==='perc')s+=n.beats||1;return Math.max(bw,s*bw)});
+let useW=maxW-60,lm=[],lw=0,cl=[],cw=[];
+for(let mi=0;mi<meas.length;mi++){let mw=mws[mi]+BAR_W+4;if(lw+mw>useW&&cl.length>0){lm.push({measures:cl,widths:cw});cl=[];cw=[];lw=0}cl.push(meas[mi]);cw.push(mws[mi]);lw+=mw}if(cl.length)lm.push({measures:cl,widths:cw});
+for(let l of lm)lines.push({...l,y:0,trackLabel:ti===0?null:`Track ${ti+1}`})}
+
+if(lines.length===0){c.innerHTML='<span style="color:#999">无可渲染的小节</span>';return}
+let totalH=0,lineYs=[];for(let li=0;li<lines.length;li++){lineYs.push(totalH);totalH+=lineH}
+let svgW=maxW+20,svgH=totalH+30;
+let svg=svgE('svg',{xmlns:'http://www.w3.org/2000/svg',width:svgW,height:svgH,viewBox:`0 0 ${svgW} ${svgH}`});
+svg.style.cssText='max-width:100%;height:auto;display:block';
+svg.appendChild(svgE('rect',{x:0,y:0,width:svgW,height:svgH,fill:'#fff',rx:'2'}));
+
+for(let li=0;li<lines.length;li++){
+let ln=lines[li],yB=lineYs[li]+pxTop,x=pxLeft;
+for(let mi=0;mi<ln.measures.length;mi++){
+let meas=ln.measures[mi],mw=ln.widths[mi]||bw*bpm;
+svg.appendChild(svgE('line',{x1:x,y1:yB,x2:x,y2:yB+barH,stroke:'#333','stroke-width':'1.5'}));x+=6;
+let pn=[];for(let n of meas)if(n.type==='note'||n.type==='rest'||n.type==='perc')pn.push(n);
+if(pn.length===0){x+=mw-6;continue}
+let nps=[],bp=0;for(let n of pn){let b2=n.beats||1;nps.push({n,x:x+(bp/bpm)*mw,beats:b2});bp+=b2}
+// rhythm lines
+for(let ni=0;ni<nps.length;){
+let sn=nps[ni],ut=sn.beats<=0.125?3:sn.beats<=0.25?2:sn.beats<=0.5?1:0;
+if(ut===0){ni++;continue}
+let en=ni;for(let nj=ni+1;nj<nps.length&&(nps[nj].beats<=0.125?3:nps[nj].beats<=0.25?2:nps[nj].beats<=0.5?1:0)===ut;nj++)en=nj;
+let x1=nps[ni].x-3,x2=nps[en].x+3,ry=yB+rhyY-pxTop;
+for(let ul=0;ul<ut;ul++){let ly=ry+ul*3.5;svg.appendChild(svgE('line',{x1,y1:ly,x2,y2:ly,stroke:'#1a1a1a','stroke-width':'1.2','stroke-linecap':'round'}))}
+ni=en+1}
+// notes
+for(let np of nps){let n=np.n,nx=np.x;
+if(n.type==='rest'){let t=svgE('text',{x:nx,y:yB+noteY-pxTop+4,'text-anchor':'middle','font-family':'serif','font-size':20,fill:'#888'});t.textContent='0';svg.appendChild(t);continue}
+if(n.type==='perc'){let t=svgE('text',{x:nx,y:yB+noteY-pxTop+4,'text-anchor':'middle','font-family':'serif','font-size':20,fill:'#c90','font-weight':'bold'});t.textContent=n.percType?'X'+n.percType:'X';svg.appendChild(t);continue}
+let om=(n.pitch||'').match(/\d+$/),oA=0,oB=0;if(om){let o=parseInt(om[0]);if(o>=5)oA=o-4;if(o<=3)oB=4-o}
+for(let d=0;d<oA;d++)svg.appendChild(svgE('circle',{cx:nx,cy:yB+dotUpY-pxTop+d*5,r:2.5,fill:'#1a1a1a'}));
+for(let d=0;d<oB;d++)svg.appendChild(svgE('circle',{cx:nx,cy:yB+dotDownY-pxTop+d*5,r:2.5,fill:'#1a1a1a'}));
+let t=svgE('text',{x:nx,y:yB+noteY-pxTop+4,'text-anchor':'middle','font-family':'serif','font-size':28,fill:'#1a1a1a','font-weight':'bold'});t.textContent=String(n.num);svg.appendChild(t);
+if(n.duration&&/\./.test(n.duration)){let d=svgE('text',{x:nx+8,y:yB+noteY-pxTop+4,'text-anchor':'middle','font-family':'serif','font-size':16,fill:'#1a1a1a'});d.textContent='.';svg.appendChild(d)}
+let rem=(n.beats||1)-1;if(rem>0){for(let r=0;r<Math.min(rem,3);r++)svg.appendChild(svgE('line',{x1:nx+14+r*10,y1:yB+noteY-pxTop-2,x2:nx+20+r*10,y2:yB+noteY-pxTop-2,stroke:'#1a1a1a','stroke-width':'2','stroke-linecap':'round'}))}
+if(n.accent){let a=svgE('text',{x:nx-12,y:yB+noteY-pxTop,'text-anchor':'middle','font-family':'serif','font-size':16,fill:'#d04030','font-weight':'bold'});a.textContent='>';svg.appendChild(a)}
+if(n.tied){let ti=svgE('text',{x:nx-8,y:yB+dotUpY-pxTop-10,'text-anchor':'middle','font-family':'serif','font-size':14,fill:'#666'});ti.textContent='⌣';svg.appendChild(ti)}
+}
+x+=mw-6
+}}
+let label=svgE('text',{x:10,y:lineYs[0]+noteY-pxTop+4,'font-family':'serif','font-size':16,fill:'#666'});label.textContent=bpm+'/'+ts.beatUnit;svg.appendChild(label)
+c.innerHTML='';c.appendChild(svg)}
+
+/* ---- 五线谱渲染 ---- */
+function renderStaff(){
+let c=document.getElementById('scoreContainer');c.innerHTML='';
+if(typeof Vex==='undefined'){c.innerHTML='<span style="color:#e74c3c">VexFlow 库加载失败</span>';return}
+let VF=Vex.Flow,td=getTrackData().filter(t=>!t.muted&&t.notes.length>0);
+if(td.length===0){c.innerHTML='<span style="color:#999">没有可显示的音轨</span>';return}
+let M=60,S=140,allN=td.reduce((s,t)=>s+t.notes.filter(n=>n.type==='note'||n.type==='rest'||n.type==='perc').length,0),sw=Math.max(700,allN*38),w=sw+M*2,h=S*td.length+60,rd=new VF.Renderer(c,VF.Renderer.Backends.SVG);rd.resize(w,h);let ctx=rd.getContext(),dB={1:'w',2:'h',4:'q',8:'8',16:'16',32:'32'};
+function sd(d){let dt=0,b=d;while(b.endsWith('.')){dt++;b=b.slice(0,-1)}return{dur:dB[parseInt(b)]||'q',dots:dt}}
+function tk(p){return p.replace(/^([A-G])([#b]?)(\d+)$/,(_,n,a,o)=>n.toLowerCase()+a+'/'+o)}
+for(let ti=0;ti<td.length;ti++){let t=td[ti],vN=[],ties=[],ln=null;for(let n of t.notes){if(n.type==='bar'||n.type==='keyChange'||n.type==='timeSigChange'||n.type==='tempoChange'||n.type==='percPrefix'||n.type==='dynamics'||n.type==='crescendo')continue;let{dur,dots}=sd(n.duration);try{if(n.type==='rest'){vN.push(new VF.StaveNote({keys:['b/4'],duration:dur+'r',dots}));ln=null}else if(n.type==='note'){let sn=new VF.StaveNote({keys:[tk(n.pitch)],duration:dur,dots});if(n.accent)try{sn.addArticulation(0,new VF.Articulation('a>').setPosition(3))}catch(e){}if(n.tied&&ln)ties.push({first:ln,last:sn});vN.push(sn);ln=sn}else if(n.type==='perc'){let sn=new VF.StaveNote({keys:['e/5'],duration:dur,dots});try{sn.setStyle({fillStyle:'#c90',strokeStyle:'#c90'})}catch(e){}vN.push(sn);ln=null}}catch(e){}}
+if(vN.length===0)continue;let y=20+ti*S,stave=new VF.Stave(M,y,sw),ts2=getTimeSignature();stave.addClef('treble').addTimeSignature(ts2.beatsPerMeasure+'/'+ts2.beatUnit);stave.setContext(ctx).draw();let voice=new VF.Voice({num_beats:1000,beat_value:4});voice.addTickables(vN);try{new VF.Formatter().joinVoices([voice]).format([voice],sw-20);voice.draw(ctx,stave)}catch(e){voice.draw(ctx,stave)}for(let t2 of ties)try{new VF.StaveTie({first_note:t2.first,last_note:t2.last}).setContext(ctx).draw()}catch(e){}try{ctx.save();ctx.setFillStyle('#888');ctx.setFont('italic 11px sans-serif');let lb=TRACK_INSTRUMENTS.find(ins=>ins.value===t.instrument);ctx.fillText((ti+1)+'. '+(lb?lb.label:''),M,y-8);ctx.restore()}catch(e){}}
+}
+
+/* ---- 导出 ---- */
+document.getElementById('btnExport').addEventListener('click',e=>{e.stopPropagation();let m=document.getElementById('exportMenu');m.style.display=m.style.display==='none'?'block':'none'});
+document.addEventListener('click',()=>{document.getElementById('exportMenu').style.display='none'});
+document.getElementById('exportMenu').addEventListener('click',e=>{let a=e.target.dataset.action;document.getElementById('exportMenu').style.display='none';if(a==='midi')exportMidi();else if(a==='print')exportPrint()});
+function pitchToMidi(p){let m=p.match(/^([A-G])([#b]?)(\d+)$/);if(!m)return 60;let s={C:0,D:2,E:4,F:5,G:7,A:9,B:11},n=(parseInt(m[3])+1)*12+s[m[1]];if(m[2]==='#')n++;else if(m[2]==='b')n--;return Math.max(0,Math.min(127,n))}
+function wVLQ(v){let b2=[];b2.push(v&0x7F);v>>=7;while(v>0){b2.unshift((v&0x7F)|0x80);v>>=7}return b2}
+function exportMidi(){let td=getTrackData(),at=td.filter(t=>!t.muted&&t.notes.length>0);if(at.length===0){alert('没有可导出的音轨');return}let tempo=parseInt(document.getElementById('tempoInput').value)||100,ts2=getTimeSignature(),tpq=480,upq=Math.round(6e7/tempo),trE=[];for(let ti=0;ti<at.length;ti++){let ch=ti%16,ev=[],tick=0,ct=tempo;for(let n of at[ti].notes){if(n.type==='bar'||n.type==='keyChange'||n.type==='timeSigChange'||n.type==='percPrefix'||n.type==='dynamics'||n.type==='crescendo')continue;if(n.type==='tempoChange'){ct=n.tempo;continue}let b2=n.beats||1,dt=Math.round(b2*tpq);if(n.type==='note'){let mi=pitchToMidi(n.pitch),vl=Math.round((n._velocity||0.7)*100);ev.push({tick,type:'noteOn',channel:ch,note:mi,velocity:vl});ev.push({tick:tick+Math.round(dt*0.85),type:'noteOff',channel:ch,note:mi,velocity:0})}tick+=dt}trE.push(ev)}let allE=[];for(let e of trE)allE.push(...e);allE.sort((a,b)=>a.tick-b.tick);let hd=[];hd.push(...[0x4D,0x54,0x68,0x64,0x00,0x00,0x00,0x06,0x00,0x00,0x00,0x01,(tpq>>8)&0xFF,tpq&0xFF]);let trD2=[];trD2.push(0x00);trD2.push(...wVLQ(0));trD2.push(0xFF,0x51,0x03,(upq>>16)&0xFF,(upq>>8)&0xFF,upq&0xFF);trD2.push(0x00);trD2.push(...wVLQ(0));trD2.push(0xFF,0x58,0x04,ts2.beatsPerMeasure,2,24,8);let nb=new TextEncoder().encode('简谱翻译');trD2.push(0x00);trD2.push(...wVLQ(0));trD2.push(0xFF,0x03,nb.length,...nb);let lt=0;for(let e of allE){let d=e.tick-lt;trD2.push(...wVLQ(d));if(e.type==='noteOn')trD2.push(0x90|e.channel,e.note,e.velocity);else trD2.push(0x80|e.channel,e.note,0x40);lt=e.tick}trD2.push(0x00);trD2.push(0xFF,0x2F,0x00);let tl=trD2.length,tc=[0x4D,0x54,0x72,0x6B];tc.push((tl>>24)&0xFF,(tl>>16)&0xFF,(tl>>8)&0xFF,tl&0xFF);let bytes=new Uint8Array([...hd,...tc,...trD2]),blob=new Blob([bytes],{type:'audio/midi'}),url=URL.createObjectURL(blob),a2=document.createElement('a');a2.href=url;a2.download='output.mid';a2.click();URL.revokeObjectURL(url)}
+function exportPrint(){let s=document.getElementById('scoreSection');if(s.style.display==='none'){s.style.display='block';renderScore()}window.print()}
+</script>
+</body>
+</html>

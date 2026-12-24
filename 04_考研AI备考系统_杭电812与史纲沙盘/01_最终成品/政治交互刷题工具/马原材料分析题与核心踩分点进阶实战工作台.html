@@ -1,0 +1,3449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="charter">
+  <title>考研政治马原第34题材料分析实战交互工作台</title>
+
+  <!-- Approved Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Approved Lucide Icons -->
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces - Charter Theme */
+      --background: #f7f4ec;               /* warm cream paper */
+      --surface-container-low: #fffdf8;    /* bright leaf: cards, active editors */
+      --surface-container: #ece5d4;        /* deeper cream: buttons, panels */
+      --surface-container-high: #e3dac4;   /* header bands, hover fill */
+
+      /* Ink */
+      --on-surface: #1c1f26;               /* near-black ink */
+      --on-surface-variant: #4f5360;       /* graphite: captions, secondary text */
+
+      /* Rules & Borders */
+      --outline: #b08d57;                  /* brass: accents, active borders */
+      --outline-variant: #d9cfb8;          /* pale brass: hairline dividers */
+
+      /* Accents */
+      --primary: #14213d;                  /* deep navy: banners, primary buttons */
+      --on-primary: #f7f4ec;               /* cream on navy */
+      --primary-container: #e3e6ee;        /* pale navy wash: selection */
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;                /* bottle green: points earned, high scores */
+      --on-secondary: #ffffff;
+      --tertiary: #8a6a35;                 /* dark brass: tags, subtle highlights */
+      --error: #9b2c2c;                    /* crimson: traps, point deductions */
+      --on-error: #f7f4ec;
+      --warning: #b45309;                  /* amber alert */
+      --focus-ring: #b08d57;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Typography */
+      --font-headline: 'Noto Serif SC', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      --font-label: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Radii & Transitions */
+      --radius-sm: 3px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 200ms;
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Global Header Band */
+    .top-navy-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: 0 4px 12px rgba(20, 33, 61, 0.15);
+    }
+
+    .top-band-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .brand-tagline {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--outline);
+      font-weight: 600;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      background: rgba(176, 141, 87, 0.25);
+      border: 1px solid var(--outline);
+      color: var(--background);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .header-quick-stats {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 253, 248, 0.08);
+      border: 1px solid rgba(217, 207, 184, 0.25);
+      border-radius: var(--radius-sm);
+      padding: var(--space-xs) var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.85rem;
+    }
+
+    .stat-pill-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--outline);
+      font-size: 1rem;
+    }
+
+    /* Main Container */
+    .app-viewport {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+    }
+
+    /* Primary Navigation Tabs */
+    .module-nav-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--outline-variant);
+      margin-bottom: var(--space-lg);
+      gap: var(--space-xs);
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-xs) 0 var(--space-xs);
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      border: 1px solid var(--outline-variant);
+      border-bottom: 2px solid var(--outline);
+    }
+
+    .module-tab-btn {
+      background: transparent;
+      border: none;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 3px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    }
+
+    .module-tab-btn:hover {
+      color: var(--primary);
+      background-color: var(--surface-container);
+    }
+
+    .module-tab-btn.active {
+      color: var(--primary);
+      background-color: var(--background);
+      border-bottom: 3px solid var(--primary);
+      font-weight: 700;
+    }
+
+    .tab-badge {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: 0.75rem;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+    }
+
+    .module-tab-btn.active .tab-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Module Section Views */
+    .module-view {
+      display: none;
+    }
+
+    .module-view.active {
+      display: block;
+      animation: fadeIn var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Grid Layouts for Workbench */
+    .workbench-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .workbench-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Cards & Frames */
+    .academic-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      box-shadow: 0 2px 6px rgba(28, 31, 38, 0.04);
+      position: relative;
+    }
+
+    .academic-card-header {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-container);
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .academic-card-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .academic-card-body {
+      padding: var(--space-lg);
+    }
+
+    /* Case Selector Bar */
+    .case-selector-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .case-pick-btn {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .case-pick-btn:hover {
+      border-color: var(--outline);
+      background: var(--surface-container);
+    }
+
+    .case-pick-btn.active {
+      border: 2px solid var(--primary);
+      background: var(--primary-container);
+      box-shadow: 0 3px 8px rgba(20, 33, 61, 0.12);
+    }
+
+    .case-btn-topic {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--tertiary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .case-pick-btn.active .case-btn-topic {
+      color: var(--primary);
+    }
+
+    .case-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      line-height: 1.4;
+    }
+
+    .case-btn-meta {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      gap: var(--space-sm);
+    }
+
+    /* Material Reading Section */
+    .material-box {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: var(--on-surface);
+      background: var(--background);
+      padding: var(--space-lg);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-md);
+      white-space: normal;
+    }
+
+    .material-box p {
+      margin-bottom: var(--space-md);
+      text-indent: 2em;
+    }
+
+    .material-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Keyword Highlights within Material */
+    .mat-kw {
+      background: rgba(176, 141, 87, 0.2);
+      border-bottom: 2px solid var(--outline);
+      padding: 1px 4px;
+      border-radius: 2px;
+      font-weight: 600;
+      cursor: help;
+      position: relative;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mat-kw:hover {
+      background: rgba(176, 141, 87, 0.45);
+    }
+
+    .mat-kw::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.75rem;
+      line-height: 1.4;
+      padding: 6px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity var(--dur-short) var(--ease-out);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      z-index: 20;
+    }
+
+    .mat-kw:hover::after {
+      opacity: 1;
+    }
+
+    .material-guide-pill {
+      background: var(--surface-container);
+      border-left: 4px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Sub-question Tabs */
+    .question-nav-group {
+      display: flex;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--radius-sm);
+    }
+
+    .q-tab-btn {
+      flex: 1;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .q-tab-btn.active {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    .prompt-box {
+      background: var(--primary-container);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-md);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: var(--space-md);
+    }
+
+    .prompt-box-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .prompt-box-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    /* Drafting Workspace */
+    .editor-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-sm);
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .editor-timer {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      background: var(--surface-container);
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .editor-timer-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--primary);
+      display: inline-flex;
+    }
+
+    .editor-mode-toggle {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    .btn-toggle-mini {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: var(--on-surface-variant);
+    }
+
+    .btn-toggle-mini.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Structured Draft Inputs */
+    .structured-draft-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .draft-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .draft-field-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .draft-field-label span.badge {
+      background: var(--surface-container-high);
+      color: var(--tertiary);
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 2px;
+    }
+
+    .draft-textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-sm);
+      resize: vertical;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .draft-textarea:focus {
+      outline: none;
+      border-color: var(--outline);
+      box-shadow: 0 0 0 2px rgba(176, 141, 87, 0.25);
+    }
+
+    .draft-textarea.single-large {
+      min-height: 240px;
+    }
+
+    .draft-footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-md);
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .word-counter-tag {
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--on-surface-variant);
+    }
+
+    .word-counter-tag.warn {
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    /* Action Buttons */
+    .action-btn-group {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .btn-academic {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn-academic:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary-action {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary-action:hover {
+      background: #0d172c;
+    }
+
+    .btn-secondary-action {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-secondary-action:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .btn-outline-brass {
+      background: transparent;
+      color: var(--tertiary);
+      border-color: var(--outline);
+    }
+
+    .btn-outline-brass:hover {
+      background: rgba(176, 141, 87, 0.1);
+    }
+
+    /* Diagnosis & Scoring Panel */
+    .rubric-diagnostic-panel {
+      margin-top: var(--space-lg);
+      border-top: 2px dashed var(--outline);
+      padding-top: var(--space-lg);
+      display: none;
+    }
+
+    .rubric-diagnostic-panel.visible {
+      display: block;
+      animation: fadeIn var(--dur-short) var(--ease-out);
+    }
+
+    .standard-answer-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--tertiary);
+      border-radius: var(--radius-sm);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      font-size: 0.93rem;
+      line-height: 1.75;
+    }
+
+    .standard-answer-box h4 {
+      font-family: var(--font-headline);
+      color: var(--primary);
+      font-size: 1rem;
+      margin-bottom: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .scoring-formula-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: rgba(176, 141, 87, 0.15);
+      color: var(--tertiary);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .std-p-part {
+      margin-bottom: var(--space-sm);
+    }
+
+    .std-p-part strong {
+      color: var(--primary);
+    }
+
+    .std-p-part mark.key {
+      background: #fbf3d5;
+      color: #78350f;
+      padding: 1px 4px;
+      font-weight: 700;
+      border-bottom: 2px solid #b45309;
+    }
+
+    /* Interactive Scoring Rubric */
+    .rubric-table-wrap {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+
+    .rubric-table-header {
+      background: var(--surface-container-high);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: 36px 1fr 90px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .rubric-item-row {
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: 36px 1fr 90px;
+      align-items: center;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .rubric-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .rubric-item-row:hover {
+      background: var(--surface-container);
+    }
+
+    .rubric-item-row.checked {
+      background: rgba(45, 90, 74, 0.08);
+    }
+
+    .rubric-item-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .rubric-item-content {
+      padding-right: var(--space-sm);
+    }
+
+    .rubric-item-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: 2px;
+    }
+
+    .rubric-item-desc {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .rubric-item-score {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      text-align: right;
+    }
+
+    .rubric-item-row.checked .rubric-item-score {
+      color: var(--secondary);
+    }
+
+    /* Score Summary Banner */
+    .score-summary-bar {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--radius-md);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-md);
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .score-summary-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .score-circle-display {
+      font-family: var(--font-mono);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--outline);
+      background: rgba(255,255,255,0.08);
+      border: 2px solid var(--outline);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius-sm);
+    }
+
+    .score-verdict-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .score-verdict-sub {
+      font-size: 0.8rem;
+      color: var(--surface-container);
+    }
+
+    /* Trap / Warning Card */
+    .trap-alert-card {
+      background: #fdf5f5;
+      border: 1px solid #f0cccc;
+      border-left: 4px solid var(--error);
+      border-radius: var(--radius-sm);
+      padding: var(--space-md);
+      font-size: 0.85rem;
+      color: #63171b;
+      margin-bottom: var(--space-md);
+    }
+
+    .trap-alert-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* ========================================================
+       MODULE 2: CLOZE MEMORIZATION DRILL (挖空自测)
+       ======================================================== */
+    .cloze-hero-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-lg);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .cloze-filters {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .cloze-filter-btn {
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .cloze-filter-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .cloze-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .cloze-progress-bar-bg {
+      width: 140px;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .cloze-progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .cloze-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 640px) {
+      .cloze-list-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .cloze-item-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .cloze-item-card:hover {
+      border-color: var(--outline);
+    }
+
+    .cloze-item-card.mastered {
+      border-left: 4px solid var(--secondary);
+    }
+
+    .cloze-item-card.need-review {
+      border-left: 4px solid var(--error);
+    }
+
+    .cloze-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .cloze-chapter-badge {
+      background: var(--surface-container);
+      padding: 1px 6px;
+      border-radius: 2px;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .cloze-sentence-text {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--on-surface);
+    }
+
+    /* Cloze Input styling */
+    .cloze-blank-input {
+      display: inline-block;
+      min-width: 80px;
+      max-width: 140px;
+      padding: 2px 6px;
+      border: none;
+      border-bottom: 2px solid var(--outline);
+      background: rgba(176, 141, 87, 0.12);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-align: center;
+      border-radius: 2px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .cloze-blank-input:focus {
+      outline: none;
+      background: rgba(176, 141, 87, 0.25);
+      border-bottom-color: var(--primary);
+    }
+
+    .cloze-blank-input.correct {
+      background: rgba(45, 90, 74, 0.15);
+      border-bottom-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .cloze-blank-input.wrong {
+      background: rgba(155, 44, 44, 0.12);
+      border-bottom-color: var(--error);
+      color: var(--error);
+    }
+
+    .cloze-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: 1px dashed var(--outline-variant);
+    }
+
+    .cloze-ans-reveal {
+      font-size: 0.8rem;
+      color: var(--tertiary);
+      display: none;
+      font-weight: 600;
+    }
+
+    .cloze-ans-reveal.shown {
+      display: inline-block;
+    }
+
+    .cloze-mini-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-icon-subtle {
+      background: transparent;
+      border: none;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-icon-subtle:hover {
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+
+    .btn-icon-subtle.star-active {
+      color: #d97706;
+    }
+
+    /* ========================================================
+       MODULE 3: FORMULA & RADAR (答题公式与避坑雷达)
+       ======================================================== */
+    .formula-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+    }
+
+    @media (max-width: 900px) {
+      .formula-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .formula-step-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+      position: relative;
+    }
+
+    .formula-step-card::before {
+      content: attr(data-step);
+      position: absolute;
+      top: -10px;
+      left: var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .formula-step-title {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .template-code-box {
+      background: #1e2430;
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: var(--space-md);
+      border-radius: var(--radius-sm);
+      line-height: 1.7;
+      margin: var(--space-sm) 0;
+      border-left: 3px solid var(--outline);
+    }
+
+    .template-code-box span.hl {
+      color: #f6ad55;
+      font-weight: 700;
+    }
+
+    .template-code-box span.var {
+      color: #63b3ed;
+      text-decoration: underline;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: var(--space-sm);
+    }
+
+    .comparison-table th {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 12px;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .comparison-table td {
+      padding: 8px 12px;
+      border: 1px solid var(--outline-variant);
+      vertical-align: top;
+      background: var(--surface-container-low);
+    }
+
+    .badge-diff-red {
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    .badge-diff-green {
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    /* ========================================================
+       MODULE 4: REVIEW NOTEBOOK & STATS (复习库与学情档案)
+       ======================================================== */
+    .stats-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .stat-hero-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-hero-label {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .stat-hero-val {
+      font-family: var(--font-mono);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-hero-sub {
+      font-size: 0.75rem;
+      color: var(--tertiary);
+    }
+
+    .notebook-archive-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .archive-item-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .archive-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-xs);
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .archive-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .archive-time {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: var(--on-surface-variant);
+    }
+
+    .archive-body-text {
+      font-size: 0.88rem;
+      color: var(--on-surface);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-sm);
+      margin: var(--space-xs) 0;
+      white-space: pre-wrap;
+    }
+
+    /* Toast Notification */
+    .toast-pop {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--outline);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      font-size: 0.88rem;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      gap: var(--space-sm);
+      animation: toastIn var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes toastIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Modal / Dialog */
+    .confirm-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(20, 33, 61, 0.45);
+      backdrop-filter: blur(2px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .confirm-modal-box {
+      background: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      max-width: 440px;
+      width: 90%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    /* Utilities */
+    .u-hide { display: none !important; }
+    .u-brass { color: var(--tertiary); }
+    .u-green { color: var(--secondary); }
+    .u-red { color: var(--error); }
+    .u-navy { color: var(--primary); }
+
+    /* Print optimization */
+    @media print {
+      .top-navy-band, .module-nav-tabs, .case-selector-bar, .action-btn-group, .editor-toolbar {
+        display: none !important;
+      }
+      .academic-card {
+        border: none;
+        box-shadow: none;
+      }
+      body {
+        background: white;
+        color: black;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Institutional Header Band -->
+  <header class="top-navy-band">
+    <div class="top-band-inner">
+      <div class="brand-title-wrap">
+        <span class="brand-tagline">全国硕士研究生统一招生考试 · 思想政治理论精准备考</span>
+        <div class="brand-title">
+          <span>马原第34题材料分析实战交互工作台</span>
+          <span class="brand-badge">2026冲刺版</span>
+        </div>
+      </div>
+      <div class="header-quick-stats">
+        <div class="stat-pill" title="已完成自查评估的母题数量">
+          <span>已评测母题:</span>
+          <span class="stat-pill-num" id="headerDoneCases">0 / 4</span>
+        </div>
+        <div class="stat-pill" title="踩分金句掌握率">
+          <span>金句通关率:</span>
+          <span class="stat-pill-num" id="headerClozeRate">0%</span>
+        </div>
+        <div class="stat-pill" title="重点收录题目">
+          <span>复习库收藏:</span>
+          <span class="stat-pill-num" id="headerBookmarkCount">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- App Main Viewport -->
+  <main class="app-viewport">
+
+    <!-- Primary Nav Tabs -->
+    <nav class="module-nav-tabs" role="tablist" aria-label="核心训练模块">
+      <button class="module-tab-btn active" onclick="switchMainTab('tabCases')" id="navBtnCases">
+        <i data-lucide="book-open-check"></i>
+        <span>母题实操与阅卷诊断</span>
+        <span class="tab-badge">4套核心题</span>
+      </button>
+      <button class="module-tab-btn" onclick="switchMainTab('tabCloze')" id="navBtnCloze">
+        <i data-lucide="pen-tool"></i>
+        <span>核心高光金句挖空自测</span>
+        <span class="tab-badge" id="clozeCountBadge">24题</span>
+      </button>
+      <button class="module-tab-btn" onclick="switchMainTab('tabFormula')" id="navBtnFormula">
+        <i data-lucide="compass"></i>
+        <span>三段论解题法与避坑雷达</span>
+      </button>
+      <button class="module-tab-btn" onclick="switchMainTab('tabArchive')" id="navBtnArchive">
+        <i data-lucide="bookmark-check"></i>
+        <span>重难点复习库与档案</span>
+        <span class="tab-badge" id="archiveCountBadge">0</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================
+         VIEW 1: CASES SIMULATION & RUBRIC DIAGNOSIS
+         ======================================================== -->
+    <section class="module-view active" id="tabCases">
+
+      <!-- Case Selection Horizontal Bar -->
+      <div class="case-selector-bar" id="caseSelectorContainer">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Split Screen: Left Material vs Right Drafting & Rubric -->
+      <div class="workbench-split">
+
+        <!-- Left Column: Material Reading & Examination Radar -->
+        <div class="academic-card">
+          <div class="academic-card-header">
+            <div class="academic-card-title">
+              <i data-lucide="file-text"></i>
+              <span id="caseCardTitle">材料深度剖析区</span>
+            </div>
+            <div style="display: flex; gap: var(--space-xs);">
+              <button class="btn-academic btn-secondary-action" onclick="toggleKeywordTips()" id="btnToggleTip" title="开启或关闭材料哲学映射提示">
+                <i data-lucide="sparkles"></i> 哲学映射提示: 开
+              </button>
+              <button class="btn-academic btn-outline-brass" onclick="toggleBookmarkCase()" id="btnBookmarkCase" title="加入重点复习库">
+                <i data-lucide="bookmark"></i> 收藏
+              </button>
+            </div>
+          </div>
+
+          <div class="academic-card-body">
+            <!-- Exam Positioning Tag -->
+            <div class="material-guide-pill" id="caseMetaInfoPill">
+              <i data-lucide="target"></i>
+              <span id="caseMetaScope">考点定位：唯物辩证法核心 · 主要矛盾与辩证否定观</span>
+            </div>
+
+            <!-- Material Body with Hover Tips -->
+            <div class="material-box" id="caseMaterialBox">
+              <!-- Material paragraphs injected by JS -->
+            </div>
+
+            <!-- Analytical Radar Box -->
+            <div class="prompt-box">
+              <div class="prompt-box-label">
+                <span><i data-lucide="compass"></i> 审题三步定乾坤</span>
+                <span class="u-brass" id="caseStandardRatio">近五年考频：★★★★★ (超高频母题)</span>
+              </div>
+              <div style="font-size: 0.88rem; line-height: 1.6;" id="caseAnalysisHint">
+                <strong>① 定板块：</strong>唯物辩证法（矛盾论、发展观）；<br>
+                <strong>② 抓题眼：</strong>“既统揽全局又抓住要害”、“在突破中保持基因传承”；<br>
+                <strong>③ 联原理：</strong>主要矛盾与次要矛盾辩证关系；辩证否定观（扬弃）。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Drafting, Word Counter & Diagnostic Rubric -->
+        <div class="academic-card">
+          <div class="academic-card-header">
+            <div class="academic-card-title">
+              <i data-lucide="edit-3"></i>
+              <span>考生作答与采分诊断</span>
+            </div>
+            <div class="editor-timer">
+              <i data-lucide="clock"></i>
+              <span id="timerDisplay">15:00</span>
+              <button class="editor-timer-btn" onclick="toggleTimer()" id="timerControlBtn" title="开始/暂停答题倒计时">
+                <i data-lucide="play" id="timerIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="academic-card-body">
+            <!-- Sub-question Navigation -->
+            <div class="question-nav-group" id="questionNavGroup">
+              <button class="q-tab-btn active" onclick="switchSubQuestion(0)" id="qBtn0">
+                设问 (1) [5分]
+              </button>
+              <button class="q-tab-btn" onclick="switchSubQuestion(1)" id="qBtn1">
+                设问 (2) [5分]
+              </button>
+            </div>
+
+            <!-- Current Prompt Box -->
+            <div class="prompt-box" style="background: var(--surface-container);">
+              <div class="prompt-box-label">
+                <span id="subPromptLabel">设问 (1) 题干</span>
+                <span class="u-green" style="font-weight: 700;">满分: 5 分</span>
+              </div>
+              <div class="prompt-box-text" id="subPromptText">
+                载入设问内容中...
+              </div>
+            </div>
+
+            <!-- Editor Toolbar & Mode Switch -->
+            <div class="editor-toolbar">
+              <div class="editor-mode-toggle">
+                <span style="font-size: 0.8rem; font-weight: 600; color: var(--on-surface-variant); margin-right: 4px;">作答模式:</span>
+                <button class="btn-toggle-mini active" onclick="setDraftMode('structured')" id="btnModeStructured">标准三段论填答</button>
+                <button class="btn-toggle-mini" onclick="setDraftMode('free')" id="btnModeFree">考场答题纸自由作答</button>
+              </div>
+              <button class="btn-academic btn-secondary-action" onclick="loadDraftOutline()" style="padding: 2px 8px; font-size: 0.78rem;" title="快速加载三段论骨架提示词">
+                <i data-lucide="wand-2"></i> 载入骨架
+              </button>
+            </div>
+
+            <!-- Structured Input Form -->
+            <div class="structured-draft-wrap" id="structuredEditorWrap">
+              <div class="draft-field-group">
+                <label class="draft-field-label">
+                  <span>① 哲学原理表述（帽子）</span>
+                  <span class="badge">必背准确原话 · 占2分</span>
+                </label>
+                <textarea class="draft-textarea" id="inputPrinciple" placeholder="例如：唯物辩证法认为，主要矛盾在事物发展过程中居于支配地位，对事物发展起决定作用……" oninput="handleDraftInput()"></textarea>
+              </div>
+
+              <div class="draft-field-group">
+                <label class="draft-field-label">
+                  <span>② 方法论指导要求（身子）</span>
+                  <span class="badge">原则要求 · 占1分</span>
+                </label>
+                <textarea class="draft-textarea" id="inputMethod" placeholder="例如：这要求我们坚持两点论与重点论相统一，既要全面看问题，又要抓关键、抓重点、集中力量解决主要矛盾……" oninput="handleDraftInput()"></textarea>
+              </div>
+
+              <div class="draft-field-group">
+                <label class="draft-field-label">
+                  <span>③ 结合材料情境阐释（鞋子）</span>
+                  <span class="badge">扣紧材料主体行为 · 占2分</span>
+                </label>
+                <textarea class="draft-textarea" id="inputMaterial" placeholder="例如：材料中科研攻关团队瞄准芯片卡脖子核心技术进行攻关，同时协调上下游产业链，正是做到了抓主要矛盾与统筹兼顾的辩证统一……" oninput="handleDraftInput()"></textarea>
+              </div>
+            </div>
+
+            <!-- Freeform Input Form (Alternative) -->
+            <div class="structured-draft-wrap u-hide" id="freeformEditorWrap">
+              <div class="draft-field-group">
+                <label class="draft-field-label">
+                  <span>答题卡模拟输入区</span>
+                  <span class="badge">考场真实排版</span>
+                </label>
+                <textarea class="draft-textarea single-large" id="inputFreeform" placeholder="请在此完整书写你的答案（遵循：原理 -> 方法论 -> 结合材料 三段论）..." oninput="handleDraftInput()"></textarea>
+              </div>
+            </div>
+
+            <!-- Word count & actions -->
+            <div class="draft-footer-bar">
+              <div class="word-counter-tag" id="draftWordCount">
+                当前字数: 0 字 (建议 200~280 字)
+              </div>
+              <div class="action-btn-group">
+                <button class="btn-academic btn-secondary-action" onclick="clearCurrentDraft()">
+                  <i data-lucide="rotate-ccw"></i> 清空重写
+                </button>
+                <button class="btn-academic btn-primary-action" onclick="toggleRubricDiagnosis()">
+                  <i data-lucide="check-circle-2"></i> 一键对照标答与踩分自查
+                </button>
+              </div>
+            </div>
+
+            <!-- ==============================================
+                 DIAGNOSIS & SELF-SCORING PANEL (EXPANDABLE)
+                 ============================================== -->
+            <div class="rubric-diagnostic-panel" id="rubricDiagnosticPanel">
+
+              <!-- Official Standard Answer Box -->
+              <div class="standard-answer-box">
+                <h4>
+                  <span><i data-lucide="file-check"></i> 阅卷组官方标准参考答案（精解）</span>
+                  <span class="scoring-formula-tag">踩分词已设高亮</span>
+                </h4>
+                <div id="standardAnswerContent">
+                  <!-- Injected by JS -->
+                </div>
+              </div>
+
+              <!-- Interactive Scoring Checklist -->
+              <div class="rubric-table-wrap">
+                <div class="rubric-table-header">
+                  <span>自查</span>
+                  <span>采分要点与踩分术语标准 (Rubric)</span>
+                  <span style="text-align: right;">分值</span>
+                </div>
+                <div id="rubricChecklistRows">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+
+              <!-- Score Summary Bar -->
+              <div class="score-summary-bar">
+                <div class="score-summary-left">
+                  <div class="score-circle-display" id="calculatedScoreDisplay">
+                    0.0
+                  </div>
+                  <div>
+                    <div class="score-verdict-title" id="scoreVerdictTitle">尚未自查勾选</div>
+                    <div class="score-verdict-sub" id="scoreVerdictSub">请根据你的实际作答，如实勾选上方采分点</div>
+                  </div>
+                </div>
+                <div>
+                  <button class="btn-academic btn-outline-brass" style="background: rgba(255,255,255,0.1); color: var(--on-primary); border-color: var(--outline);" onclick="saveScoreToRecord()">
+                    <i data-lucide="save"></i> 保存本次成绩到档案
+                  </button>
+                </div>
+              </div>
+
+              <!-- Trap Alert -->
+              <div class="trap-alert-card" id="trapAlertBox">
+                <div class="trap-alert-title">
+                  <i data-lucide="alert-triangle"></i>
+                  <span>阅卷失分雷区警示</span>
+                </div>
+                <div id="trapAlertContent">
+                  载入雷区警示中...
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================
+         VIEW 2: CLOZE MEMORIZATION DRILL (高光金句挖空自测)
+         ======================================================== -->
+    <section class="module-view" id="tabCloze">
+
+      <!-- Cloze Dashboard Header -->
+      <div class="cloze-hero-bar">
+        <div>
+          <h2 style="font-family: var(--font-headline); font-size: 1.25rem; color: var(--primary); margin-bottom: 4px;">
+            马原全八章·材料分析核心高光金句与术语挖空
+          </h2>
+          <p style="font-size: 0.85rem; color: var(--on-surface-variant);">
+            专攻考研政治第34题必须一字不差默写的得分词（支持键盘即时判定、一键揭晓与错题重练）。
+          </p>
+        </div>
+        <div class="cloze-progress-wrap">
+          <div style="text-align: right;">
+            <div style="font-size: 0.75rem; color: var(--on-surface-variant); font-weight: 600;">已通关金句</div>
+            <div style="font-family: var(--font-mono); font-weight: 700; color: var(--secondary);" id="clozeStatText">0 / 24 (0%)</div>
+          </div>
+          <div class="cloze-progress-bar-bg" title="挖空完成进度">
+            <div class="cloze-progress-fill" id="clozeProgressBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter Filters & Operations -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md); flex-wrap: wrap; gap: var(--space-sm);">
+        <div class="cloze-filters" id="clozeFilterContainer">
+          <button class="cloze-filter-btn active" onclick="filterClozeChapter('all')">全八章通测</button>
+          <button class="cloze-filter-btn" onclick="filterClozeChapter('ch2')">第2章：辩证法与唯物论</button>
+          <button class="cloze-filter-btn" onclick="filterClozeChapter('ch3')">第3章：认识论核心</button>
+          <button class="cloze-filter-btn" onclick="filterClozeChapter('ch4')">第4章：唯物史观</button>
+          <button class="cloze-filter-btn" onclick="filterClozeChapter('ch56')">第5-6章：政经核心</button>
+          <button class="cloze-filter-btn" onclick="filterClozeChapter('ch78')">第7-8章：科社与理想</button>
+          <button class="cloze-filter-btn" onclick="filterClozeChapter('starred')">★ 仅看收藏错题</button>
+        </div>
+
+        <div style="display: flex; gap: var(--space-xs);">
+          <button class="btn-academic btn-secondary-action" onclick="toggleAllClozeAnswers()">
+            <i data-lucide="eye"></i> 显/隐所有答案
+          </button>
+          <button class="btn-academic btn-secondary-action" onclick="resetAllClozeInputs()">
+            <i data-lucide="rotate-ccw"></i> 一键重测
+          </button>
+        </div>
+      </div>
+
+      <!-- Cloze Grid List -->
+      <div class="cloze-list-grid" id="clozeCardsContainer">
+        <!-- Injected dynamically -->
+      </div>
+
+    </section>
+
+    <!-- ========================================================
+         VIEW 3: THREE-PART FORMULA & PITFALL RADAR
+         ======================================================== -->
+    <section class="module-view" id="tabFormula">
+
+      <div style="margin-bottom: var(--space-lg);">
+        <h2 style="font-family: var(--font-headline); font-size: 1.35rem; color: var(--primary); margin-bottom: 4px;">
+          马原第34题标准“三段论”采分模版与易混概念避坑雷达
+        </h2>
+        <p style="font-size: 0.88rem; color: var(--on-surface-variant);">
+          官方阅卷评分标准遵循“见踩分词给分、见逻辑层级给分、见材料印证给分”规则。以下为历经真题检验的标准模版与高频丢分死穴。
+        </p>
+      </div>
+
+      <div class="formula-layout">
+
+        <!-- Left: Golden Structure & Universal Formulas -->
+        <div>
+          <!-- Step 1 Card -->
+          <div class="formula-step-card" data-step="第一段 · 2分">
+            <div class="formula-step-title">
+              <i data-lucide="crown"></i>
+              <span>第一段：【哲学帽子】原理原话规范阐述</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--on-surface-variant); margin-bottom: var(--space-xs);">
+              <strong>核心要求：</strong>明确写出原理名称，杜绝杜撰自创词汇。首句亮明总观点，次句阐释内部辩证关系。
+            </p>
+            <div class="template-code-box">
+              <span class="hl">【答题公式】</span><br>
+              唯物辩证法/辩证唯物主义认识论/唯物史观认为，<span class="var">[具体哲学原理名称]</span>。<br>
+              其一，<span class="var">[原理解析要点A，如相对性/决定作用/客观性]</span>；<br>
+              其二，<span class="var">[原理解析要点B，如能动反作用/贯穿始终/转化]</span>。
+            </div>
+          </div>
+
+          <!-- Step 2 Card -->
+          <div class="formula-step-card" data-step="第二段 · 1分">
+            <div class="formula-step-title">
+              <i data-lucide="arrow-right-circle"></i>
+              <span>第二段：【方法论身子】认识与实践的行动指引</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--on-surface-variant); margin-bottom: var(--space-xs);">
+              <strong>核心要求：</strong>由“原理”自然过渡到“认识世界和改造世界”的方法论原则，通常用1~2句话提炼。
+            </p>
+            <div class="template-code-box">
+              <span class="hl">【答题公式】</span><br>
+              这一原理要求我们在认识和改造世界过程中，必须坚持<span class="var">[核心方法论，如一切从实际出发/具体问题具体分析/两点论与重点论统一]</span>，既要<span class="var">[正面做法A]</span>，又要<span class="var">[正面做法B]</span>，反对<span class="var">[形而上学/教条主义等错误倾向]</span>。
+            </div>
+          </div>
+
+          <!-- Step 3 Card -->
+          <div class="formula-step-card" data-step="第三段 · 2分">
+            <div class="formula-step-title">
+              <i data-lucide="anchor"></i>
+              <span>第三段：【材料鞋子】提取材料论据形成闭环</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--on-surface-variant); margin-bottom: var(--space-xs);">
+              <strong>核心要求：</strong>绝不能抄写大段材料，必须“抓取材料主体 + 材料行为 + 哲学关键词映射”。
+            </p>
+            <div class="template-code-box">
+              <span class="hl">【答题公式】</span><br>
+              在本题材料中，<span class="var">[材料主体，如科研人员/塞罕坝造林人/基层干部]</span>面对<span class="var">[材料困境/客观实际]</span>，没有<span class="var">[错误做法]</span>，而是<span class="var">[材料关键举措]</span>，这正是自觉遵循了<span class="var">[复述本题原理]</span>的生动体现。
+            </div>
+          </div>
+
+          <!-- Quick Templates Card -->
+          <div class="academic-card">
+            <div class="academic-card-header">
+              <div class="academic-card-title" style="font-size: 1rem;">
+                <i data-lucide="clipboard-list"></i>
+                <span>4套经典题型高频母题秒杀套路</span>
+              </div>
+            </div>
+            <div class="academic-card-body" style="font-size: 0.88rem; line-height: 1.7;">
+              <details style="margin-bottom: var(--space-sm); cursor: pointer;" open>
+                <summary style="font-weight: 700; color: var(--primary);">
+                  ① 考查“处理两难困境 / 统筹发展 / 卡脖子破局”
+                </summary>
+                <div style="background: var(--surface-container); padding: var(--space-sm); border-radius: var(--radius-sm); margin-top: 6px;">
+                  <strong>必备原理池：</strong>矛盾的普遍性与特殊性（共性与个性）；主要矛盾与次要矛盾；矛盾主要方面与次要方面；两点论与重点论相统一。
+                </div>
+              </details>
+
+              <details style="margin-bottom: var(--space-sm); cursor: pointer;">
+                <summary style="font-weight: 700; color: var(--primary);">
+                  ② 考查“科学探索 / 实验验证 / 认识深化 / 规律突破”
+                </summary>
+                <div style="background: var(--surface-container); padding: var(--space-sm); border-radius: var(--radius-sm); margin-top: 6px;">
+                  <strong>必备原理池：</strong>实践决定认识（来源/动力/目的/标准）；认识运动的两次飞跃与无限反复性；主观能动性与客观规律性的辩证统一。
+                </div>
+              </details>
+
+              <details style="margin-bottom: var(--space-sm); cursor: pointer;">
+                <summary style="font-weight: 700; color: var(--primary);">
+                  ③ 考查“造福人民 / 科技向善 / 人与自然和谐”
+                </summary>
+                <div style="background: var(--surface-container); padding: var(--space-sm); border-radius: var(--radius-sm); margin-top: 6px;">
+                  <strong>必备原理池：</strong>真理尺度与价值尺度的统一；事物的普遍联系与系统思维；度与量变质变规律。
+                </div>
+              </details>
+
+              <details style="cursor: pointer;">
+                <summary style="font-weight: 700; color: var(--primary);">
+                  ④ 考查“基层创新 / 人民伟力 / 制度改革改革发展”
+                </summary>
+                <div style="background: var(--surface-container); padding: var(--space-sm); border-radius: var(--radius-sm); margin-top: 6px;">
+                  <strong>必备原理池：</strong>人民群众是历史的创造者（首创精神）；生产力与生产关系矛盾运动；改革是社会制度的自我调整与动力。
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Pitfalls Radar & High-Frequency Confusion Matrix -->
+        <div>
+          <div class="academic-card" style="border-top: 4px solid var(--error);">
+            <div class="academic-card-header" style="background: #fdf5f5;">
+              <div class="academic-card-title" style="color: var(--error);">
+                <i data-lucide="skull"></i>
+                <span>考场致命死穴与高频易混概念矩阵</span>
+              </div>
+            </div>
+            <div class="academic-card-body">
+              <p style="font-size: 0.85rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+                统计历年第34题低分试卷，65%以上的失分并非“完全不会”，而是“用词混淆”或“错位套用”。请对照排查：
+              </p>
+
+              <!-- Comparison Table -->
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>易混概念组</th>
+                    <th>判定黄金标尺与采分区别</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="badge-diff-red">主要矛盾</span><br>vs<br>
+                      <span class="badge-diff-green">矛盾主要方面</span>
+                    </td>
+                    <td>
+                      <strong>看设问与情境指向：</strong><br>
+                      • 问<strong>“办事情/怎么做/抓工作重心/突破卡脖子”</strong> ➔ 必须写<strong>主要矛盾</strong>（主要矛盾决定事物发展进程）。<br>
+                      • 问<strong>“看问题/怎么看/评价事物性质/主流与支流”</strong> ➔ 必须写<strong>矛盾主要方面</strong>（事物的性质主要由矛盾主要方面决定）。<br>
+                      <em class="u-red">雷区：写成“事物的性质由主要矛盾决定”直接判0分！</em>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="badge-diff-red">真象</span><br>vs<br>
+                      <span class="badge-diff-green">假象与错觉</span>
+                    </td>
+                    <td>
+                      • <strong>真象与假象都是客观的</strong>，都是事物本质的表现（假象是从反面歪曲地表现本质的现象）。<br>
+                      • <strong>错觉是主观的</strong>（是主观认知错误，并非假象自身）。<br>
+                      <em class="u-red">雷区：把假象说成“纯粹主观臆造的错觉”直接失分！</em>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="badge-diff-red">两次飞跃</span><br>谁更重要？
+                    </td>
+                    <td>
+                      • 第一次飞跃：从<strong>实践到认识</strong>（感性到理性）。<br>
+                      • 第二次飞跃：从<strong>认识到实践</strong>。<br>
+                      • <strong>第二次飞跃是更为重要的飞跃！</strong> 因为改造世界是认识的最终目的，且唯有在实践中才能检验真理。
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="badge-diff-red">实践标准</span><br>确定 vs 不确定
+                    </td>
+                    <td>
+                      • <strong>确定性（绝对性）</strong>：实践是检验真理的唯一标准，不可动摇。<br>
+                      • <strong>不确定性（相对性）</strong>：具体历史阶段的实践具有局限性，不能完全驳倒或证实一切。<br>
+                      <em class="u-red">雷区：不能把一次实践的结果绝对化。</em>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="badge-diff-red">规律与能动</span><br>用词红线
+                    </td>
+                    <td>
+                      • 规律是<strong>客观的</strong>，不以人的意志为转移。<br>
+                      • 人可以<strong>发现、认识、利用</strong>规律，但<strong>绝不能“创造规律”、“改变规律”或“消灭规律”</strong>！
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Actionable Checklist -->
+              <div style="margin-top: var(--space-md); padding: var(--space-md); background: var(--surface-container-low); border: 1px solid var(--outline-variant); border-radius: var(--radius-sm);">
+                <div style="font-weight: 700; font-size: 0.88rem; color: var(--primary); margin-bottom: 6px;">
+                  考场交卷前 30 秒黄金自查口诀：
+                </div>
+                <ul style="font-size: 0.82rem; line-height: 1.6; padding-left: var(--space-md); color: var(--on-surface-variant);">
+                  <li>设问如果是两问，每问答题纸务必标清 <strong>(1)</strong> 与 <strong>(2)</strong>，分段空两格；</li>
+                  <li>每问第一行第一句必须出现<strong>黑体级哲学原理全称</strong>；</li>
+                  <li>字数严控在每问 <strong>220~260 字</strong>，字迹工整无大面积涂改；</li>
+                  <li>严禁全文只抄写试卷给定的原材料；严禁脱离材料纯粹背诵原理！</li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================
+         VIEW 4: NOTEBOOK & PERSISTENT STUDY ARCHIVE
+         ======================================================== -->
+    <section class="module-view" id="tabArchive">
+
+      <div style="margin-bottom: var(--space-lg); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+        <div>
+          <h2 style="font-family: var(--font-headline); font-size: 1.35rem; color: var(--primary); margin-bottom: 4px;">
+            考生个人备考档案与重难点复习库
+          </h2>
+          <p style="font-size: 0.88rem; color: var(--on-surface-variant);">
+            所有在工作台中编写的作答草稿、自评得分记录以及收藏的重难点母题均完整在此归集。
+          </p>
+        </div>
+        <div style="display: flex; gap: var(--space-xs);">
+          <button class="btn-academic btn-primary-action" onclick="exportStudyArchive()">
+            <i data-lucide="download"></i> 导出备考通关笔记 (.txt)
+          </button>
+          <button class="btn-academic btn-secondary-action" onclick="promptClearAllData()">
+            <i data-lucide="trash-2"></i> 重置所有记录
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Overview Hero Cards -->
+      <div class="stats-card-grid">
+        <div class="stat-hero-card">
+          <span class="stat-hero-label">已评估母题数量</span>
+          <span class="stat-hero-val" id="archiveStatDoneCases">0</span>
+          <span class="stat-hero-sub">共4套高频压轴母题</span>
+        </div>
+        <div class="stat-hero-card">
+          <span class="stat-hero-label">模拟自评平均得分</span>
+          <span class="stat-hero-val" id="archiveStatAvgScore">0.0</span>
+          <span class="stat-hero-sub">总分10分 / 全国平均约5.8分</span>
+        </div>
+        <div class="stat-hero-card">
+          <span class="stat-hero-label">金句自测通关数</span>
+          <span class="stat-hero-val" id="archiveStatClozeMastered">0</span>
+          <span class="stat-hero-sub">全八章共24个黄金踩分金句</span>
+        </div>
+        <div class="stat-hero-card">
+          <span class="stat-hero-label">重点收藏项目</span>
+          <span class="stat-hero-val" id="archiveStatBookmarkTotal">0</span>
+          <span class="stat-hero-sub">包含重难题及重点记忆句子</span>
+        </div>
+      </div>
+
+      <!-- Bookmarked / Archived Items List -->
+      <div class="academic-card">
+        <div class="academic-card-header">
+          <div class="academic-card-title">
+            <i data-lucide="folder-clock"></i>
+            <span>历次作答草稿与重点题目归档</span>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--on-surface-variant);">实时自动持久化同步</span>
+        </div>
+        <div class="academic-card-body">
+          <div class="notebook-archive-list" id="archiveCardsList">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Confirm Reset Modal -->
+  <div class="confirm-modal-overlay" id="confirmModal">
+    <div class="confirm-modal-box">
+      <h3 style="font-family: var(--font-headline); font-size: 1.15rem; color: var(--error); margin-bottom: var(--space-sm);">
+        ⚠️ 确认清除所有学习记录？
+      </h3>
+      <p style="font-size: 0.88rem; color: var(--on-surface-variant); margin-bottom: var(--space-lg); line-height: 1.6;">
+        此操作将清除你所有的草稿输入、自评得分记录以及金句挖空练习进度，数据不可恢复。
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: var(--space-sm);">
+        <button class="btn-academic btn-secondary-action" onclick="closeConfirmModal()">取消</button>
+        <button class="btn-academic" style="background: var(--error); color: white;" onclick="confirmResetAllData()">确认清空</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Element -->
+  <div class="toast-pop" id="globalToast">
+    <i data-lucide="check" id="toastIcon"></i>
+    <span id="toastMsg">操作成功</span>
+  </div>
+
+  <!-- Critical: Gemini Notebook Shim Tag before scripts -->
+  <api-shim></api-shim>
+
+  <script>
+    /* ========================================================
+       DATABASE: 4 MASTER CASES FOR KAOYAN POLITICS Q34
+       ======================================================== */
+    const MASTER_CASES = [
+      {
+        id: "case_01",
+        title: "唯物辩证法核心：关键核心技术攻坚与系统重构",
+        topicBadge: "辩证法 · 矛盾论与发展观",
+        examFreq: "五年5考 · 压轴王牌",
+        scope: "辩证法：主要矛盾与矛盾主要方面 / 两点论与重点论 / 辩证否定观（扬弃）",
+        avgScore: "5.6 / 10分",
+        hint: {
+          step1: "唯物辩证法（矛盾论、辩证否定观）",
+          step2: "“既统筹全局又牵住牛鼻子”、“在传承中打破桎梏实现自主突破”",
+          step3: "主要矛盾与次要矛盾辩证关系；辩证否定观之扬弃"
+        },
+        material: [
+          "在推进高水平科技自立自强的征程中，我国关键核心技术攻坚战全面打响。长期以来，高端芯片、工业母机、核心元器件等领域存在不同程度的“卡脖子”隐忧。面对盘根错节的产业链短板，某科研攻坚先锋团队并没有采取“撒胡椒面”式的盲目铺摊子，而是紧紧围绕最紧迫、最具带动性的“卡脖子”核心芯片工艺作为战略主攻方向，调配最优势的精锐科研力量实施重点攻坚。",
+          "与此同时，攻关团队深刻认识到，单一芯片的突破不能脱离整个软硬件生态。如果上下游材料、封装设计与操作系统跟不上，单点突破也将失去应用土壤。因此，他们在集中火力啃下“硬骨头”的同时，统筹布局原材料供应链、协同制造体系及自主开源生态建设，形成了“以点带面、多维协同”的良性攻坚格局。",
+          "在核心技术路线上，团队打破了对西方传统架构的盲目崇拜，但也并未对既有工业基础全盘否定。他们认真剖析了传统架构的底层数学逻辑与工程经验，保留其高效合理的指令集精华，坚决抛弃其封闭、冗余的旧有技术桎梏，自主创新研发出全新一代指令集架构，不仅兼容主流工业软件，性能更提升了40%。团队负责人感叹：“真正的创新突破，从来不是空中楼阁式的推倒重来，而是在传承优良基因基础上的浴火重生！”"
+        ],
+        keywords: [
+          { text: "卡脖子", tip: "反映矛盾的特殊性，是必须集中力量突破的主要矛盾。" },
+          { text: "没有采取“撒胡椒面”式的盲目铺摊子", tip: "坚持重点论，反对均衡主义和不分主次。" },
+          { text: "紧紧围绕最紧迫、最具带动性的“卡脖子”核心芯片工艺作为战略主攻方向", tip: "集中力量抓主要矛盾，抓核心与关键。" },
+          { text: "统筹布局原材料供应链、协同制造体系", tip: "坚持两点论，全面协调次要矛盾，系统观念。" },
+          { text: "并未对既有工业基础全盘否定", tip: "唯物辩证否定观：克服消极，保留积极（扬弃）。" },
+          { text: "传承优良基因基础上的浴火重生", tip: "辩证否定是发展的环节与联系的环节。" }
+        ],
+        questions: [
+          {
+            index: 0,
+            title: "运用对立统一规律关于主要矛盾和次要矛盾辩证关系原理，分析攻坚团队为何既要“聚焦核心芯片主攻方向”，又要“统筹上下游全产业链生态”？",
+            score: 5,
+            standard: {
+              principle: "唯物辩证法认为，主要矛盾在复杂事物发展过程中居于支配地位，对事物的发展起决定作用；次要矛盾处于从属地位，对事物发展也有重要影响。主要矛盾和次要矛盾相互依赖、相互影响，并在一定条件下相互转化。",
+              methodology: "这一原理要求我们在工作中坚持两点论和重点论的统一。既要全面看问题，统筹兼顾次要矛盾；又要善于抓住重点、抓住关键，集中力量解决主要矛盾。反对不分主次的形而上学“均衡论”和只见局部忽视全局的“一点论”。",
+              application: "材料中攻坚团队紧紧咬住最紧迫的核心芯片工艺作为战略主攻方向，正是抓住了制约科技突破的主要矛盾；同时统筹布局原材料与上下游产业生态，做到了统筹兼顾次要矛盾，从而实现了“以点带面、多维协同”的突破。"
+            },
+            rubric: [
+              { id: "r_c1_q1_p1", title: "准确写出主要矛盾地位与决定作用", desc: "阐述主要矛盾居支配地位，对事物发展起决定作用", pts: 1.0 },
+              { id: "r_c1_q1_p2", title: "准确写出次要矛盾地位及两者相互影响转化", desc: "次要矛盾处于从属地位，主次矛盾相互制约并在一定条件下转化", pts: 1.0 },
+              { id: "r_c1_q1_m", title: "准确提出两点论与重点论相统一方法论", desc: "写出既要抓重点/关键，又要全面统筹兼顾，反对均衡论与一点论", pts: 1.0 },
+              { id: "r_c1_q1_a1", title: "结合材料分析抓主攻方向（体现重点论/抓主要矛盾）", desc: "点明攻关核心芯片正是集中力量解决制约发展的关键主要矛盾", pts: 1.0 },
+              { id: "r_c1_q1_a2", title: "结合材料分析统筹上下游生态（体现两点论/兼顾次要矛盾）", desc: "点明布局产业链与操作系统是兼顾次要矛盾，避免孤军深入", pts: 1.0 }
+            ],
+            trap: "【混淆致命伤】：许多考生误写成“矛盾的主要方面和次要方面”。切记：设问是关于工作怎么推进、任务怎么突破（办事情、抓工作重心），必须用主要矛盾与次要矛盾！若用来评价事物性质好坏（如科技利与弊），才用矛盾主次方面！"
+          },
+          {
+            index: 1,
+            title: "结合材料，说明唯物辩证否定观对我们在高水平科技自立自强中处理“传统基础与自主突破”关系的启示。",
+            score: 5,
+            standard: {
+              principle: "唯物辩证法认为，辩证否定是事物的自我否定，是事物发展的环节，也是事物联系的环节。辩证否定的实质是“扬弃”，即新事物对旧事物既克服又保留，克服旧事物中消极腐朽的东西，保留旧事物中积极合理的因素。",
+              methodology: "这一原理要求我们必须采取科学分析的态度对待传统与外来经验，坚持批判与继承的统一。既不能肯定一切，盲目崇拜、照搬照抄；也不能否定一切，搞历史虚无主义和全盘抛弃。",
+              application: "在科技自主攻关中，团队剖析传统架构并保留其指令集精华（保留与继承），坚决抛弃其封闭冗余的桎梏（克服），实现了自主创新突破。这正是坚持了辩证否定观的“扬弃”，做到了推陈出新、浴火重生。"
+            },
+            rubric: [
+              { id: "r_c1_q2_p1", title: "完整阐述辩证否定是发展的环节与联系的环节", desc: "写出辩证否定是自我否定，是发展与联系的环节", pts: 1.0 },
+              { id: "r_c1_q2_p2", title: "准确点出辩证否定的实质是“扬弃”", desc: "写出扬弃即克服与保留的统一，克服消极、保留积极", pts: 1.0 },
+              { id: "r_c1_q2_m", title: "方法论：反对肯定一切与否定一切", desc: "提出坚持批判与继承相统一，科学分析，反对盲目崇拜或全盘否定", pts: 1.0 },
+              { id: "r_c1_q2_a1", title: "结合材料分析对传统合理精华的保留与继承", desc: "指出团队吸纳底层数学逻辑与高效指令集经验", pts: 1.0 },
+              { id: "r_c1_q2_a2", title: "结合材料分析对旧有桎梏的克服与全新自主突破", desc: "指出破除封闭冗余桎梏，研发全新架构体现了扬弃推陈出新", pts: 1.0 }
+            ],
+            trap: "【口诀与失分点】：考生极易漏掉“发展的环节和联系的环节”这句话（扣1分）；另外把“扬弃”简单写成“抛弃”或“放弃”（直接扣除实质分）。"
+          }
+        ]
+      },
+      {
+        id: "case_02",
+        title: "认识论巅峰：深空探测月壤解密与科学认知飞跃",
+        topicBadge: "认识论 · 认识运动与真理价值",
+        examFreq: "五年4考 · 核心命题母体",
+        scope: "认识论：实践对认识的决定作用 / 认识的两次飞跃 / 认识的反复性与无限性 / 真理尺度与价值尺度统一",
+        avgScore: "5.8 / 10分",
+        hint: {
+          step1: "辩证唯物主义认识论",
+          step2: "“从采集样本到推翻旧理论”、“技术研发最终服务民生与国家战略”",
+          step3: "实践是认识的来源与动力；认识运动两次飞跃；真理尺度与价值尺度辩证统一"
+        },
+        material: [
+          "嫦娥六号探测器在人类历史上首次实现月球背面采样返回，带回了极其珍贵的月背样品。过去数十年来，国际科学界依据早期的远距离光谱探测和阿波罗采样数据，普遍认为月球在约30亿年前火山活动就已完全停滞，月球被视作一颗地质活动早已死寂的星球。",
+          "然而，我国科研团队利用超高空间分辨定年技术，对嫦娥六号带回的年轻玄武岩岩屑进行系统微区分析，惊人地测定出月背火山喷发的年龄为28.3亿年，将月球火山活动的寿命足足向后推迟了约2亿年！这一实证成果彻底刷新了人类关于月球热演化和岩浆演化的传统认知框架。目前，科学家们正依托更先进的实验手段，向“月球背面水冰存在形态”、“月球磁场消失之谜”等更深邃的科学前沿继续发起冲锋。",
+          "不仅如此，科研团队在月球探测中攻克的一系列极端深空环境下的材料耐磨技术、超宽温区能源转化技术，已经迅速转化为民用高端医疗器械、特种工程装备和新能源储能电池的核心部件。首席科学家表示：“探索未知宇宙不仅是为了叩问科学真理、揭示自然法则，更是为了推动技术落地，让顶尖科技成果增进亿万人民福祉，实现国家自立自强。”"
+        ],
+        keywords: [
+          { text: "首次实现月球背面采样返回，带回了极其珍贵的月背样品", tip: "实践是认识的来源，直接获取第一手丰富感性材料。" },
+          { text: "彻底刷新了人类关于月球热演化和岩浆演化的传统认知框架", tip: "实践是认识发展的动力，不断推动认识深化。" },
+          { text: "向更深邃的科学前沿继续发起冲锋", tip: "认识运动具有反复性和无限性，是一个不断深化的过程。" },
+          { text: "将极端环境下的技术转化为高端医疗器械与储能电池", tip: "认识运动的第二次飞跃：从认识到实践，改造客观世界。" },
+          { text: "叩问科学真理、揭示自然法则", tip: "坚持真理尺度：遵循客观规律，追求客观真理。" },
+          { text: "让顶尖科技成果增进亿万人民福祉", tip: "坚持价值尺度：符合人的合理利益与社会发展需要。" }
+        ],
+        questions: [
+          {
+            index: 0,
+            title: "运用实践与认识辩证关系原理，说明科学家对月球演化历史的认识是如何深化与发展的？",
+            score: 5,
+            standard: {
+              principle: "唯物主义认识论认为，实践是认识的基础，实践决定认识。实践是认识的来源、认识发展的动力、检验认识真理性的唯一标准和认识的目的。认识运动是一个从实践到认识、再从认识到实践的不断反复和无限发展的辩证过程。",
+              methodology: "这一原理要求我们必须坚持实践第一的观点，一切从实际出发，理论联系实际。在实践中检验和发展真理，勇于破除主观教条，随着实践的发展不断推进认识创新。",
+              application: "探月团队通过嫦娥六号月背取样的实践活动获得了第一手实证样本，推动了对月球火山活动寿命认知的重大突破（实践是认识来源和动力）；测定数据刷新了过去传统假说并继续向新未知探索，体现了人类认识是随着实践发展而不断向前发展的无限飞跃过程。"
+            },
+            rubric: [
+              { id: "r_c2_q1_p1", title: "完整写明实践决定认识的四个方面", desc: "写出实践是认识的来源、动力、目的和唯一检验标准", pts: 1.0 },
+              { id: "r_c2_q1_p2", title: "阐述认识运动的反复性与无限性发展过程", desc: "写出认识运动是实践、认识、再实践、再认识的无限螺旋上升", pts: 1.0 },
+              { id: "r_c2_q1_m", title: "方法论：坚持实践第一，在实践中认识和发展真理", desc: "强调实践第一观点，反对经验固步自封", pts: 1.0 },
+              { id: "r_c2_q1_a1", title: "结合材料分析月壤取样推动旧认识被突破", desc: "点明月背采样为认识提供全新手段和动力，改写了30亿年死寂的旧假说", pts: 1.0 },
+              { id: "r_c2_q1_a2", title: "结合材料分析科学家向更深邃领域持续探索", desc: "点明向水冰、磁场之谜冲锋体现了认识无限深化的过程", pts: 1.0 }
+            ],
+            trap: "【踩分遗漏】：很多同学只答“实践决定认识”，漏答了“认识运动的反复性与无限性”，丢掉1.5分！"
+          },
+          {
+            index: 1,
+            title: "从真理与价值辩证统一的角度，分析为什么深空科技探索既要“叩问科学真理”又要“增进人民福祉”？",
+            score: 5,
+            standard: {
+              principle: "真理与价值是辩证统一的。真理尺度体现了主观与客观的符合，要求人们按照客观事物的本质和规律去认识世界和改造世界；价值尺度体现了客观满足主体的需要，要求人们根据自身的需要去认识和改造世界。二者相互依存、相互贯通、相互促进。真理是价值的前提和基础，价值是真理的追求和归宿。",
+              methodology: "这一原理要求我们在实践中必须坚持科学精神和人文精神的统一。既要遵循客观真理，按客观规律办事；又要满足人民群众的合理需要，把造福人民作为实践的最终目的。",
+              application: "深空探测必须准确测定客观数据、探寻月球物理法则，这是坚持真理尺度的体现；将极端航天技术成果转化为医疗、储能等民用领域增进民生福祉，体现了价值尺度的贯彻。科技创新唯有二者有机统一，才能取得长远成功。"
+            },
+            rubric: [
+              { id: "r_c2_q2_p1", title: "阐明真理尺度与价值尺度的内涵及要求", desc: "真理尺度重在按客观规律办事，价值尺度重在满足主体合理需要", pts: 1.0 },
+              { id: "r_c2_q2_p2", title: "阐述真理与价值的相互依存、辩证统一关系", desc: "真理是价值的前提，价值是真理的归宿，两者相互贯通", pts: 1.0 },
+              { id: "r_c2_q2_m", title: "方法论：坚持科学精神与人文精神的统一", desc: "必须遵循真理尺度与价值尺度的统一，反对只顾有用不顾真理的实用主义", pts: 1.0 },
+              { id: "r_c2_q2_a1", title: "结合叩问科学真理分析（真理尺度落地）", desc: "指出严谨测定月壤年代、探索自然规律是遵循真理尺度", pts: 1.0 },
+              { id: "r_c2_q2_a2", title: "结合技术转化增进福祉分析（价值尺度落地）", desc: "指出航天技术转化为医疗器械与储能电池服务人民体现了价值尺度", pts: 1.0 }
+            ],
+            trap: "【失分警惕】：千万不可将价值尺度曲解为“主观唯心主义”或“只要对我有用就是真理”。必须明确：成功的实践必须合规律性（真理）与合目的性（价值）相统一！"
+          }
+        ]
+      },
+      {
+        id: "case_03",
+        title: "唯物论与辩证法联动：塞罕坝绿色奇迹与“度”的智慧",
+        topicBadge: "唯物论与发展规律 · 规律与能动性",
+        examFreq: "五年3考 · 经典材料母型",
+        scope: "唯物论与辩证法：尊重客观规律与发挥主观能动性 / 事物的联系与条件性 / 度的原则与量变质变",
+        avgScore: "5.5 / 10分",
+        hint: {
+          step1: "唯物论与辩证法综合运用",
+          step2: "“战天斗地但绝不蛮干”、“因地制宜选择树种，适度开发防退化”",
+          step3: "客观规律性与主观能动性辩证统一；坚持度的原则；事物的条件性"
+        },
+        material: [
+          "半个多世纪前，塞罕坝是一处“飞鸟无栖树，黄沙遮天日”的高原荒漠。为了阻断风沙南侵、保卫京津生态，三代塞罕坝人扎根塞罕高原，在极端严寒、极度贫瘠的恶劣自然环境中开启了艰苦卓绝的造林奇迹。",
+          "创业之初，造林者们满怀热血引种了一批平原速生树种，结果遭遇早春晚霜和大风旱灾，连续两年造林成活率不足8%，损失惨重。惨痛的教训让建设者们深刻清醒：绿化荒漠仅凭满腔热血和革命口号行不通，大自然有其不可违抗的严苛法则。随后，他们沉下心来，全面普查塞罕坝的海拔、积温、土壤水分和冻土层深度，最终选定了最适宜高寒沙地的华北落叶松和樟子松作为主栽树种，并创造出“马蹄坑机械覆土造林法”，使造林成活率一举跃升至90%以上。",
+          "如今的塞罕坝已成为百万亩浩瀚林海。但在森林经营上，林场明确规定了严格的年采伐限额与林下抚育红线。专家指出：“生态系统的水分承载力和植被密度存在极其严格的数量边界。一旦密度过高，树木就会因争夺地下水而枯死；如果盲目追求旅游开发过度砍伐，生态平衡就会瞬间坍塌。必须在量变积累中把控好临界点，才能永续守护这片绿水青山。”"
+        ],
+        keywords: [
+          { text: "连续两年造林成活率不足8%，损失惨重", tip: "违背客观规律，单纯凭主观热情行事必然导致实践受挫。" },
+          { text: "全面普查海拔、积温、土壤水分和冻土层深度", tip: "尊重客观规律是正确发挥主观能动性的前提。" },
+          { text: "创造出“马蹄坑机械覆土造林法”，成活率达90%", tip: "充分发挥主观能动性才能认识和利用客观规律。" },
+          { text: "生态系统的水分承载力和植被密度存在极其严格的数量边界", tip: "度是保持事物质的稳定性的数量界限。" },
+          { text: "一旦密度过高树木枯死，过度砍伐生态平衡坍塌", tip: "关节点/临界点：超出了度的范围，事物就会发生质变（走向反面）。" },
+          { text: "在量变积累中把控好临界点", tip: "坚持适度原则，防止过犹不及。" }
+        ],
+        questions: [
+          {
+            index: 0,
+            title: "从客观规律性与主观能动性辩证关系的角度，说明塞罕坝建设者是如何将“高原荒漠变为百万亩林海”的？",
+            score: 5,
+            standard: {
+              principle: "辩证唯物主义认为，规律是客观的，不以人的意志为转移。尊重客观规律是正确发挥主观能动性的前提；只有充分发挥主观能动性，才能正确认识和利用客观规律。实践是主观能动性和客观规律性相统一的基础。",
+              methodology: "这一原理要求我们必须坚持一切从实际出发，实事求是。在实践中既要有战胜困难的革命热情，又要有严谨求实的科学态度，把尊重客观规律同发挥主观能动性有机结合起来，反对盲动主义和宿命论。",
+              application: "起初造林失败正是因为忽视了自然地理规律，凭热情盲目引种；后来建设者沉下心科学普查高寒气候与水土规律，因地制宜创新造林方法，做到了在尊重自然规律的前提下充分发挥主观能动性，最终创造了人间奇迹。"
+            },
+            rubric: [
+              { id: "r_c3_q1_p1", title: "阐述尊重客观规律是发挥主观能动性的前提", desc: "写明规律客观性，尊重规律是能动性的前提", pts: 1.0 },
+              { id: "r_c3_q1_p2", title: "阐述发挥主观能动性是认识利用规律的条件", desc: "写明必须发挥能动性才能透过现象把握规律、改造世界", pts: 1.0 },
+              { id: "r_c3_q1_m", title: "方法论：一切从实际出发，实事求是，热情与科学结合", desc: "提出把发挥主观能动性与尊重客观规律有机结合", pts: 1.0 },
+              { id: "r_c3_q1_a1", title: "结合材料分析盲目造林受挫（反面论证违背规律）", desc: "指出早期盲目引种失败说明违背规律必受惩罚", pts: 1.0 },
+              { id: "r_c3_q1_a2", title: "结合材料分析科学普查因地制宜创新（正面论证两结合）", desc: "指出普查冻土积温选育树种是遵循规律、利用规律的生动典范", pts: 1.0 }
+            ],
+            trap: "【经典用语禁忌】：切记规律不能被“创造”、“改变”或“消灭”！考生如果答“人类创造了造林新规律”，直接扣1分。"
+          },
+          {
+            index: 1,
+            title: "结合森林经营管理要求，分析在生态保护实践中应如何把握“度”的原则与量变质变规律？",
+            score: 5,
+            standard: {
+              principle: "度是保持事物质的稳定性的数量界限，即事物的范围、幅度和限度。度的两端是关节点或临界点，超出度的范围，事物就会发生质变。量变是质变的必要准备，质变是量变的必然结果。",
+              methodology: "这一原理要求我们坚持适度原则，使事物的量保持在适宜的范围之内，防止“过”或“不及”。在必须保持事物质的相对稳定时，要防微杜渐；在需要实现质的飞跃时，要不失时机促成质变。",
+              application: "塞罕坝林海的水分承载与植被密度存在严格的“度”，无论植被过密争水还是过度砍伐破坏平衡，都会突破关节点导致林海退化变质。因此，确立采伐限额与抚育红线，正是坚持适度原则的体现，确保了生态质量的永续稳定。"
+            },
+            rubric: [
+              { id: "r_c3_q2_p1", title: "完整阐述“度”的概念及其与关节点的关系", desc: "度是保持事物质的稳定性的数量界限，具有关节点/临界点", pts: 1.0 },
+              { id: "r_c3_q2_p2", title: "阐明量变质变关系（超出度则质变）", desc: "指出量变积累超出度就会导致质变，事物走向反面", pts: 1.0 },
+              { id: "r_c3_q2_m", title: "方法论要求：坚持适度原则，防止过犹不及", desc: "把握分寸、适度原则，防微杜渐或促成质变", pts: 1.0 },
+              { id: "r_c3_q2_a1", title: "结合林海植被密度过高或过度砍伐的量变临界分析", desc: "指出密度过大争水枯萎、过度砍伐生态崩塌都是突破度的后果", pts: 1.0 },
+              { id: "r_c3_q2_a2", title: "结合红线与限额管理（适度控制）分析", desc: "指出设立采伐红线是自觉运用适度原则保持生态稳定的实践举措", pts: 1.0 }
+            ],
+            trap: "【注意辨析】：在答“度”的时候，许多考生只答“量变引起质变”，没有明确写出“度是事物保持质的稳定性的数量界限”，导致核心得分点缺失。"
+          }
+        ]
+      },
+      {
+        id: "case_04",
+        title: "唯物史观精要：基层“千万工程”经验与群众首创伟力",
+        topicBadge: "唯物史观 · 群众史观与社会基本矛盾",
+        examFreq: "五年3考 · 时代政策母题",
+        scope: "唯物史观：人民群众是历史的创造者 / 群众观点与群众路线 / 社会基本矛盾与生产关系改革",
+        avgScore: "6.0 / 10分",
+        hint: {
+          step1: "历史唯物主义（唯物史观）",
+          step2: "“农民在田间地头的小发明被制度化推广”、“变革土地经营权激活生产力”",
+          step3: "人民群众是历史的创造者；生产关系一定要适合生产力状况规律"
+        },
+        material: [
+          "二十多年来，“千村示范、万村整治”工程（简称“千万工程”）造就了万千美丽乡村，造福了万千农民群众。回顾千万工程的壮阔演进史，最鲜明的特质是始终把农民群众作为推进乡村振兴的最核心主体。",
+          "在工程推行早期，部分乡村曾出现过少数干部关起门来搞“涂脂抹粉”面子工程的现象，农民冷眼旁观甚至产生抵触。工作组及时纠偏，推行“村民议事会”、“小板凳夜聊”机制，把村庄改哪里、怎么改、改完怎么管的决定权全面交给农民。从浙江安吉的“以竹代塑”生态农业，到农家小院的“庭院经济”，乃至农村生活垃圾分类的“四分法”，无一不是亿万农民群众在生产生活一线的生动发明与首创智慧。党委政府尊重群众创造，将其提炼升华为全省乃至全国推广的制度政策。",
+          "同时，千万工程紧密伴随农村生产关系的深层变革。通过盘活农村集体“三资”、深化农村土地“三权分置”改革，原先闲置沉睡的荒地、旧农房转变为创客空间、民宿康养基地和现代农业园区，彻底打破了束缚农村要素流动的体制机制障碍，释放出前所未有的乡村内生发展动力。"
+        ],
+        keywords: [
+          { text: "始终把农民群众作为推进乡村振兴的最核心主体", tip: "人民群众是历史的创造者，是社会物质财富与精神财富的创造者。" },
+          { text: "少数干部搞面子工程，农民冷眼旁观抵触", tip: "脱离群众路线必然导致实践碰壁与失败。" },
+          { text: "亿万农民群众在生产生活一线的生动发明与首创智慧", tip: "尊重人民群众的主体地位和首创精神。" },
+          { text: "提炼升华为全省乃至全国推广的制度政策", tip: "群众路线：从群众中来，到群众中去。" },
+          { text: "深化农村土地“三权分置”改革，盘活闲置资产", tip: "生产关系一定要适合生产力状况的规律。" },
+          { text: "打破体制机制障碍，释放内生动力", tip: "改革是社会主义制度的自我完善与发展，是社会发展的重要动力。" }
+        ],
+        questions: [
+          {
+            index: 0,
+            title: "运用唯物史观关于“人民群众是历史的创造者”原理，说明为何在乡村振兴中必须尊重广大农民的首创精神？",
+            score: 5,
+            standard: {
+              principle: "唯物史观认为，人民群众是历史的创造者，是社会历史的主体。人民群众是社会物质财富的创造者、社会精神财富的创造者，是实现社会变革的决定力量。人民群众创造历史的活动受历史条件的制约。",
+              methodology: "这一原理要求我们必须牢固树立马克思主义群众观点，贯彻党的群众路线。坚持一切为了群众，一切依靠群众；从群众中来，到群众中去。充分尊重人民主体地位和人民群众首创精神。",
+              application: "农民是乡村振兴的主体力量，生态治理与庭院经济等金点子均来源于农民群众生产生活一线的鲜活创造（体现群众是财富创造者与变革力量）；党委政府通过民主协商将群众智慧升华为政策，正是践行“从群众中来、到群众中去”群众路线的生动体现。"
+            },
+            rubric: [
+              { id: "r_c4_q1_p1", title: "完整写明人民群众是历史创造者的三方面内涵", desc: "写明物质财富创造者、精神财富创造者、社会变革决定力量", pts: 1.0 },
+              { id: "r_c4_q1_p2", title: "阐释人民主体地位与历史主体作用", desc: "阐述历史唯物主义与唯心史观英雄史观的根本对立", pts: 1.0 },
+              { id: "r_c4_q1_m", title: "方法论：树立群众观点与践行群众路线", desc: "写出一批群众观点与群众路线（一切为了/依靠群众，从群众中来/到群众中去）", pts: 1.0 },
+              { id: "r_c4_q1_a1", title: "结合材料分析农民群众田间一线首创智慧", desc: "点明安吉以竹代塑、垃圾分类等创新来自农民群众实践", pts: 1.0 },
+              { id: "r_c4_q1_a2", title: "结合材料分析政府吸纳民智升华为制度（群众路线贯彻）", desc: "点明政府将群众创造提炼升华并造福群众，践行了从群众中来、到群众中去", pts: 1.0 }
+            ],
+            trap: "【规范表达】：很多考生写“人民群众是历史的推动者”，阅卷标准答案严格要求写“人民群众是历史的创造者”！差一个字可能扣0.5分！"
+          },
+          {
+            index: 1,
+            title: "结合生产力与生产关系矛盾运动规律，分析深化农村土地和集体产权制度改革为何能激活乡村全面振兴？",
+            score: 5,
+            standard: {
+              principle: "唯物史观认为，生产力决定生产关系，生产关系反作用于生产力。当生产关系适合生产力状况时促进生产力发展，不适合时阻碍生产力发展。生产关系一定要适合生产力状况的规律，是人类社会发展的基本规律。改革是社会主义制度的自我完善和发展，是推动社会发展的重要动力。",
+              methodology: "这一原理要求我们必须遵循社会基本矛盾规律，坚定不移推进体制机制改革。破除一切束缚生产力发展的体制弊端，调整不适合生产力发展要求的生产关系部分，以解放和发展社会生产力。",
+              application: "原先沉睡闲置的农村土地体制属于生产关系范畴，阻碍了要素流动；通过土地三权分置和集体产权改革，调整了所有制与经营权分配关系，使生产关系适应了现代农业与多元产业的发展要求，从而极大地解放和发展了乡村生产力。"
+            },
+            rubric: [
+              { id: "r_c4_q2_p1", title: "阐明生产力与生产关系的辩证关系", desc: "生产力决定生产关系，生产关系反作用于生产力（适合促进、不适合阻碍）", pts: 1.0 },
+              { id: "r_c4_q2_p2", title: "阐明生产关系一定要适合生产力状况规律与改革地位", desc: "指出改革是社会主义制度自我完善和发展，是社会发展重要动力", pts: 1.0 },
+              { id: "r_c4_q2_m", title: "方法论：遵循客观规律，通过改革解放发展生产力", desc: "破除阻碍生产力的体制机制弊端，以改革赋能发展", pts: 1.0 },
+              { id: "r_c4_q2_a1", title: "结合农村产权与三权分置属于调整生产关系分析", desc: "指出产权与土地流转改革是调整生产关系适应现代农业生产力", pts: 1.0 },
+              { id: "r_c4_q2_a2", title: "结合要素激活、资源变资产释放乡村动力分析", desc: "指出闲置资产被激活证明了调整生产关系能反作用于生产力飞跃", pts: 1.0 }
+            ],
+            trap: "【考点定位】：切忌写成“经济基础与上层建筑”！土地制度、产权结构、承包责任制全部属于【生产关系】（经济基础范畴），而非上层建筑！一旦板块写错，整问基本失分！"
+          }
+        ]
+      }
+    ];
+
+    /* ========================================================
+       DATABASE: 24 HIGH-FREQUENCY CLOZE DRILL ITEMS
+       ======================================================== */
+    const CLOZE_ITEMS = [
+      {
+        id: "cloze_01",
+        chapter: "ch2",
+        chapterLabel: "第2章 · 唯物论",
+        textBefore: "物质是标志客观实在的哲学范畴。",
+        answer: "客观实在性",
+        textAfter: "是物质的唯一特性。运动是物质的存在方式和根本属性。",
+        hint: "物质的唯一特性是什么？"
+      },
+      {
+        id: "cloze_02",
+        chapter: "ch2",
+        chapterLabel: "第2章 · 辩证法",
+        textBefore: "辩证法与形而上学的根本分歧在于是否承认",
+        answer: "矛盾",
+        textAfter: "是事物发展的动力和源泉。",
+        hint: "事物发展的根本动力"
+      },
+      {
+        id: "cloze_03",
+        chapter: "ch2",
+        chapterLabel: "第2章 · 辩证法",
+        textBefore: "矛盾的同一性是",
+        answer: "相对的",
+        textAfter: "、有条件的；矛盾的斗争性是无条件的、绝对的。",
+        hint: "同一性是有条件的……"
+      },
+      {
+        id: "cloze_04",
+        chapter: "ch2",
+        chapterLabel: "第2章 · 辩证法",
+        textBefore: "事物发展的根本规律是对立统一规律。矛盾的",
+        answer: "主要方面",
+        textAfter: "在矛盾体中居支配地位、起主导作用，事物的性质主要由此决定。",
+        hint: "决定事物性质的是矛盾的什么？"
+      },
+      {
+        id: "cloze_05",
+        chapter: "ch2",
+        chapterLabel: "第2章 · 辩证法",
+        textBefore: "辩证否定的实质是“",
+        answer: "扬弃",
+        textAfter: "”，即新事物对旧事物既克服又保留的统一。",
+        hint: "辩证否定的两字实质"
+      },
+      {
+        id: "cloze_06",
+        chapter: "ch2",
+        chapterLabel: "第2章 · 辩证法",
+        textBefore: "度是保持事物质的稳定性的",
+        answer: "数量界限",
+        textAfter: "。认识度才能为实践活动确立“适度原则”。",
+        hint: "度是事物的什么界限？"
+      },
+      {
+        id: "cloze_07",
+        chapter: "ch2",
+        chapterLabel: "第2章 · 辩证法",
+        textBefore: "真象和假象都是客观的，都表现本质。假象是从反面歪曲地表现本质，假象不等于主观",
+        answer: "错觉",
+        textAfter: "。",
+        hint: "假象不同于主观什么？"
+      },
+      {
+        id: "cloze_08",
+        chapter: "ch3",
+        chapterLabel: "第3章 · 认识论",
+        textBefore: "实践是认识的来源、发展的动力、目的和检验认识真理性的",
+        answer: "唯一标准",
+        textAfter: "。",
+        hint: "实践在认识真理性检验中的地位"
+      },
+      {
+        id: "cloze_09",
+        chapter: "ch3",
+        chapterLabel: "第3章 · 认识论",
+        textBefore: "认识运动的第一次飞跃是从实践到认识，第二次飞跃是从认识到实践，其中第",
+        answer: "二",
+        textAfter: "次飞跃是更为重要的飞跃。",
+        hint: "第几次飞跃更为重要？"
+      },
+      {
+        id: "cloze_10",
+        chapter: "ch3",
+        chapterLabel: "第3章 · 认识论",
+        textBefore: "真理的内容是",
+        answer: "客观的",
+        textAfter: "，真理的形式是主观的。真理具有客观性和一元性。",
+        hint: "真理内容的属性"
+      },
+      {
+        id: "cloze_11",
+        chapter: "ch3",
+        chapterLabel: "第3章 · 认识论",
+        textBefore: "实践作为检验真理的标准，具有确定性与",
+        answer: "不确定性",
+        textAfter: "的辩证统一。不能把一次实践的结果绝对化。",
+        hint: "实践标准的双重特性"
+      },
+      {
+        id: "cloze_12",
+        chapter: "ch3",
+        chapterLabel: "第3章 · 认识论",
+        textBefore: "成功的实践必然坚持真理尺度与",
+        answer: "价值尺度",
+        textAfter: "的统一，既符合客观规律，又满足人的合理需要。",
+        hint: "与真理尺度并列的尺度"
+      },
+      {
+        id: "cloze_13",
+        chapter: "ch4",
+        chapterLabel: "第4章 · 唯物史观",
+        textBefore: "唯物史观与唯心史观的根本分水岭在于如何回答社会存在与",
+        answer: "社会意识",
+        textAfter: "何者为第一性的问题。",
+        hint: "与社会存在相对的概念"
+      },
+      {
+        id: "cloze_14",
+        chapter: "ch4",
+        chapterLabel: "第4章 · 唯物史观",
+        textBefore: "在生产力三要素中，",
+        answer: "劳动者",
+        textAfter: "是生产力中最活跃的因素；生产工具是衡量生产力水平的客观尺度。",
+        hint: "生产力中最活跃的要素"
+      },
+      {
+        id: "cloze_15",
+        chapter: "ch4",
+        chapterLabel: "第4章 · 唯物史观",
+        textBefore: "生产关系包括生产资料所有制关系、生产中人与人关系和产品分配关系，其中",
+        answer: "生产资料所有制",
+        textAfter: "关系是最基本的、决定性的关系。",
+        hint: "生产关系中起决定作用的关系"
+      },
+      {
+        id: "cloze_16",
+        chapter: "ch4",
+        chapterLabel: "第4章 · 唯物史观",
+        textBefore: "社会的根本动力是社会基本矛盾，而社会发展和进步的最终决定力量是",
+        answer: "生产力",
+        textAfter: "。",
+        hint: "社会发展的最终决定力量"
+      },
+      {
+        id: "cloze_17",
+        chapter: "ch4",
+        chapterLabel: "第4章 · 唯物史观",
+        textBefore: "人民群众是历史的创造者。人的本质在其现实性上是一切",
+        answer: "社会关系",
+        textAfter: "的总和。",
+        hint: "马克思关于人的本质的著名断语"
+      },
+      {
+        id: "cloze_18",
+        chapter: "ch4",
+        chapterLabel: "第4章 · 唯物史观",
+        textBefore: "党的根本工作路线是一切为了群众，一切依靠群众，从",
+        answer: "群众中来",
+        textAfter: "，到群众中去。",
+        hint: "群众路线的四字经典表述"
+      },
+      {
+        id: "cloze_19",
+        chapter: "ch56",
+        chapterLabel: "第5章 · 政经基础",
+        textBefore: "商品是使用价值和价值的对立统一体。凝结在商品中无差别的一般人类劳动形成",
+        answer: "价值",
+        textAfter: "，是商品的社会属性和本质属性。",
+        hint: "抽象劳动形成的实体"
+      },
+      {
+        id: "cloze_20",
+        chapter: "ch56",
+        chapterLabel: "第5章 · 政经基础",
+        textBefore: "劳动力商品的特殊使用价值在于，它的使用不仅能创造价值，而且能创造出比自身价值更大的",
+        answer: "剩余价值",
+        textAfter: "。",
+        hint: "货币转化为资本的前提"
+      },
+      {
+        id: "cloze_21",
+        chapter: "ch56",
+        chapterLabel: "第5章 · 资本主义",
+        textBefore: "根据在剩余价值生产中的不同作用，资本区分为以生产资料形式存在的",
+        answer: "不变资本",
+        textAfter: "和用于购买劳动力的可变资本。",
+        hint: "价值转移但不发生增殖的资本"
+      },
+      {
+        id: "cloze_22",
+        chapter: "ch56",
+        chapterLabel: "第6章 · 垄断资本",
+        textBefore: "金融寡头在经济上主要通过“",
+        answer: "参与制",
+        textAfter: "”实现统治，在政治上主要通过“个人联合”控制国家政权。",
+        hint: "金融寡头经济统治的三字方式"
+      },
+      {
+        id: "cloze_23",
+        chapter: "ch78",
+        chapterLabel: "第7章 · 科学社会主义",
+        textBefore: "马克思恩格斯创立的",
+        answer: "唯物史观",
+        textAfter: "和剩余价值学说两大发现，使社会主义由空想变为科学。",
+        hint: "使社会主义成科学的哲学基石"
+      },
+      {
+        id: "cloze_24",
+        chapter: "ch78",
+        chapterLabel: "第8章 · 崇高理想",
+        textBefore: "共产主义社会的最根本特征和最高目标是实现每个人的",
+        answer: "自由而全面",
+        textAfter: "的发展。",
+        hint: "自由发展与全人类解放"
+      }
+    ];
+
+    /* ========================================================
+       APPLICATION STATE
+       ======================================================== */
+    let appState = {
+      activeCaseId: "case_01",
+      activeSubQuestionIdx: 0,
+      draftMode: "structured", // 'structured' or 'free'
+      keywordTipsEnabled: true,
+      caseDrafts: {}, // { [caseId_qIdx]: { principle, method, material, freeform, scoreRecord } }
+      caseChecklist: {}, // { [rubricId]: boolean }
+      bookmarkedCases: [], // array of case IDs
+      clozeAnswers: {}, // { [clozeId]: userTypedAnswer }
+      clozeStarred: [], // array of cloze IDs
+      activeClozeChapter: "all"
+    };
+
+    // Timer state
+    let timerSeconds = 15 * 60;
+    let timerRunning = false;
+    let timerInterval = null;
+
+    /* ========================================================
+       INITIALIZATION & SHIM API PERSISTENCE
+       ======================================================== */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const savedState = await window.notebookAppApi.getAppState();
+          if (savedState && typeof savedState === 'object') {
+            appState = Object.assign(appState, savedState);
+          }
+        }
+      } catch (e) {
+        console.warn("NotebookAppApi not available or failed to load state:", e);
+      }
+
+      renderCaseSelector();
+      loadCase(appState.activeCaseId, appState.activeSubQuestionIdx);
+      renderClozeCards();
+      updateHeaderStats();
+      updateArchiveView();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      // Signal ready
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        console.warn("Failed to persist state:", e);
+      }
+      updateHeaderStats();
+    }
+
+    /* ========================================================
+       MAIN TAB NAVIGATION
+       ======================================================== */
+    function switchMainTab(tabId) {
+      document.querySelectorAll('.module-view').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.module-tab-btn').forEach(el => el.classList.remove('active'));
+
+      const targetView = document.getElementById(tabId);
+      if (targetView) targetView.classList.add('active');
+
+      if (tabId === 'tabCases') document.getElementById('navBtnCases').classList.add('active');
+      if (tabId === 'tabCloze') document.getElementById('navBtnCloze').classList.add('active');
+      if (tabId === 'tabFormula') document.getElementById('navBtnFormula').classList.add('active');
+      if (tabId === 'tabArchive') {
+        document.getElementById('navBtnArchive').classList.add('active');
+        updateArchiveView();
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* ========================================================
+       CASE SIMULATION & DRAFTING LOGIC
+       ======================================================== */
+    function renderCaseSelector() {
+      const container = document.getElementById('caseSelectorContainer');
+      if (!container) return;
+      container.innerHTML = MASTER_CASES.map(c => {
+        const isCurrent = c.id === appState.activeCaseId;
+        const isBookmarked = appState.bookmarkedCases.includes(c.id);
+        const drafts = [0, 1].map(qIdx => {
+          const key = `${c.id}_${qIdx}`;
+          return appState.caseDrafts[key] && appState.caseDrafts[key].scoreRecord !== undefined;
+        });
+        const hasScore = drafts.filter(Boolean).length > 0;
+
+        return `
+          <button class="case-pick-btn ${isCurrent ? 'active' : ''}" onclick="selectCase('${c.id}')">
+            <div class="case-btn-topic">
+              <span>${c.topicBadge}</span>
+              ${isBookmarked ? '<span style="color: #d97706;">★ 已重点收藏</span>' : ''}
+            </div>
+            <div class="case-btn-title">${c.title}</div>
+            <div class="case-btn-meta">
+              <span>${c.examFreq}</span>
+              <span>•</span>
+              <span class="${hasScore ? 'u-green' : ''}">${hasScore ? '已评测打分' : '待实操'}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCase(caseId) {
+      appState.activeCaseId = caseId;
+      appState.activeSubQuestionIdx = 0;
+      renderCaseSelector();
+      loadCase(caseId, 0);
+      persistState();
+    }
+
+    function loadCase(caseId, subQIdx) {
+      const caseItem = MASTER_CASES.find(c => c.id === caseId) || MASTER_CASES[0];
+      const subQuestion = caseItem.questions[subQIdx] || caseItem.questions[0];
+
+      // Update Titles & Tags
+      document.getElementById('caseCardTitle').textContent = caseItem.title;
+      document.getElementById('caseMetaScope').textContent = `考点定位：${caseItem.scope}`;
+      document.getElementById('caseStandardRatio').textContent = `命题权重：${caseItem.examFreq} | 历史均分：${caseItem.avgScore}`;
+
+      // Update Bookmark button
+      const isBookmarked = appState.bookmarkedCases.includes(caseItem.id);
+      const bBtn = document.getElementById('btnBookmarkCase');
+      if (bBtn) {
+        bBtn.innerHTML = isBookmarked ? '<i data-lucide="bookmark-check"></i> 已收藏' : '<i data-lucide="bookmark"></i> 收藏母题';
+        bBtn.style.color = isBookmarked ? 'var(--tertiary)' : 'var(--on-surface-variant)';
+      }
+
+      // Update Analysis hint
+      const hintBox = document.getElementById('caseAnalysisHint');
+      if (hintBox) {
+        hintBox.innerHTML = `
+          <strong>① 定板块：</strong>${caseItem.hint.step1}<br>
+          <strong>② 抓题眼：</strong>${caseItem.hint.step2}<br>
+          <strong>③ 联原理：</strong>${caseItem.hint.step3}
+        `;
+      }
+
+      // Render Material with Highlights
+      const matBox = document.getElementById('caseMaterialBox');
+      if (matBox) {
+        let matHtml = caseItem.material.map(p => {
+          let paragraphText = p;
+          caseItem.keywords.forEach(kw => {
+            if (appState.keywordTipsEnabled) {
+              const reg = new RegExp(kw.text, 'g');
+              paragraphText = paragraphText.replace(reg, `<span class="mat-kw" data-tip="【采分映射】${kw.tip}">${kw.text}</span>`);
+            }
+          });
+          return `<p>${paragraphText}</p>`;
+        }).join('');
+        matBox.innerHTML = matHtml;
+      }
+
+      // Render Sub-question tabs
+      const qNav = document.getElementById('questionNavGroup');
+      if (qNav) {
+        qNav.innerHTML = caseItem.questions.map((q, idx) => `
+          <button class="q-tab-btn ${idx === subQIdx ? 'active' : ''}" onclick="switchSubQuestion(${idx})">
+            设问 (${idx + 1}) [${q.score}分]
+          </button>
+        `).join('');
+      }
+
+      // Render Sub Prompt
+      document.getElementById('subPromptLabel').textContent = `设问 (${subQIdx + 1}) · 满分 ${subQuestion.score} 分`;
+      document.getElementById('subPromptText').textContent = subQuestion.title;
+
+      // Load saved draft for this question
+      const draftKey = `${caseItem.id}_${subQIdx}`;
+      const savedDraft = appState.caseDrafts[draftKey] || { principle: "", method: "", material: "", freeform: "" };
+
+      document.getElementById('inputPrinciple').value = savedDraft.principle || "";
+      document.getElementById('inputMethod').value = savedDraft.method || "";
+      document.getElementById('inputMaterial').value = savedDraft.material || "";
+      document.getElementById('inputFreeform').value = savedDraft.freeform || "";
+
+      updateWordCounter();
+
+      // Render Standard Answer & Rubric
+      renderRubricSection(caseItem, subQuestion, draftKey);
+
+      // Re-init lucide icons
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function switchSubQuestion(idx) {
+      appState.activeSubQuestionIdx = idx;
+      loadCase(appState.activeCaseId, idx);
+      persistState();
+    }
+
+    function toggleKeywordTips() {
+      appState.keywordTipsEnabled = !appState.keywordTipsEnabled;
+      const btn = document.getElementById('btnToggleTip');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="sparkles"></i> 哲学映射提示: ${appState.keywordTipsEnabled ? '开' : '关'}`;
+      }
+      loadCase(appState.activeCaseId, appState.activeSubQuestionIdx);
+      persistState();
+    }
+
+    function toggleBookmarkCase() {
+      const caseId = appState.activeCaseId;
+      const idx = appState.bookmarkedCases.indexOf(caseId);
+      if (idx > -1) {
+        appState.bookmarkedCases.splice(idx, 1);
+        showToast("已从重点复习库中移除");
+      } else {
+        appState.bookmarkedCases.push(caseId);
+        showToast("已收藏至重难点复习库");
+      }
+      loadCase(caseId, appState.activeSubQuestionIdx);
+      renderCaseSelector();
+      persistState();
+    }
+
+    function setDraftMode(mode) {
+      appState.draftMode = mode;
+      const sWrap = document.getElementById('structuredEditorWrap');
+      const fWrap = document.getElementById('freeformEditorWrap');
+      const btnS = document.getElementById('btnModeStructured');
+      const btnF = document.getElementById('btnModeFree');
+
+      if (mode === 'structured') {
+        sWrap.classList.remove('u-hide');
+        fWrap.classList.add('u-hide');
+        btnS.classList.add('active');
+        btnF.classList.remove('active');
+      } else {
+        sWrap.classList.add('u-hide');
+        fWrap.classList.remove('u-hide');
+        btnS.classList.remove('active');
+        btnF.classList.add('active');
+        // Synchronize text if empty
+        if (!document.getElementById('inputFreeform').value) {
+          const p = document.getElementById('inputPrinciple').value;
+          const m = document.getElementById('inputMethod').value;
+          const mat = document.getElementById('inputMaterial').value;
+          if (p || m || mat) {
+            document.getElementById('inputFreeform').value = `(1) 哲学原理：\n${p}\n\n(2) 方法论要求：\n${m}\n\n(3) 结合材料分析：\n${mat}`;
+          }
+        }
+      }
+      updateWordCounter();
+      persistState();
+    }
+
+    function loadDraftOutline() {
+      const caseItem = MASTER_CASES.find(c => c.id === appState.activeCaseId);
+      const subQuestion = caseItem.questions[appState.activeSubQuestionIdx];
+
+      if (appState.draftMode === 'structured') {
+        if (!document.getElementById('inputPrinciple').value) {
+          document.getElementById('inputPrinciple').value = "唯物辩证法/辩证唯物主义认识论/唯物史观认为，【在此写出哲学原理名称】。一方面，【阐释内涵A】；另一方面，【阐释内涵B】。";
+        }
+        if (!document.getElementById('inputMethod').value) {
+          document.getElementById('inputMethod').value = "这一原理要求我们在实践中，必须坚持【核心方法论，如具体问题具体分析/两点论与重点论统一】，反对【错误倾向】。";
+        }
+        if (!document.getElementById('inputMaterial').value) {
+          document.getElementById('inputMaterial').value = "在材料中，【抓取材料主体】通过【材料举措】，做到了【原理印证】，体现了【哲学原理】的正确运用。";
+        }
+      } else {
+        document.getElementById('inputFreeform').value = "【第一段·哲学原理】：\n唯物辩证法认为，……\n\n【第二段·方法论】：\n这要求我们在工作中做到……\n\n【第三段·结合材料】：\n材料中攻坚团队……正是这一原理的生动体现。";
+      }
+      handleDraftInput();
+      showToast("已成功载入答题骨架");
+    }
+
+    function handleDraftInput() {
+      const draftKey = `${appState.activeCaseId}_${appState.activeSubQuestionIdx}`;
+      if (!appState.caseDrafts[draftKey]) {
+        appState.caseDrafts[draftKey] = {};
+      }
+      appState.caseDrafts[draftKey].principle = document.getElementById('inputPrinciple').value;
+      appState.caseDrafts[draftKey].method = document.getElementById('inputMethod').value;
+      appState.caseDrafts[draftKey].material = document.getElementById('inputMaterial').value;
+      appState.caseDrafts[draftKey].freeform = document.getElementById('inputFreeform').value;
+
+      updateWordCounter();
+      persistState();
+    }
+
+    function updateWordCounter() {
+      let totalWords = 0;
+      if (appState.draftMode === 'structured') {
+        const p = document.getElementById('inputPrinciple').value || "";
+        const m = document.getElementById('inputMethod').value || "";
+        const mat = document.getElementById('inputMaterial').value || "";
+        totalWords = p.length + m.length + mat.length;
+      } else {
+        totalWords = (document.getElementById('inputFreeform').value || "").length;
+      }
+
+      const counterEl = document.getElementById('draftWordCount');
+      if (counterEl) {
+        counterEl.textContent = `当前字数: ${totalWords} 字 (建议 200~280 字)`;
+        if (totalWords < 120 && totalWords > 0) {
+          counterEl.className = "word-counter-tag warn";
+          counterEl.textContent += " · 字数偏少易被扣分";
+        } else if (totalWords > 350) {
+          counterEl.className = "word-counter-tag warn";
+          counterEl.textContent += " · 字数偏多答题卡恐超格";
+        } else {
+          counterEl.className = "word-counter-tag";
+        }
+      }
+    }
+
+    function clearCurrentDraft() {
+      if (confirm("确定清空本问的所有草稿输入？")) {
+        document.getElementById('inputPrinciple').value = "";
+        document.getElementById('inputMethod').value = "";
+        document.getElementById('inputMaterial').value = "";
+        document.getElementById('inputFreeform').value = "";
+        handleDraftInput();
+        showToast("草稿已清空");
+      }
+    }
+
+    /* ========================================================
+       RUBRIC DIAGNOSIS & SELF-SCORING
+       ======================================================== */
+    function toggleRubricDiagnosis() {
+      const panel = document.getElementById('rubricDiagnosticPanel');
+      if (!panel) return;
+      const isVisible = panel.classList.contains('visible');
+      if (isVisible) {
+        panel.classList.remove('visible');
+      } else {
+        panel.classList.add('visible');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast("已展开官方采分标准与自查评分表");
+      }
+    }
+
+    function renderRubricSection(caseItem, subQuestion, draftKey) {
+      // Standard Answer
+      const stdContent = document.getElementById('standardAnswerContent');
+      if (stdContent) {
+        stdContent.innerHTML = `
+          <div class="std-p-part">
+            <strong>① 哲学原理：</strong> ${highlightKeyTerms(subQuestion.standard.principle)}
+          </div>
+          <div class="std-p-part">
+            <strong>② 方法论指导：</strong> ${highlightKeyTerms(subQuestion.standard.methodology)}
+          </div>
+          <div class="std-p-part">
+            <strong>③ 结合材料分析：</strong> ${highlightKeyTerms(subQuestion.standard.application)}
+          </div>
+        `;
+      }
+
+      // Rubric Table
+      const rContainer = document.getElementById('rubricChecklistRows');
+      if (rContainer) {
+        rContainer.innerHTML = subQuestion.rubric.map(item => {
+          const isChecked = appState.caseChecklist[item.id] === true;
+          return `
+            <div class="rubric-item-row ${isChecked ? 'checked' : ''}" onclick="toggleRubricItem('${item.id}')">
+              <input type="checkbox" class="rubric-item-check" id="chk_${item.id}" ${isChecked ? 'checked' : ''} onclick="event.stopPropagation(); toggleRubricItem('${item.id}')">
+              <div class="rubric-item-content">
+                <div class="rubric-item-title">${item.title}</div>
+                <div class="rubric-item-desc">${item.desc}</div>
+              </div>
+              <div class="rubric-item-score">+${item.pts.toFixed(1)}分</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Trap warning
+      const trapContent = document.getElementById('trapAlertContent');
+      if (trapContent) {
+        trapContent.innerHTML = subQuestion.trap;
+      }
+
+      updateCalculatedScore();
+    }
+
+    function highlightKeyTerms(text) {
+      const terms = [
+        "主要矛盾", "次要矛盾", "支配地位", "决定作用", "两点论和重点论", "两点论与重点论", "实践是认识的基础",
+        "实践决定认识", "认识运动", "反复性", "无限性", "真理尺度", "价值尺度", "规律是客观的", "主观能动性",
+        "适度原则", "度是保持事物质的稳定性的数量界限", "关节点", "量变是质变的必要准备", "扬弃",
+        "既克服又保留", "发展的环节", "联系的环节", "人民群众是历史的创造者", "群众路线", "群众观点",
+        "首创精神", "生产力决定生产关系", "生产关系反作用于生产力", "改革是社会主义制度的自我完善和发展"
+      ];
+      let res = text;
+      terms.forEach(t => {
+        const re = new RegExp(t, 'g');
+        res = res.replace(re, `<mark class="key">${t}</mark>`);
+      });
+      return res;
+    }
+
+    function toggleRubricItem(itemId) {
+      appState.caseChecklist[itemId] = !appState.caseChecklist[itemId];
+      const chk = document.getElementById(`chk_${itemId}`);
+      if (chk) chk.checked = appState.caseChecklist[itemId];
+
+      const row = chk ? chk.closest('.rubric-item-row') : null;
+      if (row) {
+        if (appState.caseChecklist[itemId]) {
+          row.classList.add('checked');
+        } else {
+          row.classList.remove('checked');
+        }
+      }
+
+      updateCalculatedScore();
+      persistState();
+    }
+
+    function updateCalculatedScore() {
+      const caseItem = MASTER_CASES.find(c => c.id === appState.activeCaseId);
+      const subQuestion = caseItem.questions[appState.activeSubQuestionIdx];
+
+      let earned = 0;
+      let total = 0;
+
+      subQuestion.rubric.forEach(r => {
+        total += r.pts;
+        if (appState.caseChecklist[r.id]) {
+          earned += r.pts;
+        }
+      });
+
+      const scoreDisplay = document.getElementById('calculatedScoreDisplay');
+      const titleEl = document.getElementById('scoreVerdictTitle');
+      const subEl = document.getElementById('scoreVerdictSub');
+
+      if (scoreDisplay) scoreDisplay.textContent = earned.toFixed(1);
+
+      if (titleEl && subEl) {
+        if (earned === total) {
+          titleEl.textContent = "🏆 满分通关！踩分点完备严谨";
+          titleEl.style.color = "var(--secondary)";
+          subEl.textContent = "原理、方法论与材料呼应严丝合缝，具备标准考场示范卷水准！";
+        } else if (earned >= 4.0) {
+          titleEl.textContent = "🌟 优秀水准（4.0分以上）";
+          titleEl.style.color = "var(--outline)";
+          subEl.textContent = "踩中绝大部分核心踩分词，仅细节表述或材料印证稍有欠缺。";
+        } else if (earned >= 2.5) {
+          titleEl.textContent = "⚠️ 中等水平（仍有提分空间）";
+          titleEl.style.color = "var(--warning)";
+          subEl.textContent = "请注意核查是否遗漏方法论，或材料结合流于表面未点出关键词。";
+        } else {
+          titleEl.textContent = "❌ 踩分不足，需重点巩固";
+          titleEl.style.color = "var(--error)";
+          subEl.textContent = "请对照标答重点识记原理原话，结合雷区警示查漏补缺。";
+        }
+      }
+    }
+
+    function saveScoreToRecord() {
+      const caseItem = MASTER_CASES.find(c => c.id === appState.activeCaseId);
+      const subIdx = appState.activeSubQuestionIdx;
+      const subQuestion = caseItem.questions[subIdx];
+
+      let earned = 0;
+      subQuestion.rubric.forEach(r => {
+        if (appState.caseChecklist[r.id]) earned += r.pts;
+      });
+
+      const draftKey = `${caseItem.id}_${subIdx}`;
+      if (!appState.caseDrafts[draftKey]) appState.caseDrafts[draftKey] = {};
+      appState.caseDrafts[draftKey].scoreRecord = {
+        score: earned,
+        maxScore: subQuestion.score,
+        savedAt: new Date().toLocaleString('zh-CN', { hour12: false })
+      };
+
+      persistState();
+      renderCaseSelector();
+      updateHeaderStats();
+      showToast(`已将设问(${subIdx + 1})自评分数 ${earned.toFixed(1)}分 存入学情档案`);
+    }
+
+    /* ========================================================
+       TIMER LOGIC
+       ======================================================== */
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('timerIcon').setAttribute('data-lucide', 'play');
+      } else {
+        timerRunning = true;
+        document.getElementById('timerIcon').setAttribute('data-lucide', 'pause');
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            renderTimer();
+          } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            document.getElementById('timerIcon').setAttribute('data-lucide', 'play');
+            showToast("⏰ 答题建议时间已到！请对照标答自查评分。");
+          }
+        }, 1000);
+      }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderTimer() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      const display = document.getElementById('timerDisplay');
+      if (display) {
+        display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+    }
+
+    /* ========================================================
+       MODULE 2: CLOZE MEMORIZATION DRILL (挖空自测)
+       ======================================================== */
+    function renderClozeCards() {
+      const container = document.getElementById('clozeCardsContainer');
+      if (!container) return;
+
+      const filtered = CLOZE_ITEMS.filter(item => {
+        if (appState.activeClozeChapter === 'all') return true;
+        if (appState.activeClozeChapter === 'starred') return appState.clozeStarred.includes(item.id);
+        return item.chapter === appState.activeClozeChapter;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; padding: var(--space-xl); text-align: center; color: var(--on-surface-variant); background: var(--surface-container-low); border: 1px dashed var(--outline-variant); border-radius: var(--radius-md);">
+            <i data-lucide="info" style="margin-bottom: var(--space-xs);"></i>
+            <div>当前筛选下暂无金句（可切换全八章或选择其他板块）</div>
+          </div>
+        `;
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const userTyped = appState.clozeAnswers[item.id] || "";
+        const isCorrect = userTyped.trim().toLowerCase() === item.answer.trim().toLowerCase();
+        const hasTyped = userTyped.length > 0;
+        const isStarred = appState.clozeStarred.includes(item.id);
+
+        let inputClass = "cloze-blank-input";
+        if (hasTyped) {
+          inputClass += isCorrect ? " correct" : " wrong";
+        }
+
+        return `
+          <div class="cloze-item-card ${isCorrect ? 'mastered' : ''} ${hasTyped && !isCorrect ? 'need-review' : ''}" id="card_${item.id}">
+            <div class="cloze-card-head">
+              <span class="cloze-chapter-badge">${item.chapterLabel}</span>
+              <div class="cloze-mini-actions">
+                <button class="btn-icon-subtle ${isStarred ? 'star-active' : ''}" onclick="toggleStarCloze('${item.id}')" title="加入重点难点识记">
+                  <i data-lucide="star"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="cloze-sentence-text">
+              <span>${item.textBefore}</span>
+              <input type="text"
+                class="${inputClass}"
+                id="input_cloze_${item.id}"
+                value="${userTyped}"
+                placeholder="[点击填答]"
+                onchange="handleClozeInput('${item.id}', this.value)"
+                onkeyup="if(event.key==='Enter') handleClozeInput('${item.id}', this.value)"
+              >
+              <span>${item.textAfter}</span>
+            </div>
+
+            <div class="cloze-card-footer">
+              <span class="cloze-ans-reveal" id="ans_${item.id}">
+                标准答案: <strong>${item.answer}</strong>
+              </span>
+              <button class="btn-academic btn-secondary-action" style="padding: 2px 8px; font-size: 0.75rem;" onclick="toggleSingleAnswer('${item.id}')">
+                <i data-lucide="key"></i> 答案显隐
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateClozeProgress();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function filterClozeChapter(chKey) {
+      appState.activeClozeChapter = chKey;
+      document.querySelectorAll('.cloze-filter-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = Array.from(document.querySelectorAll('.cloze-filter-btn')).find(b => b.getAttribute('onclick').includes(chKey));
+      if (activeBtn) activeBtn.classList.add('active');
+      renderClozeCards();
+      persistState();
+    }
+
+    function handleClozeInput(clozeId, val) {
+      appState.clozeAnswers[clozeId] = val.trim();
+      const item = CLOZE_ITEMS.find(c => c.id === clozeId);
+      const isCorrect = val.trim().toLowerCase() === item.answer.trim().toLowerCase();
+
+      const inputEl = document.getElementById(`input_cloze_${clozeId}`);
+      const cardEl = document.getElementById(`card_${clozeId}`);
+
+      if (inputEl) {
+        inputEl.className = "cloze-blank-input " + (isCorrect ? "correct" : "wrong");
+      }
+      if (cardEl) {
+        cardEl.className = `cloze-item-card ${isCorrect ? 'mastered' : 'need-review'}`;
+      }
+
+      updateClozeProgress();
+      persistState();
+    }
+
+    function toggleSingleAnswer(clozeId) {
+      const el = document.getElementById(`ans_${clozeId}`);
+      if (el) el.classList.toggle('shown');
+    }
+
+    function toggleAllClozeAnswers() {
+      const reveals = document.querySelectorAll('.cloze-ans-reveal');
+      const anyShown = Array.from(reveals).some(r => r.classList.contains('shown'));
+      reveals.forEach(r => {
+        if (anyShown) r.classList.remove('shown');
+        else r.classList.add('shown');
+      });
+      showToast(anyShown ? "已隐藏所有答案" : "已揭晓所有金句标准答案");
+    }
+
+    function resetAllClozeInputs() {
+      if (confirm("确定重置所有填答进行重新自测？")) {
+        appState.clozeAnswers = {};
+        renderClozeCards();
+        persistState();
+        showToast("已重置所有金句填空");
+      }
+    }
+
+    function toggleStarCloze(clozeId) {
+      const idx = appState.clozeStarred.indexOf(clozeId);
+      if (idx > -1) {
+        appState.clozeStarred.splice(idx, 1);
+        showToast("已取消金句重点收藏");
+      } else {
+        appState.clozeStarred.push(clozeId);
+        showToast("已将金句加入重点复习库");
+      }
+      renderClozeCards();
+      persistState();
+    }
+
+    function updateClozeProgress() {
+      let correctCount = 0;
+      CLOZE_ITEMS.forEach(item => {
+        const typed = appState.clozeAnswers[item.id] || "";
+        if (typed.trim().toLowerCase() === item.answer.trim().toLowerCase()) {
+          correctCount++;
+        }
+      });
+
+      const total = CLOZE_ITEMS.length;
+      const pct = Math.round((correctCount / total) * 100);
+
+      const statText = document.getElementById('clozeStatText');
+      const fillBar = document.getElementById('clozeProgressBar');
+      const headerRate = document.getElementById('headerClozeRate');
+
+      if (statText) statText.textContent = `${correctCount} / ${total} (${pct}%)`;
+      if (fillBar) fillBar.style.width = `${pct}%`;
+      if (headerRate) headerRate.textContent = `${pct}%`;
+    }
+
+    /* ========================================================
+       MODULE 4: ARCHIVE & NOTEBOOK
+       ======================================================== */
+    function updateHeaderStats() {
+      // Done cases (scored at least one question)
+      let doneCount = 0;
+      MASTER_CASES.forEach(c => {
+        const hasScore = [0, 1].some(idx => {
+          const key = `${c.id}_${idx}`;
+          return appState.caseDrafts[key] && appState.caseDrafts[key].scoreRecord;
+        });
+        if (hasScore) doneCount++;
+      });
+      const headerDone = document.getElementById('headerDoneCases');
+      if (headerDone) headerDone.textContent = `${doneCount} / ${MASTER_CASES.length}`;
+
+      // Bookmarks
+      const totalBookmarks = appState.bookmarkedCases.length + appState.clozeStarred.length;
+      const bCount = document.getElementById('headerBookmarkCount');
+      if (bCount) bCount.textContent = totalBookmarks;
+
+      const archBadge = document.getElementById('archiveCountBadge');
+      if (archBadge) archBadge.textContent = totalBookmarks;
+    }
+
+    function updateArchiveView() {
+      updateHeaderStats();
+
+      // Stats Calculation
+      let totalScores = 0;
+      let scoredQuestions = 0;
+      let evaluatedCases = 0;
+
+      MASTER_CASES.forEach(c => {
+        let caseScored = false;
+        [0, 1].forEach(idx => {
+          const key = `${c.id}_${idx}`;
+          if (appState.caseDrafts[key] && appState.caseDrafts[key].scoreRecord) {
+            totalScores += appState.caseDrafts[key].scoreRecord.score;
+            scoredQuestions++;
+            caseScored = true;
+          }
+        });
+        if (caseScored) evaluatedCases++;
+      });
+
+      const avgScore = scoredQuestions > 0 ? (totalScores / scoredQuestions * 2).toFixed(1) : "0.0";
+
+      let correctCloze = 0;
+      CLOZE_ITEMS.forEach(item => {
+        const typed = appState.clozeAnswers[item.id] || "";
+        if (typed.trim().toLowerCase() === item.answer.trim().toLowerCase()) correctCloze++;
+      });
+
+      document.getElementById('archiveStatDoneCases').textContent = evaluatedCases;
+      document.getElementById('archiveStatAvgScore').textContent = `${avgScore} 分`;
+      document.getElementById('archiveStatClozeMastered').textContent = `${correctCloze} 句`;
+      document.getElementById('archiveStatBookmarkTotal').textContent = appState.bookmarkedCases.length + appState.clozeStarred.length;
+
+      // Render Archive Cards List
+      const listEl = document.getElementById('archiveCardsList');
+      if (!listEl) return;
+
+      const itemsHtml = [];
+
+      // 1. Bookmarked cases
+      MASTER_CASES.forEach(c => {
+        const isBm = appState.bookmarkedCases.includes(c.id);
+        const q0Key = `${c.id}_0`;
+        const q1Key = `${c.id}_1`;
+        const d0 = appState.caseDrafts[q0Key];
+        const d1 = appState.caseDrafts[q1Key];
+
+        const hasDraft = (d0 && (d0.principle || d0.freeform)) || (d1 && (d1.principle || d1.freeform));
+
+        if (isBm || hasDraft) {
+          itemsHtml.push(`
+            <div class="archive-item-card">
+              <div class="archive-item-head">
+                <div class="archive-title">
+                  <span class="badge" style="background: var(--primary-container); color: var(--primary); padding: 1px 6px; font-size: 0.72rem; border-radius: 2px;">
+                    ${c.topicBadge}
+                  </span>
+                  <span>${c.title}</span>
+                  ${isBm ? '<span style="color: #d97706; font-size: 0.8rem;">★ 重点收藏</span>' : ''}
+                </div>
+                <div class="archive-time">
+                  ${d0 && d0.scoreRecord ? `设问(1)评分: <strong>${d0.scoreRecord.score}分</strong>` : ''}
+                  ${d1 && d1.scoreRecord ? ` | 设问(2)评分: <strong>${d1.scoreRecord.score}分</strong>` : ''}
+                </div>
+              </div>
+              <p style="font-size: 0.82rem; color: var(--on-surface-variant); margin-bottom: 6px;">
+                ${c.scope}
+              </p>
+              ${d0 && (d0.principle || d0.freeform) ? `
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary);">设问(1)作答留存：</div>
+                <div class="archive-body-text">${d0.freeform || `【原理】${d0.principle}\n【方法论】${d0.method}\n【材料】${d0.material}`}</div>
+              ` : ''}
+              ${d1 && (d1.principle || d1.freeform) ? `
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-top: 6px;">设问(2)作答留存：</div>
+                <div class="archive-body-text">${d1.freeform || `【原理】${d1.principle}\n【方法论】${d1.method}\n【材料】${d1.material}`}</div>
+              ` : ''}
+              <div style="display: flex; justify-content: flex-end; gap: var(--space-xs); margin-top: var(--space-xs);">
+                <button class="btn-academic btn-secondary-action" style="padding: 2px 8px; font-size: 0.75rem;" onclick="selectCase('${c.id}'); switchMainTab('tabCases');">
+                  <i data-lucide="external-link"></i> 前往精练
+                </button>
+              </div>
+            </div>
+          `);
+        }
+      });
+
+      // 2. Starred Cloze sentences
+      if (appState.clozeStarred.length > 0) {
+        itemsHtml.push(`
+          <div class="archive-item-card">
+            <div class="archive-item-head">
+              <div class="archive-title">
+                <i data-lucide="star" style="color: #d97706;"></i>
+                <span>重点金句强化背诵录 (${appState.clozeStarred.length}条)</span>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+              ${appState.clozeStarred.map(id => {
+                const item = CLOZE_ITEMS.find(c => c.id === id);
+                if (!item) return '';
+                return `
+                  <div style="font-size: 0.85rem; padding: 6px 10px; background: var(--background); border-left: 3px solid var(--tertiary); border-radius: 2px;">
+                    <strong>[${item.chapterLabel}]</strong> ${item.textBefore} <mark style="background: #fef3c7; color: #92400e; font-weight: 700;">【${item.answer}】</mark> ${item.textAfter}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `);
+      }
+
+      if (itemsHtml.length === 0) {
+        listEl.innerHTML = `
+          <div style="padding: var(--space-xl); text-align: center; color: var(--on-surface-variant);">
+            <i data-lucide="inbox" style="margin-bottom: var(--space-xs);"></i>
+            <div>暂无作答归档或收藏题目。请前往【母题实操】自主作答或【挖空自测】收藏生疏金句。</div>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = itemsHtml.join('');
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function exportStudyArchive() {
+      let doc = "========================================================\n";
+      doc += "全国硕士研究生统一招生考试 · 思想政治理论 (马原第34题)\n";
+      doc += "进阶实战工作台 · 考生备考笔记与学情归档\n";
+      doc += `导出时间: ${new Date().toLocaleString('zh-CN', { hour12: false })}\n`;
+      doc += "========================================================\n\n";
+
+      doc += "一、核心金句背诵掌握清单：\n";
+      CLOZE_ITEMS.forEach((c, idx) => {
+        const userTyped = appState.clozeAnswers[c.id] || "未作答";
+        const isRight = userTyped.trim().toLowerCase() === c.answer.trim().toLowerCase();
+        doc += `${idx + 1}. [${c.chapterLabel}] ${c.textBefore}【${c.answer}】${c.textAfter} (自测: ${isRight ? '正确' : '待强化'})\n`;
+      });
+      doc += "\n--------------------------------------------------------\n";
+
+      doc += "二、经典母题实操与作答草稿：\n";
+      MASTER_CASES.forEach((c, cIdx) => {
+        doc += `\n【母题 ${cIdx + 1}】${c.title} (${c.topicBadge})\n`;
+        doc += `考点定位: ${c.scope}\n`;
+        [0, 1].forEach(qIdx => {
+          const subQ = c.questions[qIdx];
+          const draftKey = `${c.id}_${qIdx}`;
+          const draft = appState.caseDrafts[draftKey];
+          doc += `\n  设问 (${qIdx + 1}): ${subQ.title}\n`;
+          if (draft) {
+            if (draft.scoreRecord) {
+              doc += `  [评估得分]: ${draft.scoreRecord.score} / ${subQ.score}分 (评估于 ${draft.scoreRecord.savedAt})\n`;
+            }
+            if (draft.principle) doc += `  [考生草稿-原理]: ${draft.principle}\n`;
+            if (draft.method) doc += `  [考生草稿-方法论]: ${draft.method}\n`;
+            if (draft.material) doc += `  [考生草稿-结合材料]: ${draft.material}\n`;
+            if (draft.freeform) doc += `  [考生答题纸草稿]:\n${draft.freeform}\n`;
+          } else {
+            doc += `  (暂无输入记录)\n`;
+          }
+          doc += `  [官方参考标答]:\n    ① 原理: ${subQ.standard.principle}\n    ② 方法论: ${subQ.standard.methodology}\n    ③ 结合材料: ${subQ.standard.application}\n`;
+        });
+      });
+
+      doc += "\n========================================================\n";
+      doc += "三段论答题口诀：帽子(原理明晰) + 身子(方法论严谨) + 鞋子(扣紧材料闭环)\n";
+      doc += "========================================================\n";
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: doc,
+          contentType: "text/plain;charset=utf-8",
+          encoding: "UTF-8",
+          filename: "考研政治马原第34题备考复习档案.txt"
+        });
+        showToast("已成功触发档案文本下载");
+      } else {
+        // Fallback for standalone preview
+        const blob = new Blob([doc], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "考研政治马原第34题备考复习档案.txt";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("已导出备考笔记文本文件");
+      }
+    }
+
+    function promptClearAllData() {
+      const modal = document.getElementById('confirmModal');
+      if (modal) modal.style.display = 'flex';
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function confirmResetAllData() {
+      appState = {
+        activeCaseId: "case_01",
+        activeSubQuestionIdx: 0,
+        draftMode: "structured",
+        keywordTipsEnabled: true,
+        caseDrafts: {},
+        caseChecklist: {},
+        bookmarkedCases: [],
+        clozeAnswers: {},
+        clozeStarred: [],
+        activeClozeChapter: "all"
+      };
+      persistState();
+      closeConfirmModal();
+      loadCase(appState.activeCaseId, 0);
+      renderCaseSelector();
+      renderClozeCards();
+      updateHeaderStats();
+      updateArchiveView();
+      showToast("已清空所有学习记录与作答历史");
+    }
+
+    /* ========================================================
+       TOAST UTILITY
+       ======================================================== */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('globalToast');
+      const text = document.getElementById('toastMsg');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.style.display = 'inline-flex';
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.style.display = 'none';
+      }, 2600);
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* ========================================================
+       DOM READY
+       ======================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initApp();
+    });
+  </script>
+</body>
+</html>

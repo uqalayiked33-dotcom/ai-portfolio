@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>打击乐声部｜两周任务打卡表</title>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-soft: #faf9f6;
+      --border: #e6e2d8;
+      --border-strong: #d3cdc0;
+      --text: #1f2328;
+      --text-secondary: #59636e;
+      --text-muted: #8b949e;
+      --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.05);
+      --shadow-md: 0 8px 24px rgba(20, 24, 31, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+
+      /* Instrument accent (overridden per tab) */
+      --accent: #c84b31;
+      --accent-soft: #fdf1ee;
+      --accent-border: #f2c6bc;
+      --accent-dark: #a63a23;
+      --check-bg: #1f8a5b;
+      --check-soft: #eaf7f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .header-left h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .period-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .period-badge input {
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-family: inherit;
+      color: var(--text);
+      width: 132px;
+      outline: none;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: #b8b0a0;
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(0, 0, 0, 0.04);
+      border-color: transparent;
+      color: var(--text);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* Instrument Tabs */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tab-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .tab-card.active {
+      border-color: var(--tab-color);
+      background: linear-gradient(180deg, #ffffff 0%, var(--tab-soft) 100%);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tab-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .tab-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--tab-color);
+      flex-shrink: 0;
+    }
+
+    .tab-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .tab-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: rgba(0, 0, 0, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--tab-color, var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .tab-pct {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tab-color);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* Main Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .panel-toolbar {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #ebe8df;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hint-bar {
+      padding: 9px 18px;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--accent-border);
+      font-size: 12px;
+      color: var(--accent-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Matrix Table */
+    .matrix-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 640px;
+    }
+
+    table.matrix th,
+    table.matrix td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid #f0ede5;
+      padding: 10px 12px;
+      vertical-align: middle;
+    }
+
+    table.matrix th:last-child,
+    table.matrix td:last-child {
+      border-right: none;
+    }
+
+    table.matrix thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #fcfbf8;
+      border-bottom: 1.5px solid var(--border-strong);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    table.matrix .col-task {
+      position: sticky;
+      left: 0;
+      z-index: 4;
+      background: var(--surface);
+      min-width: 300px;
+      max-width: 440px;
+      text-align: left;
+      border-right: 1.5px solid var(--border);
+    }
+
+    table.matrix thead .col-task {
+      z-index: 6;
+      background: #fcfbf8;
+    }
+
+    table.matrix .col-member {
+      min-width: 96px;
+      width: 108px;
+      text-align: center;
+    }
+
+    .member-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .member-name-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: 100%;
+    }
+
+    .member-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: background 0.15s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 84px;
+    }
+
+    .member-name:hover {
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    .member-del {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+      padding: 2px;
+      border-radius: 4px;
+      opacity: 0.45;
+      transition: all 0.15s;
+    }
+
+    .member-header:hover .member-del {
+      opacity: 1;
+    }
+
+    .member-del:hover {
+      color: #d1242f;
+      background: #ffebe9;
+    }
+
+    .member-stat {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #f1efe9;
+      padding: 1px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .member-stat.done {
+      background: var(--check-soft);
+      color: var(--check-bg);
+    }
+
+    .member-stat:hover {
+      filter: brightness(0.95);
+    }
+
+    /* Section Header Row */
+    tr.section-row td {
+      background: #f5f3ec !important;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr.section-row td.col-task {
+      border-right: 1.5px solid var(--border);
+    }
+
+    /* Task cell */
+    .task-cell-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .task-text {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .task-text strong {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .task-done-count {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .task-done-count.all-done {
+      color: var(--check-bg);
+      font-weight: 700;
+    }
+
+    /* Checkbox Cell */
+    td.check-cell {
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.12s ease;
+    }
+
+    td.check-cell:hover {
+      background: #f8f7f3;
+    }
+
+    .check-box {
+      width: 32px;
+      height: 32px;
+      margin: 0 auto;
+      border-radius: 9px;
+      border: 2px solid #d5d0c5;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      color: transparent;
+    }
+
+    td.check-cell:hover .check-box {
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    td.check-cell.checked .check-box {
+      background: var(--check-bg);
+      border-color: var(--check-bg);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(31, 138, 91, 0.25);
+    }
+
+    .check-box svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 3;
+      transform: scale(0.6);
+      opacity: 0;
+      transition: all 0.16s ease;
+    }
+
+    td.check-cell.checked .check-box svg {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* Single List Mode */
+    .single-list {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .single-section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin: 0 0 10px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .single-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .single-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .single-item:hover {
+      border-color: var(--accent-border);
+      background: #fcfbf9;
+    }
+
+    .single-item.checked {
+      background: #f5fbf7;
+      border-color: #bde3cf;
+    }
+
+    .single-item.checked .task-text {
+      color: var(--text-secondary);
+      text-decoration: line-through;
+      text-decoration-color: rgba(31, 138, 91, 0.45);
+    }
+
+    .single-item .check-box {
+      margin: 1px 0 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+
+    .single-item .check-box svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .single-item.checked .check-box {
+      background: var(--check-bg);
+      border-color: var(--check-bg);
+      color: #fff;
+    }
+
+    .single-item.checked .check-box svg {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* Empty state */
+    .empty-members {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 25, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .modal p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .modal textarea {
+      width: 100%;
+      min-height: 104px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .modal textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .modal-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2328;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .footer-bar {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .tabs-bar {
+        grid-template-columns: 1fr;
+      }
+      table.matrix .col-task {
+        min-width: 220px;
+        max-width: 260px;
+      }
+      .header-left h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <h1>🥁 打击乐声部｜两周任务打卡表</h1>
+        <div class="header-sub">
+          <span class="period-badge">
+            📅 打卡周期：
+            <input id="periodInput" type="text" value="12/07 – 12/20" aria-label="打卡周期" />
+          </span>
+          <span>点击格子即可打勾，自动保存在本机浏览器</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="btnCopyText">📋 复制群打卡播报</button>
+        <button class="btn btn-primary" id="btnExportPng">📸 导出打卡图片发群</button>
+      </div>
+    </header>
+
+    <!-- Instrument Tabs -->
+    <section class="tabs-bar" id="tabsBar"></section>
+
+    <!-- Main Panel -->
+    <main class="panel">
+      <div class="panel-toolbar">
+        <div class="toolbar-left">
+          <div class="mode-switch" role="tablist">
+            <button class="mode-btn active" data-mode="matrix">👥 群成员打卡矩阵</button>
+            <button class="mode-btn" data-mode="single">📋 声部任务清单</button>
+          </div>
+          <span id="currentSummary" style="font-size:13px;color:var(--text-secondary);font-weight:500;"></span>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn-sm" id="btnAddMembers">＋ 添加/批量录入成员</button>
+          <button class="btn btn-sm btn-ghost" id="btnResetGroup">清空本组勾选</button>
+        </div>
+      </div>
+
+      <div class="hint-bar" id="hintBar">
+        <span>💡 使用提示：点击表头成员名可直接改名；点击成员名下方的分数（如 3/12）可快速勾选/取消整列；完成后点右上角「导出打卡图片发群」。</span>
+      </div>
+
+      <div id="contentArea"></div>
+    </main>
+
+    <footer class="footer-bar">
+      <span>数据已自动保存至本地（刷新不丢失）</span>
+      <div class="footer-links">
+        <button class="btn btn-sm btn-ghost" id="btnExportJson">导出数据备份</button>
+        <button class="btn btn-sm btn-ghost" id="btnImportJson">导入数据备份</button>
+        <input type="file" id="importFileInput" accept="application/json" style="display:none" />
+      </div>
+    </footer>
+  </div>
+
+  <!-- Add Members Modal -->
+  <div class="modal-backdrop" id="addMemberModal">
+    <div class="modal">
+      <h3 id="modalTitle">添加成员</h3>
+      <p>输入成员姓名，支持一次批量录入多个（用换行、空格、逗号或顿号隔开）：</p>
+      <textarea id="memberInput" placeholder="例如：&#10;张三&#10;李四&#10;王五"></textarea>
+      <div class="modal-actions">
+        <button class="btn" id="btnCancelModal">取消</button>
+        <button class="btn btn-primary" id="btnConfirmAdd">确认添加</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ==============================
+    // 1. Instrument & Task Definitions
+    // ==============================
+    const INSTRUMENTS = [
+      {
+        id: 'snare',
+        name: '小鼓组',
+        subtitle: '两周任务打卡表',
+        color: '#c84b31',
+        soft: '#fdf1ee',
+        border: '#f2c6bc',
+        dark: '#9e3520',
+        sections: [
+          {
+            title: '一、基本功',
+            tasks: [
+              { id: 's1', html: '对照群内音频，练习新版小鼓基本功（同步强化《救主领我免迷途》前奏十六分音符渐弱）', plain: '对照群内音频，练习新版小鼓基本功（同步强化《救主领我免迷途》前奏十六分音符渐弱）' },
+              { id: 's2', html: '<strong>滚奏专项</strong>（年轻/新学成员必练，第一目标；暂无法理解的先用“单击十六分音符”过渡）', plain: '滚奏专项（年轻/新学成员必练，第一目标；暂无法理解的先用“单击十六分音符”过渡）' }
+            ]
+          },
+          {
+            title: '二、小诗歌（下次预习，共6首）',
+            tasks: [
+              { id: 's3', html: '《家乡啊家乡》', plain: '《家乡啊家乡》' },
+              { id: 's4', html: '《我不为自己活》', plain: '《我不为自己活》' },
+              { id: 's5', html: '《弟兄和睦同居》', plain: '《弟兄和睦同居》' },
+              { id: 's6', html: '《我今愿跟随救主》', plain: '《我今愿跟随救主》' },
+              { id: 's7', html: '《弟兄姐妹们，活在神家里》', plain: '《弟兄姐妹们，活在神家里》' },
+              { id: 's8', html: '《快营救灭亡人》', plain: '《快营救灭亡人》' }
+            ]
+          },
+          {
+            title: '三、大诗歌（巩固与预习）',
+            tasks: [
+              { id: 's9', html: '《救主领我免迷途》：常规巩固（衔接前奏十六分音符渐弱）', plain: '《救主领我免迷途》：常规巩固（衔接前奏十六分音符渐弱）' },
+              { id: 's10', html: '《我们不必长等待》：纠正三连音流畅度，做到匀速、无间隔', plain: '《我们不必长等待》：纠正三连音流畅度，做到匀速、无间隔' },
+              { id: 's11', html: '《尽忠》：预习并调整前奏 <strong>第1–8小节</strong> 三连音强弱', plain: '《尽忠》：预习并调整前奏 第1–8小节 三连音强弱' },
+              { id: 's12', html: '《青春》：结合个人对谱子的理解，完成声部预习', plain: '《青春》：结合个人对谱子的理解，完成声部预习' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cymbal',
+        name: '大镲组',
+        subtitle: '两周任务打卡表',
+        color: '#c27d14',
+        soft: '#fef8ec',
+        border: '#f3d8a3',
+        dark: '#965e0b',
+        sections: [
+          {
+            title: '一、基本功',
+            tasks: [
+              { id: 'c1', html: '日常热身（沿用原先编撰的基本功练习）', plain: '日常热身（沿用原先编撰的基本功练习）' },
+              { id: 'c2', html: '节拍器“点到声到”训练：<strong>一拍一下</strong>', plain: '节拍器“点到声到”训练：一拍一下' },
+              { id: 'c3', html: '节拍器“点到声到”训练：<strong>两拍一下</strong>', plain: '节拍器“点到声到”训练：两拍一下' },
+              { id: 'c4', html: '节拍器“点到声到”训练：<strong>四拍一下</strong>', plain: '节拍器“点到声到”训练：四拍一下' },
+              { id: 'c5', html: '<strong>录音自查</strong>：听录音确认击打声与节拍器完全同步、无延迟', plain: '录音自查：听录音确认击打声与节拍器完全同步、无延迟' }
+            ]
+          },
+          {
+            title: '二、小诗歌（下次预习，共6首）',
+            tasks: [
+              { id: 'c6', html: '《家乡啊家乡》', plain: '《家乡啊家乡》' },
+              { id: 'c7', html: '《我不为自己活》', plain: '《我不为自己活》' },
+              { id: 'c8', html: '《弟兄和睦同居》', plain: '《弟兄和睦同居》' },
+              { id: 'c9', html: '《我今愿跟随救主》', plain: '《我今愿跟随救主》' },
+              { id: 'c10', html: '《弟兄姐妹们，活在神家里》', plain: '《弟兄姐妹们，活在神家里》' },
+              { id: 'c11', html: '《快营救灭亡人》', plain: '《快营救灭亡人》' }
+            ]
+          },
+          {
+            title: '三、大诗歌（巩固与预习）',
+            tasks: [
+              { id: 'c12', html: '《救主领我免迷途》：巩固 <strong>第5–19小节</strong> 后半拍配合', plain: '《救主领我免迷途》：巩固 第5–19小节 后半拍配合' },
+              { id: 'c13', html: '《我们不必长等待》：攻克 <strong>第7小节</strong> 三连音渐强及 <strong>第8小节</strong> 节奏卡点', plain: '《我们不必长等待》：攻克 第7小节 三连音渐强及 第8小节 节奏卡点' },
+              { id: 'c14', html: '《尽忠》：预习并留意 <strong>第37–40小节</strong> 演奏', plain: '《尽忠》：预习并留意 第37–40小节 演奏' },
+              { id: 'c15', html: '《青春》：结合个人对谱子的理解，完成声部预习', plain: '《青春》：结合个人对谱子的理解，完成声部预习' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'bass',
+        name: '大鼓组',
+        subtitle: '两周任务打卡表',
+        color: '#2b5f8c',
+        soft: '#eef5fb',
+        border: '#bfd7ec',
+        dark: '#1d4568',
+        sections: [
+          {
+            title: '一、基本功',
+            tasks: [
+              { id: 'b1', html: '日常热身及基本功（沿用原先编撰的基本功练习）', plain: '日常热身及基本功（沿用原先编撰的基本功练习）' }
+            ]
+          },
+          {
+            title: '二、小诗歌（下次预习，共6首）',
+            tasks: [
+              { id: 'b2', html: '《家乡啊家乡》', plain: '《家乡啊家乡》' },
+              { id: 'b3', html: '《我不为自己活》', plain: '《我不为自己活》' },
+              { id: 'b4', html: '《弟兄和睦同居》', plain: '《弟兄和睦同居》' },
+              { id: 'b5', html: '《我今愿跟随救主》', plain: '《我今愿跟随救主》' },
+              { id: 'b6', html: '《弟兄姐妹们，活在神家里》', plain: '《弟兄姐妹们，活在神家里》' },
+              { id: 'b7', html: '《快营救灭亡人》', plain: '《快营救灭亡人》' }
+            ]
+          },
+          {
+            title: '三、大诗歌（巩固与预习）',
+            tasks: [
+              { id: 'b8', html: '《救主领我免迷途》：常规巩固', plain: '《救主领我免迷途》：常规巩固' },
+              { id: 'b9', html: '《我们不必长等待》：常规巩固', plain: '《我们不必长等待》：常规巩固' },
+              { id: 'b10', html: '《尽忠》：预习个人声部谱面', plain: '《尽忠》：预习个人声部谱面' },
+              { id: 'b11', html: '《青春》：结合个人对谱子的理解，完成声部预习', plain: '《青春》：结合个人对谱子的理解，完成声部预习' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'percussion_2week_checkin_v1';
+
+    function getDefaultPeriod() {
+      const now = new Date();
+      const end = new Date(now.getTime() + 13 * 86400000);
+      const fmt = d => `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+      return `${fmt(now)} – ${fmt(end)}`;
+    }
+
+    function createDefaultState() {
+      return {
+        activeInst: 'snare',
+        mode: 'matrix', // 'matrix' | 'single'
+        period: getDefaultPeriod(),
+        members: {
+          snare: [
+            { id: 'm_s1', name: '成员1' },
+            { id: 'm_s2', name: '成员2' },
+            { id: 'm_s3', name: '成员3' }
+          ],
+          cymbal: [
+            { id: 'm_c1', name: '成员1' },
+            { id: 'm_c2', name: '成员2' }
+          ],
+          bass: [
+            { id: 'm_b1', name: '成员1' },
+            { id: 'm_b2', name: '成员2' }
+          ]
+        },
+        // checks[instId][memberId][taskId] = true
+        checks: {
+          snare: {},
+          cymbal: {},
+          bass: {}
+        },
+        // singleChecks[instId][taskId] = true
+        singleChecks: {
+          snare: {},
+          cymbal: {},
+          bass: {}
+        }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          members: { ...def.members, ...(parsed.members || {}) },
+          checks: { ...def.checks, ...(parsed.checks || {}) },
+          singleChecks: { ...def.singleChecks, ...(parsed.singleChecks || {}) }
+        };
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('localStorage save failed', e);
+      }
+    }
+
+    function getInstrument(id) {
+      return INSTRUMENTS.find(i => i.id === id) || INSTRUMENTS[0];
+    }
+
+    function getAllTasks(inst) {
+      return inst.sections.flatMap(s => s.tasks);
+    }
+
+    function isChecked(instId, memberId, taskId) {
+      return Boolean(state.checks?.[instId]?.[memberId]?.[taskId]);
+    }
+
+    function toggleCheck(instId, memberId, taskId) {
+      if (!state.checks[instId]) state.checks[instId] = {};
+      if (!state.checks[instId][memberId]) state.checks[instId][memberId] = {};
+      state.checks[instId][memberId][taskId] = !state.checks[instId][memberId][taskId];
+      saveState();
+      render();
+    }
+
+    function toggleSingleCheck(instId, taskId) {
+      if (!state.singleChecks[instId]) state.singleChecks[instId] = {};
+      state.singleChecks[instId][taskId] = !state.singleChecks[instId][taskId];
+      saveState();
+      render();
+    }
+
+    function getInstStats(inst) {
+      const tasks = getAllTasks(inst);
+      if (state.mode === 'single') {
+        const done = tasks.filter(t => state.singleChecks?.[inst.id]?.[t.id]).length;
+        const total = tasks.length;
+        return { done, total, pct: total ? Math.round((done / total) * 100) : 0, memberCount: (state.members[inst.id] || []).length };
+      } else {
+        const members = state.members[inst.id] || [];
+        const total = tasks.length * members.length;
+        let done = 0;
+        for (const m of members) {
+          for (const t of tasks) {
+            if (isChecked(inst.id, m.id, t.id)) done++;
+          }
+        }
+        return { done, total, pct: total ? Math.round((done / total) * 100) : 0, memberCount: members.length };
+      }
+    }
+
+    // ==============================
+    // 2. Rendering
+    // ==============================
+    const CHECK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
+    function applyTheme(inst) {
+      const root = document.documentElement;
+      root.style.setProperty('--accent', inst.color);
+      root.style.setProperty('--accent-soft', inst.soft);
+      root.style.setProperty('--accent-border', inst.border);
+      root.style.setProperty('--accent-dark', inst.dark);
+    }
+
+    function renderTabs() {
+      const tabsBar = document.getElementById('tabsBar');
+      tabsBar.innerHTML = INSTRUMENTS.map(inst => {
+        const stats = getInstStats(inst);
+        const taskCount = getAllTasks(inst).length;
+        const active = inst.id === state.activeInst;
+        const metaText = state.mode === 'matrix'
+          ? `${stats.memberCount}人 · ${taskCount}项任务`
+          : `${stats.done}/${taskCount} 项完成`;
+        return `
+          <button class="tab-card ${active ? 'active' : ''}" data-inst="${inst.id}" style="--tab-color:${inst.color};--tab-soft:${inst.soft};">
+            <div class="tab-top">
+              <div class="tab-title">
+                <span class="tab-dot"></span>
+                <span>${inst.name}</span>
+              </div>
+              <span class="tab-meta">${metaText}</span>
+            </div>
+            <div class="tab-progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${stats.pct}%"></div>
+              </div>
+              <span class="tab-pct">${stats.pct}%</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      tabsBar.querySelectorAll('.tab-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeInst = btn.dataset.inst;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    function renderMatrix(inst) {
+      const members = state.members[inst.id] || [];
+      const tasks = getAllTasks(inst);
+      const area = document.getElementById('contentArea');
+
+      if (members.length === 0) {
+        area.innerHTML = `
+          <div class="empty-members">
+            <p style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px;">${inst.name} 还没有添加成员</p>
+            <p style="font-size:13px;margin-bottom:16px;">点击下方按钮录入成员姓名，即可开始逐项打勾。</p>
+            <button class="btn btn-primary" onclick="openAddModal()">＋ 添加${inst.name}成员</button>
+          </div>
+        `;
+        return;
+      }
+
+      const memberHeaders = members.map(m => {
+        const doneCount = tasks.filter(t => isChecked(inst.id, m.id, t.id)).length;
+        const allDone = doneCount === tasks.length && tasks.length > 0;
+        return `
+          <th class="col-member">
+            <div class="member-header">
+              <div class="member-name-row">
+                <span class="member-name" title="点击修改姓名" data-rename="${m.id}">${escapeHtml(m.name)}</span>
+                <button class="member-del" title="删除成员" data-del="${m.id}">×</button>
+              </div>
+              <span class="member-stat ${allDone ? 'done' : ''}" title="点击切换该成员全选/清空" data-toggle-col="${m.id}">
+                ${doneCount}/${tasks.length}${allDone ? ' ✓' : ''}
+              </span>
+            </div>
+          </th>
+        `;
+      }).join('');
+
+      let bodyRows = '';
+      for (const sec of inst.sections) {
+        bodyRows += `
+          <tr class="section-row">
+            <td class="col-task">${escapeHtml(sec.title)}</td>
+            <td colspan="${members.length}"></td>
+          </tr>
+        `;
+        for (const task of sec.tasks) {
+          const taskDone = members.filter(m => isChecked(inst.id, m.id, task.id)).length;
+          const allDone = taskDone === members.length && members.length > 0;
+          const cells = members.map(m => {
+            const checked = isChecked(inst.id, m.id, task.id);
+            return `
+              <td class="check-cell ${checked ? 'checked' : ''}" data-member="${m.id}" data-task="${task.id}">
+                <div class="check-box">${CHECK_SVG}</div>
+              </td>
+            `;
+          }).join('');
+
+          bodyRows += `
+            <tr>
+              <td class="col-task">
+                <div class="task-cell-inner">
+                  <div class="task-text">${task.html}</div>
+                  <span class="task-done-count ${allDone ? 'all-done' : ''}">${taskDone}/${members.length}</span>
+                </div>
+              </td>
+              ${cells}
+            </tr>
+          `;
+        }
+      }
+
+      area.innerHTML = `
+        <div class="matrix-scroll">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th class="col-task">${inst.name}｜任务清单（共 ${tasks.length} 项）</th>
+                ${memberHeaders}
+              </tr>
+            </thead>
+            <tbody>
+              ${bodyRows}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      // Bind cell clicks
+      area.querySelectorAll('td.check-cell').forEach(td => {
+        td.addEventListener('click', () => {
+          toggleCheck(inst.id, td.dataset.member, td.dataset.task);
+        });
+      });
+
+      // Bind rename
+      area.querySelectorAll('[data-rename]').forEach(el => {
+        el.addEventListener('click', () => {
+          const mid = el.dataset.rename;
+          const m = (state.members[inst.id] || []).find(x => x.id === mid);
+          if (!m) return;
+          const next = prompt('修改成员姓名：', m.name);
+          if (next && next.trim()) {
+            m.name = next.trim();
+            saveState();
+            render();
+            showToast(`已改名为「${m.name}」`);
+          }
+        });
+      });
+
+      // Bind delete
+      area.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const mid = btn.dataset.del;
+          const m = (state.members[inst.id] || []).find(x => x.id === mid);
+          if (!m) return;
+          if (!confirm(`确定删除 ${inst.name} 成员「${m.name}」及其打卡记录吗？`)) return;
+          state.members[inst.id] = state.members[inst.id].filter(x => x.id !== mid);
+          if (state.checks[inst.id]) delete state.checks[inst.id][mid];
+          saveState();
+          render();
+          showToast(`已删除成员「${m.name}」`);
+        });
+      });
+
+      // Bind toggle whole column
+      area.querySelectorAll('[data-toggle-col]').forEach(badge => {
+        badge.addEventListener('click', () => {
+          const mid = badge.dataset.toggleCol;
+          const allDone = tasks.every(t => isChecked(inst.id, mid, t.id));
+          if (!state.checks[inst.id]) state.checks[inst.id] = {};
+          if (!state.checks[inst.id][mid]) state.checks[inst.id][mid] = {};
+          for (const t of tasks) {
+            state.checks[inst.id][mid][t.id] = !allDone;
+          }
+          saveState();
+          render();
+        });
+      });
+    }
+
+    function renderSingle(inst) {
+      const area = document.getElementById('contentArea');
+      const sectionsHtml = inst.sections.map(sec => {
+        const doneCount = sec.tasks.filter(t => state.singleChecks?.[inst.id]?.[t.id]).length;
+        const itemsHtml = sec.tasks.map(t => {
+          const checked = Boolean(state.singleChecks?.[inst.id]?.[t.id]);
+          return `
+            <div class="single-item ${checked ? 'checked' : ''}" data-single-task="${t.id}">
+              <div class="check-box">${CHECK_SVG}</div>
+              <div class="task-text">${t.html}</div>
+            </div>
+          `;
+        }).join('');
+        return `
+          <div>
+            <div class="single-section-title">
+              <span>${escapeHtml(sec.title)}</span>
+              <span style="font-size:12px;color:var(--text-muted);font-weight:500;">${doneCount}/${sec.tasks.length}</span>
+            </div>
+            <div class="single-items">${itemsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      area.innerHTML = `<div class="single-list">${sectionsHtml}</div>`;
+
+      area.querySelectorAll('[data-single-task]').forEach(el => {
+        el.addEventListener('click', () => {
+          toggleSingleCheck(inst.id, el.dataset.singleTask);
+        });
+      });
+    }
+
+    function render() {
+      const inst = getInstrument(state.activeInst);
+      applyTheme(inst);
+      renderTabs();
+
+      // Mode buttons
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === state.mode);
+      });
+
+      // Summary & toolbar visibility
+      const stats = getInstStats(inst);
+      const summaryEl = document.getElementById('currentSummary');
+      const addBtn = document.getElementById('btnAddMembers');
+      const hintBar = document.getElementById('hintBar');
+
+      if (state.mode === 'matrix') {
+        summaryEl.textContent = `总进度：${stats.done}/${stats.total}（${stats.pct}%）`;
+        addBtn.style.display = 'inline-flex';
+        hintBar.style.display = 'flex';
+        renderMatrix(inst);
+      } else {
+        summaryEl.textContent = `已完成：${stats.done}/${stats.total} 项（${stats.pct}%）`;
+        addBtn.style.display = 'none';
+        hintBar.style.display = 'none';
+        renderSingle(inst);
+      }
+
+      document.getElementById('periodInput').value = state.period;
+    }
+
+    // ==============================
+    // 3. Copy Group Text Summary
+    // ==============================
+    function buildGroupText(inst) {
+      const tasks = getAllTasks(inst);
+      const period = state.period ? `（${state.period}）` : '';
+
+      if (state.mode === 'single') {
+        const lines = [`🥁 ${inst.name}｜两周任务打卡表${period}`, ''];
+        for (const sec of inst.sections) {
+          lines.push(`【${sec.title}】`);
+          for (const t of sec.tasks) {
+            const done = Boolean(state.singleChecks?.[inst.id]?.[t.id]);
+            lines.push(`${done ? '✅' : '⬜'} ${t.plain}`);
+          }
+          lines.push('');
+        }
+        const stats = getInstStats(inst);
+        lines.push(`当前完成度：${stats.done}/${stats.total}（${stats.pct}%）`);
+        return lines.join('\n');
+      }
+
+      const members = state.members[inst.id] || [];
+      const stats = getInstStats(inst);
+      const lines = [
+        `🥁 ${inst.name}｜两周任务打卡进度${period}`,
+        `📊 本组总进度：${stats.done}/${stats.total}（${stats.pct}%）`,
+        ''
+      ];
+
+      for (const m of members) {
+        const doneTasks = tasks.filter(t => isChecked(inst.id, m.id, t.id));
+        const pct = tasks.length ? Math.round((doneTasks.length / tasks.length) * 100) : 0;
+        const badge = doneTasks.length === tasks.length ? '🎉 已全部完成！' : `已完成 ${doneTasks.length}/${tasks.length}（${pct}%）`;
+        lines.push(`👤 ${m.name}：${badge}`);
+        const remaining = tasks.filter(t => !isChecked(inst.id, m.id, t.id));
+        if (remaining.length > 0 && remaining.length <= 5) {
+          lines.push(`   待完成：${remaining.map(t => shortTaskName(t.plain)).join('、')}`);
+        }
+      }
+      return lines.join('\n');
+    }
+
+    function shortTaskName(text) {
+      const m = text.match(/《[^》]+》/);
+      if (m) return m[0];
+      return text.length > 14 ? text.slice(0, 14) + '…' : text;
+    }
+
+    // ==============================
+    // 4. Offline High-Res PNG Export (Pure Canvas)
+    // ==============================
+    function wrapText(ctx, text, maxWidth) {
+      const lines = [];
+      let line = '';
+      for (const ch of text) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = ch;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function exportPng(inst) {
+      const scale = 2;
+      const fontBase = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+      const pad = 28;
+      const isMatrix = state.mode === 'matrix';
+      const members = isMatrix ? (state.members[inst.id] || []) : [];
+      const tasks = getAllTasks(inst);
+
+      const taskColW = isMatrix ? 390 : 620;
+      const memberColW = isMatrix ? 92 : 76;
+      const tableW = taskColW + (isMatrix ? Math.max(members.length, 1) * memberColW : memberColW);
+      const canvasW = Math.max(680, tableW + pad * 2);
+
+      // Measure row heights first using a temp canvas
+      const tmp = document.createElement('canvas').getContext('2d');
+      tmp.font = `14px ${fontBase}`;
+
+      const rowLayouts = [];
+      for (const sec of inst.sections) {
+        rowLayouts.push({ type: 'section', title: sec.title, height: 36 });
+        for (const t of sec.tasks) {
+          const lines = wrapText(tmp, t.plain, taskColW - 28);
+          const h = Math.max(44, lines.length * 20 + 18);
+          rowLayouts.push({ type: 'task', task: t, lines, height: h });
+        }
+      }
+
+      const headerH = 92;
+      const tableHeadH = isMatrix ? 56 : 42;
+      const rowsTotalH = rowLayouts.reduce((s, r) => s + r.height, 0);
+      const footerH = 44;
+      const canvasH = pad + headerH + tableHeadH + rowsTotalH + footerH + pad;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = canvasW * scale;
+      canvas.height = canvasH * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      // Background
+      ctx.fillStyle = '#f6f5f0';
+      ctx.fillRect(0, 0, canvasW, canvasH);
+
+      // Main card
+      const cardX = pad;
+      const cardY = pad;
+      const cardW = canvasW - pad * 2;
+      const cardH = canvasH - pad * 2;
+      ctx.fillStyle = '#ffffff';
+      roundRect(ctx, cardX, cardY, cardW, cardH, 16);
+      ctx.fill();
+      ctx.strokeStyle = '#e6e2d8';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Top colored banner strip
+      ctx.save();
+      roundRect(ctx, cardX, cardY, cardW, headerH, 16);
+      ctx.clip();
+      ctx.fillStyle = inst.soft;
+      ctx.fillRect(cardX, cardY, cardW, headerH);
+      ctx.fillStyle = inst.color;
+      ctx.fillRect(cardX, cardY, cardW, 6);
+      ctx.restore();
+
+      // Title & subtitle
+      ctx.fillStyle = '#1f2328';
+      ctx.font = `700 22px ${fontBase}`;
+      ctx.fillText(`🥁 ${inst.name}｜两周任务打卡表`, cardX + 22, cardY + 42);
+
+      const stats = getInstStats(inst);
+      ctx.fillStyle = '#59636e';
+      ctx.font = `500 13px ${fontBase}`;
+      const periodText = state.period ? `周期：${state.period}   ·   ` : '';
+      ctx.fillText(`${periodText}总完成进度：${stats.done}/${stats.total}（${stats.pct}%）`, cardX + 22, cardY + 68);
+
+      // Table Header
+      let y = cardY + headerH;
+      ctx.fillStyle = '#fcfbf8';
+      ctx.fillRect(cardX, y, cardW, tableHeadH);
+      ctx.strokeStyle = '#d3cdc0';
+      ctx.beginPath();
+      ctx.moveTo(cardX, y);
+      ctx.lineTo(cardX + cardW, y);
+      ctx.moveTo(cardX, y + tableHeadH);
+      ctx.lineTo(cardX + cardW, y + tableHeadH);
+      ctx.stroke();
+
+      ctx.fillStyle = '#1f2328';
+      ctx.font = `700 14px ${fontBase}`;
+      ctx.fillText(`任务清单（共 ${tasks.length} 项）`, cardX + 16, y + tableHeadH / 2 + 5);
+
+      const actualTaskColW = isMatrix
+        ? cardW - Math.max(members.length, 1) * memberColW
+        : cardW - memberColW;
+
+      if (isMatrix) {
+        members.forEach((m, idx) => {
+          const cx = cardX + actualTaskColW + idx * memberColW + memberColW / 2;
+          ctx.fillStyle = '#1f2328';
+          ctx.font = `700 14px ${fontBase}`;
+          ctx.textAlign = 'center';
+          ctx.fillText(m.name.slice(0, 6), cx, y + 24);
+
+          const mDone = tasks.filter(t => isChecked(inst.id, m.id, t.id)).length;
+          ctx.fillStyle = mDone === tasks.length ? '#1f8a5b' : '#59636e';
+          ctx.font = `600 12px ${fontBase}`;
+          ctx.fillText(`${mDone}/${tasks.length}`, cx, y + 43);
+        });
+        ctx.textAlign = 'left';
+      } else {
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#1f2328';
+        ctx.font = `700 13px ${fontBase}`;
+        ctx.fillText('状态', cardX + actualTaskColW + memberColW / 2, y + tableHeadH / 2 + 5);
+        ctx.textAlign = 'left';
+      }
+
+      y += tableHeadH;
+
+      // Rows
+      for (const row of rowLayouts) {
+        if (row.type === 'section') {
+          ctx.fillStyle = '#f5f3ec';
+          ctx.fillRect(cardX, y, cardW, row.height);
+          ctx.fillStyle = inst.dark;
+          ctx.font = `700 13px ${fontBase}`;
+          ctx.fillText(row.title, cardX + 16, y + 23);
+        } else {
+          ctx.fillStyle = '#1f2328';
+          ctx.font = `14px ${fontBase}`;
+          const startTextY = y + (row.height - row.lines.length * 20) / 2 + 15;
+          row.lines.forEach((line, i) => {
+            ctx.fillText(line, cardX + 16, startTextY + i * 20);
+          });
+
+          if (isMatrix) {
+            members.forEach((m, idx) => {
+              const colX = cardX + actualTaskColW + idx * memberColW;
+              ctx.strokeStyle = '#f0ede5';
+              ctx.beginPath();
+              ctx.moveTo(colX, y);
+              ctx.lineTo(colX, y + row.height);
+              ctx.stroke();
+
+              const checked = isChecked(inst.id, m.id, row.task.id);
+              drawCanvasCheck(ctx, colX + memberColW / 2, y + row.height / 2, checked);
+            });
+          } else {
+            const checked = Boolean(state.singleChecks?.[inst.id]?.[row.task.id]);
+            drawCanvasCheck(ctx, cardX + actualTaskColW + memberColW / 2, y + row.height / 2, checked);
+          }
+        }
+
+        // Row bottom line
+        ctx.strokeStyle = '#e6e2d8';
+        ctx.beginPath();
+        ctx.moveTo(cardX, y + row.height);
+        ctx.lineTo(cardX + cardW, y + row.height);
+        ctx.stroke();
+
+        y += row.height;
+      }
+
+      // Vertical divider after task col
+      ctx.strokeStyle = '#d3cdc0';
+      ctx.beginPath();
+      ctx.moveTo(cardX + actualTaskColW, cardY + headerH);
+      ctx.lineTo(cardX + actualTaskColW, y);
+      ctx.stroke();
+
+      // Footer
+      const nowStr = new Date().toLocaleString('zh-CN', { hour12: false, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+      ctx.fillStyle = '#8b949e';
+      ctx.font = `12px ${fontBase}`;
+      ctx.fillText(`更新时间：${nowStr}  ·  打卡群专用进度表`, cardX + 18, y + 27);
+
+      const link = document.createElement('a');
+      link.download = `${inst.name}_两周任务打卡表.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast(`已导出「${inst.name}_两周任务打卡表.png」`);
+    }
+
+    function drawCanvasCheck(ctx, cx, cy, checked) {
+      const size = 24;
+      const x = cx - size / 2;
+      const y = cy - size / 2;
+      if (checked) {
+        ctx.fillStyle = '#1f8a5b';
+        roundRect(ctx, x, y, size, size, 7);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx - 5.5, cy + 0.5);
+        ctx.lineTo(cx - 1.5, cy + 4.5);
+        ctx.lineTo(cx + 6, cy - 4.5);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#d5d0c5';
+        ctx.lineWidth = 1.8;
+        roundRect(ctx, x, y, size, size, 7);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.lineWidth = 1;
+    }
+
+    // ==============================
+    // 5. Helpers & Event Listeners
+    // ==============================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function openAddModal() {
+      const inst = getInstrument(state.activeInst);
+      document.getElementById('modalTitle').textContent = `添加「${inst.name}」成员`;
+      document.getElementById('memberInput').value = '';
+      document.getElementById('addMemberModal').classList.add('open');
+      setTimeout(() => document.getElementById('memberInput').focus(), 50);
+    }
+
+    function closeAddModal() {
+      document.getElementById('addMemberModal').classList.remove('open');
+    }
+
+    document.getElementById('btnAddMembers').addEventListener('click', openAddModal);
+    document.getElementById('btnCancelModal').addEventListener('click', closeAddModal);
+    document.getElementById('addMemberModal').addEventListener('click', (e) => {
+      if (e.target.id === 'addMemberModal') closeAddModal();
+    });
+
+    document.getElementById('btnConfirmAdd').addEventListener('click', () => {
+      const raw = document.getElementById('memberInput').value;
+      const names = raw
+        .split(/[\n,，、\s]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      if (names.length === 0) {
+        showToast('请输入至少一个成员姓名');
+        return;
+      }
+      const instId = state.activeInst;
+      if (!state.members[instId]) state.members[instId] = [];
+      const existing = new Set(state.members[instId].map(m => m.name));
+      let added = 0;
+      for (const name of names) {
+        if (!existing.has(name)) {
+          state.members[instId].push({
+            id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            name
+          });
+          existing.add(name);
+          added++;
+        }
+      }
+      saveState();
+      closeAddModal();
+      render();
+      showToast(added > 0 ? `已添加 ${added} 位成员` : '输入的成员已存在');
+    });
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById('periodInput').addEventListener('input', (e) => {
+      state.period = e.target.value;
+      saveState();
+    });
+
+    document.getElementById('btnResetGroup').addEventListener('click', () => {
+      const inst = getInstrument(state.activeInst);
+      if (!confirm(`确定清空「${inst.name}」当前视图下的所有勾选记录吗？（成员名单会保留）`)) return;
+      if (state.mode === 'matrix') {
+        state.checks[inst.id] = {};
+      } else {
+        state.singleChecks[inst.id] = {};
+      }
+      saveState();
+      render();
+      showToast(`已清空「${inst.name}」勾选记录`);
+    });
+
+    document.getElementById('btnCopyText').addEventListener('click', async () => {
+      const inst = getInstrument(state.activeInst);
+      const text = buildGroupText(inst);
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('已复制群打卡播报，可直接粘贴发群');
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('已复制群打卡播报，可直接粘贴发群');
+      }
+    });
+
+    document.getElementById('btnExportPng').addEventListener('click', () => {
+      exportPng(getInstrument(state.activeInst));
+    });
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `打击乐打卡备份_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已导出数据备份');
+    });
+
+    document.getElementById('btnImportJson').addEventListener('click', () => {
+      document.getElementById('importFileInput').click();
+    });
+
+    document.getElementById('importFileInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.members || !parsed.checks) throw new Error('invalid');
+          state = { ...createDefaultState(), ...parsed };
+          saveState();
+          render();
+          showToast('数据备份已恢复');
+        } catch (err) {
+          showToast('导入失败：文件格式不正确');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>

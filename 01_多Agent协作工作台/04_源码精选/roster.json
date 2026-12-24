@@ -1,0 +1,266 @@
+{
+  "bench_candidates": [
+    "opencode/x-preview-f-free",
+    "opencode/hy3-free",
+    "opencode/mimo-v2.5-free",
+    "opencode/nemotron-3-ultra-free",
+    "opencode/nemotron-3.5-lightning-free",
+    "hermes",
+    "zhipuai/glm-4.7-flash",
+    "deepseek/deepseek-v4-flash",
+    "dsh",
+    "workbuddy"
+  ],
+  "agents": [
+    {
+      "name": "opencode",
+      "kind": "cli",
+      "on_path": true,
+      "path": "~/.local/node/bin/opencode",
+      "headless": true,
+      "models": [
+        "opencode/big-pickle",
+        "opencode/hy3-free",
+        "opencode/ling-3.0-flash-fin-free",
+        "opencode/mimo-v2.5-free",
+        "opencode/muse-spark-1.2-contributor-free",
+        "opencode/nemotron-3-ultra-free",
+        "opencode/nemotron-3.5-lightning-free",
+        "deepseek/deepseek-v4-flash",
+        "deepseek/deepseek-v4-flash-vision-exp",
+        "deepseek/deepseek-v4-pro",
+        "openrouter/~anthropic/claude-fable-latest",
+        "openrouter/~anthropic/claude-haiku-latest",
+        "openrouter/~anthropic/claude-opus-latest",
+        "openrouter/~anthropic/claude-sonnet-latest",
+        "openrouter/~deepseek/deepseek-v4-flash-latest",
+        "openrouter/~google/gemini-flash-latest",
+        "openrouter/~google/gemini-pro-latest",
+        "openrouter/~moonshotai/kimi-latest",
+        "openrouter/~openai/gpt-latest",
+        "openrouter/~openai/gpt-mini-latest",
+        "openrouter/~x-ai/grok-latest",
+        "openrouter/~z-ai/glm-latest",
+        "openrouter/aion-labs/aion-2.0",
+        "openrouter/aion-labs/aion-3.0",
+        "openrouter/aion-labs/aion-3.0-mini",
+        "openrouter/aion-labs/aion-rp-llama-3.1-8b",
+        "openrouter/amazon/nova-2-lite-v1",
+        "openrouter/amazon/nova-lite-v1",
+        "openrouter/amazon/nova-micro-v1",
+        "openrouter/amazon/nova-premier-v1",
+        "openrouter/amazon/nova-pro-v1",
+        "openrouter/anthracite-org/magnum-v4-72b",
+        "openrouter/anthropic/claude-3-haiku",
+        "openrouter/anthropic/claude-fable-5",
+        "openrouter/anthropic/claude-haiku-4.5",
+        "openrouter/anthropic/claude-opus-4",
+        "openrouter/anthropic/claude-opus-4.1",
+        "openrouter/anthropic/claude-opus-4.5",
+        "openrouter/anthropic/claude-opus-4.6",
+        "openrouter/anthropic/claude-opus-4.7"
+      ],
+      "default_model": "",
+      "notes": ""
+    },
+    {
+      "name": "hermes",
+      "kind": "cli",
+      "on_path": true,
+      "path": "~/.local/bin/hermes",
+      "headless": true,
+      "models": [
+        "z-ai/glm-5.2"
+      ],
+      "default_model": "z-ai/glm-5.2",
+      "notes": "provider=Nous Portal"
+    },
+    {
+      "name": "claude",
+      "kind": "cli",
+      "on_path": false,
+      "path": "",
+      "headless": null,
+      "models": [],
+      "default_model": "",
+      "notes": ""
+    },
+    {
+      "name": "codex",
+      "kind": "cli",
+      "on_path": false,
+      "path": "",
+      "headless": null,
+      "models": [],
+      "default_model": "",
+      "notes": ""
+    },
+    {
+      "name": "gemini",
+      "kind": "cli",
+      "on_path": false,
+      "path": "",
+      "headless": null,
+      "models": [],
+      "default_model": "",
+      "notes": ""
+    },
+    {
+      "name": "aider",
+      "kind": "cli",
+      "on_path": false,
+      "path": "",
+      "headless": null,
+      "models": [],
+      "default_model": "",
+      "notes": ""
+    },
+    {
+      "name": "amp",
+      "kind": "cli",
+      "on_path": false,
+      "path": "",
+      "headless": null,
+      "models": [],
+      "default_model": "",
+      "notes": ""
+    },
+    {
+      "name": "cursor-agent",
+      "kind": "cli",
+      "on_path": false,
+      "path": "",
+      "headless": null,
+      "models": [],
+      "default_model": "",
+      "notes": ""
+    },
+    {
+      "name": "copilot",
+      "kind": "cli",
+      "on_path": false,
+      "path": "",
+      "headless": null,
+      "models": [],
+      "default_model": "",
+      "notes": ""
+    },
+    {
+      "name": "qwen",
+      "kind": "cli",
+      "on_path": false,
+      "path": "",
+      "headless": null,
+      "models": [],
+      "default_model": "",
+      "notes": ""
+    },
+    {
+      "name": "crush",
+      "kind": "cli",
+      "on_path": false,
+      "path": "",
+      "headless": null,
+      "models": [],
+      "default_model": "",
+      "notes": ""
+    },
+    {
+      "name": "kimi",
+      "kind": "cli",
+      "on_path": false,
+      "path": "",
+      "headless": null,
+      "models": [],
+      "default_model": "",
+      "notes": ""
+    },
+    {
+      "name": "dsh",
+      "kind": "cli",
+      "on_path": false,
+      "path": "",
+      "headless": true,
+      "models": [
+        "headless",
+        "web"
+      ],
+      "default_model": "headless",
+      "notes": "无头CLI: node bin.js --profile <profile> <prompt>；默认 dsh → headless"
+    },
+    {
+      "name": "workbuddy",
+      "kind": "cli",
+      "on_path": false,
+      "path": "",
+      "headless": null,
+      "models": [],
+      "default_model": "",
+      "notes": ""
+    },
+    {
+      "name": "WorkBuddy",
+      "kind": "desktop",
+      "on_path": false,
+      "path": "/Applications/WorkBuddy.app",
+      "headless": true,
+      "models": [
+        "auto",
+        "hy3",
+        "hy3-x",
+        "glm-5.3",
+        "glm-5.2",
+        "glm-5.1",
+        "glm-5v-turbo",
+        "minimax-m3",
+        "kimi-k3-1",
+        "kimi-k2.7",
+        "kimi-k2.6",
+        "deepseek-v4-flash",
+        "deepseek-v4-pro"
+      ],
+      "default_model": "hy3",
+      "notes": "无头CLI可用: workbuddy:<model> 路由"
+    },
+    {
+      "name": "Claude",
+      "kind": "desktop",
+      "on_path": false,
+      "path": "/Applications/Claude.app",
+      "headless": false,
+      "models": [],
+      "default_model": "",
+      "notes": "桌面应用，人工/MCP 通道"
+    },
+    {
+      "name": "OpenCode",
+      "kind": "desktop",
+      "on_path": false,
+      "path": "/Applications/OpenCode.app",
+      "headless": false,
+      "models": [],
+      "default_model": "",
+      "notes": "桌面应用，人工/MCP 通道"
+    },
+    {
+      "name": "Hermes",
+      "kind": "desktop",
+      "on_path": false,
+      "path": "/Applications/Hermes.app",
+      "headless": false,
+      "models": [],
+      "default_model": "",
+      "notes": "桌面应用，人工/MCP 通道"
+    },
+    {
+      "name": "DSH",
+      "kind": "desktop",
+      "on_path": false,
+      "path": "/Applications/DSH Desktop.app",
+      "headless": true,
+      "models": [],
+      "default_model": "",
+      "notes": "无头CLI可用: dsh:<profile> 路由"
+    }
+  ]
+}

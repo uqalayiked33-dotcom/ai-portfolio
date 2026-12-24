@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1a2e" />
+  <!-- iOS 添加到主屏幕（PWA）所需：伪装成全屏 App -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>乐训 · LeTrain</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon-192.png" />
+  <style>
+    :root { --bg:#1a1a2e; --fg:#e8e8f0; --accent:#e94560; --panel:#16213e; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "PingFang SC", sans-serif;
+           background:var(--bg); color:var(--fg); padding:16px; max-width:560px; margin:0 auto;
+           /* 预留底部固定录音按钮与安全区空间 */
+           padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+    h1 { font-size:1.4rem; margin:8px 0 16px; }
+    .panel { background:var(--panel); border-radius:12px; padding:16px; margin-bottom:14px; }
+    .row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    button { font-size:1rem; padding:10px 16px; border:0; border-radius:10px;
+             background:var(--accent); color:#fff; cursor:pointer; }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    button.ghost { background:transparent; border:1px solid var(--accent); color:var(--accent); }
+    input, select { font-size:1rem; padding:8px; border-radius:8px; border:1px solid #444;
+                    background:#0f3460; color:var(--fg); }
+    #beatDot { width:18px; height:18px; border-radius:50%; background:#444; transition:background .1s; }
+    #beatDot.on { background:var(--accent); }
+    #result { white-space:pre-wrap; min-height:40px; font-size:.95rem; }
+    #history { list-style:none; padding:0; margin:0; }
+    #history li { padding:8px 0; border-bottom:1px solid #2a2a4a; font-size:.9rem; }
+    .hint { font-size:.8rem; opacity:.7; }
+    #history li { cursor:pointer; }
+    .hist-main { font-size:.95rem; }
+    .hist-score { color:var(--accent); font-weight:600; margin-left:6px; }
+
+    /* 雷达图容器 */
+    #radar { width:100%; max-width:320px; margin:6px auto 0; }
+    #radar svg { display:block; }
+
+    /* 时间轴 */
+    #timeline { margin-top:10px; }
+    .tl-track { position:relative; height:42px; background:#0f3460; border-radius:8px; margin-top:6px; }
+    .tl-fill { position:absolute; left:0; top:0; bottom:0; width:100%;
+               background:linear-gradient(90deg, rgba(233,69,96,0.06), rgba(233,69,96,0.12)); }
+    .tl-marker { position:absolute; top:6px; width:12px; height:30px; border-radius:3px;
+                 transform:translateX(-50%); cursor:pointer; outline:none; }
+    .tl-marker:focus { box-shadow:0 0 0 2px #fff; }
+    .tl-legend-row { display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; font-size:.8rem; }
+    .tl-legend { display:inline-flex; align-items:center; gap:4px; opacity:.85; }
+    .tl-legend i { width:10px; height:10px; border-radius:2px; display:inline-block; }
+    .tl-hint { font-size:.78rem; opacity:.6; margin-top:4px; }
+
+    /* 底部固定录音按钮（移动端大触控区 + 安全区） */
+    #recBtn { position:fixed; left:50%; transform:translateX(-50%);
+              bottom:calc(16px + env(safe-area-inset-bottom));
+              font-size:1.1rem; padding:14px 28px; border-radius:28px;
+              box-shadow:0 4px 16px rgba(0,0,0,0.4); z-index:50; }
+    /* 大触控区：录音面板内的占位提示（避免与固定按钮重叠） */
+    .rec-spacer { height:8px; }
+    @media (max-width:480px) {
+      body { padding-left:12px; padding-right:12px; }
+      button { padding:12px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>乐训 · LeTrain</h1>
+
+  <section class="panel" id="metronome">
+    <div class="row">
+      <label>声源 / 灵敏度
+        <select id="instrument">
+          <option>加载中…</option>
+        </select>
+      </label>
+      <span class="hint">没带乐器？拍手或拍桌子即可，选对应档位</span>
+      <label>BPM <input id="bpm" type="number" value="80" min="20" max="300" style="width:80px" /></label>
+      <label>拍号
+        <select id="timeSig">
+          <option>4/4</option>
+          <option>3/4</option>
+          <option>6/8</option>
+        </select>
+      </label>
+      <div id="beatDot"></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="startBtn">开始节拍器</button>
+      <button id="stopBtn" class="ghost" disabled>停止</button>
+      <span class="hint" id="sigInfo"></span>
+    </div>
+  </section>
+
+  <section class="panel" id="record">
+    <div class="row">
+      <span class="hint" id="recState">未录音（点击底部按钮开始）</span>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="calibBtn" class="ghost">环境校准</button>
+      <span class="hint" id="calibState">未校准（点击可采集环境底噪）</span>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="hint" id="engineState">引擎初始化中…</span>
+    </div>
+    <div class="rec-spacer"></div>
+  </section>
+
+  <section class="panel" id="output">
+    <h3 style="margin:0 0 8px">结果</h3>
+    <div id="result">（等待评分…）</div>
+    <h3 style="margin:14px 0 4px">四维雷达</h3>
+    <div id="radar"></div>
+    <h3 style="margin:14px 0 4px">错误时间轴</h3>
+    <div id="timeline"></div>
+  </section>
+
+  <section class="panel" id="historyPanel">
+    <h3 style="margin:0 0 8px">历史</h3>
+    <ul id="history"><li class="hint">（暂无记录）</li></ul>
+  </section>
+
+  <!-- 底部固定录音按钮（移动端友好） -->
+  <button id="recBtn">录音</button>
+
+  <script type="module" src="./src/main.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () =>
+        navigator.serviceWorker.register("./sw.js").catch((e) => console.warn("SW 注册失败", e))
+      );
+    }
+  </script>
+</body>
+</html>

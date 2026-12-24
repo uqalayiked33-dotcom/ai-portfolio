@@ -1,0 +1,364 @@
+/* ============================================================
+ * 2048 — 原版经典 Beige 主题
+ * 配色取自 Gabriele Cirulli 2014 年原作
+ * ============================================================ */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #faf8ef;
+  color: #776e65;
+  font-family: "Clear Sans", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+  font-size: 18px;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* ---------- 标题与分数 ---------- */
+.heading:after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+h1.title {
+  font-size: 64px;
+  font-weight: bold;
+  margin: 0;
+  display: block;
+  float: left;
+  color: #776e65;
+}
+
+.scores-container {
+  float: right;
+  text-align: right;
+  position: relative;   /* 作为飘字的定位上下文，且自身高度固定不变 */
+}
+
+.score-container, .best-container {
+  position: relative;
+  display: inline-block;
+  background: #bbada0;
+  padding: 12px 18px;
+  font-size: 22px;
+  height: 24px;
+  line-height: 40px;
+  font-weight: bold;
+  border-radius: 3px;
+  color: #fff;
+  text-align: center;
+  min-width: 62px;
+  box-sizing: content-box;
+  overflow: visible;        /* 允许飘字溢出到框外显示 */
+}
+
+.score-container:after, .best-container:after {
+  position: absolute;
+  width: 100%;
+  top: 8px;
+  left: 0;
+  text-transform: uppercase;
+  font-size: 11px;
+  line-height: 11px;
+  text-align: center;
+  color: #eee4da;
+  letter-spacing: 0.5px;
+}
+
+.score-container:after { content: "分数"; }
+.best-container:after { content: "最高"; }
+
+/* 加分飘字：绝对定位锚定在分数框正上方，只动 transform/opacity 合成层属性。
+   不进入文档流、不写入分数文本，因此既不顶高棋盘（无重排抖动），
+   也不污染分数显示。JS 会按分数框实际位置写入 left；若 JS 取不到布局
+   （如某些 WebView 环境），则回落到 CSS 的默认居中位置 */
+.score-addition {
+  position: absolute;
+  left: 50%;
+  margin-left: -31px;                /* 约为半宽，配合 left:50% 居中于分数区 */
+  bottom: calc(100% - 4px);          /* 贴分数框上沿 */
+  color: #776e65;
+  font-size: 20px;
+  line-height: 20px;
+  font-weight: bold;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: score-float 700ms ease-out both;
+}
+
+/* ---------- 玩法说明与按钮 ---------- */
+.above-game:after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.game-intro {
+  float: left;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 10px 0;
+  max-width: 200px;
+  color: #776e65;
+}
+
+.game-intro strong { color: #8f7a66; }
+
+.control-row {
+  float: right;
+  margin-top: 10px;
+}
+
+.restart-button {
+  display: inline-block;
+  background: #8f7a66;
+  border-radius: 3px;
+  padding: 0 16px;
+  text-decoration: none;
+  color: #f9f6f2;
+  height: 36px;
+  line-height: 36px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 6px;
+  border: none;
+}
+
+.restart-button:active { background: #7c6a57; }
+
+.undo-button { background: #a5948a; }
+.undo-button:active { background: #948377; }
+.undo-button.disabled {
+  background: #d6cdc5;
+  color: #f9f6f2;
+  pointer-events: none;
+}
+
+/* ---------- 棋盘 ---------- */
+.game-container {
+  position: relative;
+  margin-top: 18px;
+  touch-action: none;
+}
+
+.grid-container {
+  position: relative;
+  z-index: 1;
+}
+
+.grid-row { margin-bottom: 0; }
+.grid-row:after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.grid-cell {
+  height: var(--cell-size);
+  width: var(--cell-size);
+  margin-right: var(--gap);
+  margin-bottom: var(--gap);
+  float: left;
+  border-radius: 3px;
+  background: rgba(238, 228, 218, 0.35);
+  box-sizing: border-box;
+}
+
+/* 每行最后一格去掉右边距 */
+.grid-cell:nth-child(4n) { margin-right: 0; }
+/* 最后一行去掉下边距 */
+.grid-cell:nth-child(n+13) { margin-bottom: 0; }
+
+.tile-container {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+}
+
+/* ---------- 方块 ---------- */
+.tile {
+  position: absolute;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  transition: transform 110ms ease-in-out;
+}
+
+.tile .tile-inner {
+  border-radius: 3px;
+  background: #eee4da;
+  text-align: center;
+  font-weight: bold;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  line-height: var(--cell-size);
+  box-sizing: border-box;
+  font-size: var(--tile-font);
+}
+
+.tile.tile-2    .tile-inner { background: #eee4da; }
+.tile.tile-4    .tile-inner { background: #ede0c8; }
+.tile.tile-8    .tile-inner { background: #f2b179; color: #f9f6f2; }
+.tile.tile-16   .tile-inner { background: #f59563; color: #f9f6f2; }
+.tile.tile-32   .tile-inner { background: #f67c5f; color: #f9f6f2; }
+.tile.tile-64   .tile-inner { background: #f65e3b; color: #f9f6f2; }
+.tile.tile-128  .tile-inner {
+  background: #edcf72; color: #f9f6f2;
+  box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.2381), inset 0 0 0 1px rgba(255, 255, 255, 0.14286);
+}
+.tile.tile-256  .tile-inner {
+  background: #edcc61; color: #f9f6f2;
+  box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.31746), inset 0 0 0 1px rgba(255, 255, 255, 0.19048);
+}
+.tile.tile-512  .tile-inner {
+  background: #edc850; color: #f9f6f2;
+  box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.39683), inset 0 0 0 1px rgba(255, 255, 255, 0.2381);
+}
+.tile.tile-1024 .tile-inner {
+  background: #edc53f; color: #f9f6f2;
+  box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.47619), inset 0 0 0 1px rgba(255, 255, 255, 0.28571);
+}
+.tile.tile-2048 .tile-inner {
+  background: #edc22e; color: #f9f6f2;
+  box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.55556), inset 0 0 0 1px rgba(255, 255, 255, 0.33333);
+}
+.tile.tile-super .tile-inner {
+  background: #3c3a32; color: #f9f6f2;
+  font-size: calc(var(--tile-font) * 0.7);
+}
+
+/* 方块出现动画 */
+.tile-new .tile-inner {
+  animation: appear 180ms ease 90ms;
+  animation-fill-mode: backwards;
+}
+
+/* 合并动画 */
+.tile-merged .tile-inner {
+  z-index: 20;
+  animation: pop 200ms ease 90ms;
+  animation-fill-mode: backwards;
+}
+
+/* ---------- 结束/胜利遮罩 ---------- */
+.game-message {
+  display: none;
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: rgba(238, 228, 218, 0.73);
+  z-index: 100;
+  text-align: center;
+  border-radius: 6px;
+  animation: fade-in 800ms ease 400ms;
+  animation-fill-mode: both;
+}
+
+.game-message p {
+  font-size: 48px;
+  font-weight: bold;
+  height: 48px;
+  line-height: 48px;
+  margin-top: 36%;
+  color: #776e65;
+}
+
+.game-message .lower {
+  display: block;
+  margin-top: 28px;
+}
+
+.game-message a {
+  display: inline-block;
+  background: #8f7a66;
+  border-radius: 3px;
+  padding: 0 20px;
+  text-decoration: none;
+  color: #f9f6f2;
+  height: 40px;
+  line-height: 40px;
+  margin-left: 9px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.game-message a.keep-playing-button { display: none; }
+
+.game-message.game-won {
+  background: rgba(237, 194, 46, 0.5);
+  color: #f9f6f2;
+}
+
+.game-message.game-won p { color: #f9f6f2; }
+
+.game-message.game-won a.keep-playing-button { display: inline-block; }
+
+.game-message.game-won, .game-message.game-over { display: block; }
+
+/* ---------- 底部说明 ---------- */
+.game-explanation {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #8f7a66;
+  margin-top: 16px;
+}
+
+/* ---------- 动画 ---------- */
+@keyframes appear {
+  0%   { opacity: 0; transform: scale(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pop {
+  0%   { transform: scale(0); }
+  50%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fade-in {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* 加分飘字动画：原位起漂、缓慢上浮、渐隐。
+   只动 transform 与 opacity（合成层属性），不触发重排，画面不会抖 */
+@keyframes score-float {
+  0%   { transform: translate(-50%, 0);      opacity: 1; }
+  100% { transform: translate(-50%, -34px);  opacity: 0; }
+}
+
+/* ---------- 小屏适配 ---------- */
+@media screen and (max-width: 420px) {
+  h1.title { font-size: 48px; }
+  .container { padding: 12px; }
+  .game-intro { font-size: 14px; max-width: 150px; }
+  .score-container, .best-container {
+    font-size: 18px;
+    padding: 10px 14px;
+    height: 22px;
+    line-height: 34px;
+    min-width: 54px;
+  }
+  .game-message p { font-size: 38px; }
+}

@@ -1,0 +1,164 @@
+2026-08-27 | cf45826 | fix(client): require zod and use a real z.object().passthrough() schema for recognize result
+
+ client.js | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+2026-08-27 | 6ec6326 | fix(client): recognize result codec passthrough — strict mode was stripping text field to empty
+
+ client.js | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+2026-08-27 | b32c1ae | debug(client): show last recognized text in button title + console.log full recognize result
+
+ client.js | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+2026-08-27 | 3721622 | fix(typert): passthrough recognizeInput extra fields (mimeType/format) + client min-duration guard
+
+ client.js      | 9 +++++++++
+ typert.host.js | 5 ++++-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+2026-08-27 | af3664c | debug(host): write last-input.meta.json with resolved mimeType + ASR result/error/duration for one-shot root-cause of empty-text returns
+
+ voice.js | 44 +++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 37 insertions(+), 7 deletions(-)
+2026-08-27 | b9c877b | debug(host): save incoming audio to /tmp/dsh-voice-runtime-debug/last-input.<ext> for diagnosing empty ASR results
+
+ voice.js | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+2026-08-27 | 269e46a | fix(host): surface recognize error in response so client can show the real failure
+
+ voice.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+2026-08-27 | f1c5579 | feat(client): switch to browser getUserMedia + MediaRecorder; provider accepts webm/ogg
+
+ client.js                                | 249 +++++++++++++++++++++----------
+ providers/asr/faster-whisper/provider.js |   6 +-
+ voice.js                                 |  12 +-
+ 3 files changed, 179 insertions(+), 88 deletions(-)
+2026-08-27 | d47edc2 | fix(host-mic): isRecording must check proc.exitCode, not just object reference, so 60s auto-exit doesn't permanently lock the recorder
+
+ providers/microphone/native.js | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+2026-08-27 | 603cd78 | fix: fail loudly when macOS mic permission is denied instead of recording silence
+
+ providers/microphone/mic_record.swift | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+2026-08-27 | adf817f | debug: file-based diagnostics in native mic recorder + show full RPC response on start failure
+
+ client.js                      |  5 +++--
+ providers/microphone/native.js | 31 ++++++++++++++++++++++++++++---
+ 2 files changed, 31 insertions(+), 5 deletions(-)
+2026-08-27 | 4a479aa | fix(host-mic): make swift stop reliable and compile clean - Replace C signal() (can't take capturing closures) with DispatchSourceSignal. - Keep main runloop alive (was deadlocked on stopSem.wait) so finish() runs on stop. - native.js: SIGKILL a stale swift process on stop timeout to free the mic.
+
+ providers/microphone/mic_record.swift | 18 ++++++++++++++----
+ providers/microphone/native.js        | 10 ++++++++--
+ 2 files changed, 22 insertions(+), 6 deletions(-)
+2026-08-27 | 2566575 | fix: surface explicit error when ASR returns empty text (help diagnose mic-silence/permission)
+
+ voice.js | 5 +++++
+ 1 file changed, 5 insertions(+)
+2026-08-27 | c533b74 | ci: auto-publish to npm on v* tag via GitHub Actions
+
+ .github/workflows/publish.yml | 34 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+2026-08-27 | 7b63379 | fix: stop in-flight host-side mic recording on plugin dispose
+
+ voice.js | 5 +++++
+ 1 file changed, 5 insertions(+)
+2026-08-27 | 6f5e6f0 | docs: add awesome-dsh-plugin market registry entry; ignore npm tarballs
+
+ .gitignore                          |  2 ++
+ market/awesome-dsh-plugin-entry.yml | 18 ++++++++++++++++++
+ 2 files changed, 20 insertions(+)
+2026-08-27 | f566443 | feat: host-side mic capture works around DSH Desktop media-permission denial
+
+ README.md                             | 136 ++++++++-----
+ client.js                             | 360 ++++++++++++++--------------------
+ package.json                          |  38 +++-
+ providers/microphone/mic_record.swift | 187 ++++++++++++++++++
+ providers/microphone/native.js        | 134 +++++++++++++
+ typert.host.js                        |  73 +++++++
+ voice.js                              |  56 +++++-
+ 7 files changed, 714 insertions(+), 270 deletions(-)
+2026-08-24 | 442d92b | feat: mic permission error handling with host/user/browser classification
+
+ README.md                      |  19 ++++++
+ client.js                      |  95 +++++++++++++++++++++++++----
+ tests/verify-mic-permission.js | 135 +++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 236 insertions(+), 13 deletions(-)
+2026-08-24 | f26f32f | feat: native voice UI with browser recording + FasterWhisper RPC
+
+ README.md                 |  47 ++++---
+ client.js                 | 314 ++++++++++++++++++++++++++++++++++++++++++++++
+ commands/voice-command.js |  72 ++++++-----
+ cordis.patch.yml          |   6 +
+ cordis.yml                |   2 -
+ package-lock.json         |  29 +++++
+ package.json              |  19 ++-
+ typert.host.js            |  71 +++++++++++
+ voice.js                  |  68 ++++++++++
+ 9 files changed, 574 insertions(+), 54 deletions(-)
+2026-08-24 | 1b2cbad | Fix cordis host context compatibility: guard client-side service access
+
+ commands/voice-command.js |  6 +++++-
+ ui/voice-button.js        |  6 +++++-
+ voice.js                  | 10 +++++++++-
+ 3 files changed, 19 insertions(+), 3 deletions(-)
+2026-08-24 | b6b4ad5 | Initial release: DSH Voice Runtime v0.1.0
+
+ .gitignore                                 |   4 +
+ LICENSE                                    |  21 ++
+ README.md                                  |  74 +++++
+ commands/voice-command.js                  |  88 ++++++
+ cordis.yml                                 |   2 +
+ lib/dsh-llm.js                             |  19 ++
+ orchestrator/orchestrator.d.ts             |  54 ++++
+ orchestrator/orchestrator.js               | 396 +++++++++++++++++++++++++++
+ package.json                               |  30 +++
+ providers/asr/faster-whisper/config.js     |  33 +++
+ providers/asr/faster-whisper/provider.d.ts |  30 +++
+ providers/asr/faster-whisper/provider.js   | 150 +++++++++++
+ providers/asr/faster-whisper/transcribe.py |  71 +++++
+ providers/asr/mock.d.ts                    |  17 ++
+ providers/asr/mock.js                      |  38 +++
+ providers/asr/provider.ts                  |  93 +++++++
+ providers/asr/streaming/mock.d.ts          |  21 ++
+ providers/asr/streaming/mock.js            | 105 ++++++++
+ providers/microphone/browser.d.ts          |  18 ++
+ providers/microphone/browser.js            |  68 +++++
+ providers/microphone/mock.d.ts             |  22 ++
+ providers/microphone/mock.js               |  46 ++++
+ providers/microphone/provider.ts           |  43 +++
+ providers/speaker/browser.d.ts             |  16 ++
+ providers/speaker/browser.js               |  74 +++++
+ providers/speaker/mock.d.ts                |  17 ++
+ providers/speaker/mock.js                  |  36 +++
+ providers/speaker/provider.ts              |  40 +++
+ providers/tts/edge.d.ts                    |  19 ++
+ providers/tts/edge.js                      | 160 +++++++++++
+ providers/tts/local.js                     |  86 ++++++
+ providers/tts/manager.js                   | 208 ++++++++++++++
+ providers/tts/mock.d.ts                    |  13 +
+ providers/tts/mock.js                      |  36 +++
+ providers/tts/provider.ts                  |  67 +++++
+ providers/tts/streaming/mock.d.ts          |  15 ++
+ providers/tts/streaming/mock.js            |  91 +++++++
+ providers/vad/mock.d.ts                    |   9 +
+ providers/vad/mock.js                      |  50 ++++
+ providers/vad/provider.ts                  |  56 ++++
+ session/voice-session.js                   | 169 ++++++++++++
+ tests/test-real-devices.js                 |  96 +++++++
+ tests/test-trigger.js                      | 113 ++++++++
+ tests/test-tts-manager.js                  | 135 ++++++++++
+ tests/test-tts-report.js                   | 108 ++++++++
+ tests/verify-bargein.js                    | 177 ++++++++++++
+ tests/verify-edge.js                       |  94 +++++++
+ tests/verify-faster-whisper.js             | 146 ++++++++++
+ tests/verify-orchestrator.js               | 146 ++++++++++
+ tests/verify-stream-asr.js                 | 147 ++++++++++
+ tests/verify-stream-orchestrator.js        | 148 ++++++++++
+ tests/verify-stream-tts.js                 | 110 ++++++++
+ tests/verify-trigger.js                    | 115 ++++++++
+ tests/verify-vad.js                        | 129 +++++++++
+ ui/voice-button.js                         | 170 ++++++++++++
+ verify.js                                  | 337 +++++++++++++++++++++++
+ voice.js                                   | 419 +++++++++++++++++++++++++++++
+ 57 files changed, 5195 insertions(+)

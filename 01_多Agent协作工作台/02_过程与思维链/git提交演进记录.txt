@@ -1,0 +1,201 @@
+2026-08-28 | f90befc | 真机验证修复批
+
+ positions.json |  4 ++--
+ router.py      | 10 ++++++++--
+ workbench.py   | 31 ++++++++++++++-----------------
+ 3 files changed, 24 insertions(+), 21 deletions(-)
+2026-08-28 | 481fd26 | 收尾批: dashboard 事件化 + py39 兼容 + 架构文档
+
+ ARCHITECTURE_CURRENT.md | 145 ++++++++++++++++++++++++++++++++++++++++++++++++
+ workbench.py            |  45 +++++++++++++++
+ 2 files changed, 190 insertions(+)
+2026-08-28 | 21b0232 | Phase 6: Event Bus 统一收口
+
+ bus.py       | 188 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ workbench.py | 101 +++++++++++++++++++++++++++++++-
+ 2 files changed, 288 insertions(+), 1 deletion(-)
+2026-08-28 | f55d10f | Phase 5: Orchestrator（内部名）/ HR Agent（对用户显示）
+
+ orchestrator.py | 181 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ taskcard.py     |   8 ++-
+ workbench.py    |  48 +++++++++++++++
+ 3 files changed, 236 insertions(+), 1 deletion(-)
+2026-08-28 | eef9886 | Phase 4: Task Card + Trust Mode 权限
+
+ config.json  |   3 +
+ taskcard.py  | 244 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ workbench.py | 178 ++++++++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 423 insertions(+), 2 deletions(-)
+2026-08-28 | 196dde5 | Phase 3: Dynamic Router（确定性评分路由）
+
+ models.py    |  17 ++++-
+ router.py    | 244 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ workbench.py |  72 +++++++++++++++++-
+ 3 files changed, 330 insertions(+), 3 deletions(-)
+2026-08-28 | e1de1c9 | Phase 2: Model Registry + Health Monitor
+
+ models.py    | 505 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ workbench.py |  96 ++++++++++++
+ 2 files changed, 601 insertions(+)
+2026-08-27 | 4c87260 | Phase 1 清理: 删 routing.json + 3 个早期 benchmark 文件
+
+ bench_hard.py  | 143 ---------------------------------------------------------
+ eval_expr.py   |  51 --------------------
+ grade_bench.py |  90 ------------------------------------
+ routing.json   |  11 -----
+ 4 files changed, 295 deletions(-)
+2026-08-27 | 0b648ab | Phase 1: 统一 Agent Event Schema
+
+ .gitignore   |   3 +-
+ event.py     | 209 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ workbench.py | 149 ++++++++++++++++++++++++++++++++++++++++--
+ 3 files changed, 354 insertions(+), 7 deletions(-)
+2026-08-27 | 0f686aa | 修复合订: log_exchange 镜像条件 workdir==ROOT 时不镜像
+
+ context/DECISIONS.md | 3 +++
+ workbench.py         | 6 ++++--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+2026-08-27 | e37502a | 同步通道上提到协作平台工作区
+
+ AGENTS.md            | 27 ++++++++++++++++++++++++---
+ context/DECISIONS.md | 18 ++++++++++++++++++
+ context/STATUS.md    |  1 +
+ workbench.py         | 48 +++++++++++++++++++++++++++++++++++++++++++-----
+ 4 files changed, 86 insertions(+), 8 deletions(-)
+2026-08-27 | 1791397 | 跨 agent 同步(A+B): run_stage 自动写 comms/EXCHANGE.md + 新增 dsh-log 直读 DSH 会话(node 解 zstd 多帧); AGENTS/STATUS 加同步约定; gitignore comms/
+
+ .gitignore        |   1 +
+ AGENTS.md         |   1 +
+ context/STATUS.md |   1 +
+ workbench.py      | 112 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 115 insertions(+)
+2026-08-27 | 4f88145 | 两项目独立平级归置(防污染): AGENTS/STATUS 改平级联动口径; tasks workdir 绝对独立路径; 移除 gitignore projects/
+
+ .gitignore            |  1 -
+ AGENTS.md             |  9 ++++-----
+ context/DECISIONS.md  |  1 +
+ context/STATUS.md     | 18 +++++++++---------
+ tasks/lexun-m1.json   | 12 ++++++------
+ tasks/lexun-plan.json |  2 +-
+ 6 files changed, 21 insertions(+), 22 deletions(-)
+2026-08-27 | 3f3e3d7 | 结构归一: 乐训迁入 projects/乐训(二级); 建 context/STATUS.md 跨项目黑板; AGENTS.md 两项目模型; 修 lexun 任务旧路径; gitignore projects/
+
+ .gitignore                |  1 +
+ AGENTS.md                 |  9 ++++++++-
+ context/STATUS.md         | 26 ++++++++++++++++++++++++++
+ demo-output/AGENTS.md     |  8 --------
+ demo-output/dsh_cross.txt |  3 ---
+ demo-output/hello.py      |  1 -
+ demo-output/wb_cross.txt  |  3 ---
+ demo-output/wordfreq.py   | 36 ------------------------------------
+ tasks/lexun-m1.json       | 12 ++++++------
+ tasks/lexun-plan.json     |  2 +-
+ 10 files changed, 42 insertions(+), 59 deletions(-)
+2026-08-27 | 32c0cd2 | 再调整：乐训独立归置，任务workdir回绝对路径+WORKBENCH_ALLOW_ROOTS联动；移除projects/规则
+
+ .gitignore            | 2 --
+ context/DECISIONS.md  | 1 +
+ tasks/lexun-m1.json   | 2 +-
+ tasks/lexun-plan.json | 2 +-
+ 4 files changed, 3 insertions(+), 4 deletions(-)
+2026-08-27 | 9486195 | 迁移+接线：DSH接入(roster/workbench.py --expose-internals)；项目两级化后乐训迁入 projects/乐训，lexun任务workdir改相对路径(无需WORKBENCH_ALLOW_ROOTS)，projects/入gitignore
+
+ .gitignore            |  3 +++
+ context/DECISIONS.md  |  1 +
+ roster.json           | 13 ++++++++-----
+ tasks/lexun-m1.json   |  2 +-
+ tasks/lexun-plan.json |  4 ++--
+ workbench.py          |  3 ++-
+ 6 files changed, 17 insertions(+), 9 deletions(-)
+2026-08-27 | 8da9da6 | 乐训路径归一: 设计要求.md迁入节奏感/docs, AGENTS.md锁定唯一根路径, 三端契约对齐
+
+ context/DECISIONS.md | 1 +
+ 1 file changed, 1 insertion(+)
+2026-08-27 | 075f5f6 | 乐训项目: M1节奏训练MVP落地(静态PWA,node单测确定性全绿); workbuddy默认模型改hy3; run循环修coder失败中止+外部目录白名单; HR审查员换岗workbuddy
+
+ README.md             |  4 ++--
+ context/DECISIONS.md  |  2 ++
+ positions.json        |  2 +-
+ roster.json           | 22 ++++++++++++++++++----
+ tasks/lexun-m1.json   | 31 +++++++++++++++++++++++++++++++
+ tasks/lexun-plan.json | 16 ++++++++++++++++
+ workbench.py          | 33 ++++++++++++++++++++-------------
+ 7 files changed, 90 insertions(+), 20 deletions(-)
+2026-08-26 | 53110cb | 接入WorkBuddy: 内置CodeBuddy CLI无头模式, workbuddy路由(默认ox-alpha/自选模型), 四工具交叉验证PASS
+
+ README.md                |  8 +++++---
+ context/DECISIONS.md     |  1 +
+ demo-output/wb_cross.txt |  3 +++
+ roster.json              |  7 ++++---
+ tasks/wb-micro.json      | 16 ++++++++++++++++
+ workbench.py             | 21 ++++++++++++++++++++-
+ 6 files changed, 49 insertions(+), 7 deletions(-)
+2026-08-26 | 05f4ca1 | README: 清理DSH旧条目
+
+ README.md | 1 -
+ 1 file changed, 1 deletion(-)
+2026-08-26 | ad0f6ef | 接入DSH: 发现内置dsh CLI无头模式, worker路由新增dsh:<profile>, stage级backend覆盖, 三工具交叉验证PASS
+
+ README.md                 |  1 +
+ context/DECISIONS.md      |  1 +
+ demo-output/dsh_cross.txt |  3 +++
+ roster.json               |  7 ++++---
+ tasks/dsh-micro.json      | 16 ++++++++++++++++
+ workbench.py              | 27 +++++++++++++++++++++++----
+ 6 files changed, 48 insertions(+), 7 deletions(-)
+2026-08-26 | 6135f12 | 组织架构升级: 花名册扫描+DIY岗位系统+HR顾问+节点图看板
+
+ README.md                        |  51 ++++-
+ context/DECISIONS.md             |   3 +
+ hello.py => demo-output/hello.py |   0
+ positions.json                   |  36 ++++
+ roles/hr.md                      |  33 +++
+ roster.json                      | 230 +++++++++++++++++++++
+ workbench.py                     | 420 ++++++++++++++++++++++++++++++++++++---
+ 7 files changed, 735 insertions(+), 38 deletions(-)
+2026-08-26 | 5a02cd2 | 项目1收尾: 决策记录归档
+
+ context/DECISIONS.md | 2 ++
+ 1 file changed, 2 insertions(+)
+2026-08-26 | ebb51cb | 优化项目P0完成: exec隔离/路径穿越防护/JSON校验/原子写/verdict行锚定; 新增coder空转守卫与审核员防嵌套调用规则
+
+ README.md                     |  8 +++++
+ bench_hard.py                 | 83 +++++++++++++++++++++++++++++++++----------
+ context/DECISIONS.md          |  2 ++
+ demo-output/AGENTS.md         |  8 +++++
+ demo-output/wordfreq.py       | 35 +++++++++---------
+ grade_bench.py                | 75 +++++++++++++++++++++++++++++++-------
+ hello.py                      |  1 +
+ roles/reviewer.md             |  5 +++
+ tasks/bad_missing_stages.json |  5 +++
+ tasks/inject.json             | 16 +++++++++
+ tasks/traverse.json           | 11 ++++++
+ workbench.py                  | 53 +++++++++++++++++++++++----
+ 12 files changed, 245 insertions(+), 57 deletions(-)
+2026-08-26 | fab576f | 优化项目：planner产出20项计划，创建P0加固任务
+
+ context/PLAN.md     | 91 +++++++++++++++++++++++++++++++++++++++++++++++++++--
+ tasks/optimize.json | 16 ++++++++++
+ 2 files changed, 105 insertions(+), 2 deletions(-)
+2026-08-26 | a7b2837 | AGENTS.md: 增加任务指令显式授权例外
+
+ AGENTS.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+2026-08-26 | 3ce74e4 | 工作台基线：优化审核项目起点
+
+ .gitignore              |   3 +
+ AGENTS.md               |   8 ++
+ README.md               |  69 +++++++++++++++
+ bench_hard.py           |  98 +++++++++++++++++++++
+ context/DECISIONS.md    |  13 +++
+ context/PLAN.md         |  18 ++++
+ demo-output/wordfreq.py |  39 +++++++++
+ eval_expr.py            |  51 +++++++++++
+ grade_bench.py          |  41 +++++++++
+ roles/coder.md          |  19 ++++
+ roles/planner.md        |  20 +++++
+ roles/reviewer.md       |  26 ++++++
+ routing.json            |  11 +++
+ tasks/demo.json         |  20 +++++
+ workbench.py            | 224 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 15 files changed, 660 insertions(+)
