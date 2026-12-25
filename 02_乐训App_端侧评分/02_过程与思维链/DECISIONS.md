@@ -5,3 +5,4 @@
 - [2026-08-27] [迁移] 乐训迁入协作平台二级：新绝对路径 `~/Desktop/协作平台/workbench/projects/乐训`（原 `~/Desktop/节奏感`）；任务 workdir 用相对 `projects/乐训`，无需 WORKBENCH_ALLOW_ROOTS。
 - [2026-08-27] [迁移·再调整] 乐训独立归置回 `~/Desktop/乐训`，与协作平台平级；经 `WORKBENCH_ALLOW_ROOTS` 与工作台联动，不嵌入其仓库。
 - [2026-08-27] [归置] 两项目独立平级、物理分离（协作平台=~/Desktop/协作平台/workbench，乐训=~/Desktop/乐训），各自独立 .git 防污染；逻辑联动仅经 context/STATUS.md 共享黑板，经 WORKBENCH_ALLOW_ROOTS 跨目录操作。
+- [2026-12-25] [ADR-DSP-001] 正式收口为“零外部 CDN 依赖的纯端侧确定性 DSP 引擎（含 ODF 节奏 + 自相关基频）”：音频分析与打分全程在端侧纯 JS 确定性执行（AI 不参与实时打分），新增 YIN 简化法（差分函数 + 累积均值归一化差分 + 抛物线插值）`detectPitch(pcm, sampleRate)` 以输出 `{ freqHz, midi, noteName, centsOff, confidence }`，静音或低置信度返回 `null`；评分聚合在 `pitched` 模式下支持可选的 `pitch` 音准分计算，无有效单音时优雅降级按三已评维度权重归一化，保持向后兼容。

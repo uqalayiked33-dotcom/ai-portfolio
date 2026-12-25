@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const tests = ["theory.test.js", "scoring.test.js", "features.test.js", "robustness.test.js", "instrument.test.js", "aubio.test.js", "onset-real.test.js", "offline.test.js"];
+const tests = ["theory.test.js", "scoring.test.js", "features.test.js", "robustness.test.js", "instrument.test.js", "aubio.test.js", "onset-real.test.js", "offline.test.js", "pitch.test.js"];
 
 let failed = 0;
 for (const t of tests) {

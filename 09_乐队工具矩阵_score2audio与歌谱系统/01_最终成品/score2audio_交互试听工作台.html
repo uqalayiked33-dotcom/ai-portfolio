@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>score2audio · 简谱转 MIDI 交互试听工作台</title>
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --surface-sub: #faf9f5;
+    --ink: #171717;
+    --muted: #5c5b57;
+    --line: #e4e1d8;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --ok: #0f766e;
+    --ok-soft: #f0fdfa;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --t0: #0f766e;
+    --t1: #1d4ed8;
+    --t2: #b45309;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.5; }
+  body { min-height: 100vh; }
+
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 20px 20px 44px; }
+
+  /* Header */
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px;
+    border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 18px;
+  }
+  .kicker { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-family: var(--mono); margin-bottom: 4px; }
+  h1 { font-size: clamp(20px, 2.5vw, 28px); margin: 0; font-weight: 700; letter-spacing: -0.02em; }
+  .lead { font-size: 13px; color: var(--muted); margin: 4px 0 0; max-width: 720px; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill-link {
+    font-size: 12px; color: var(--ink); text-decoration: none;
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 999px; transition: border-color .15s;
+  }
+  .pill-link:hover { border-color: var(--ink); }
+
+  /* Sample switcher strip */
+  .switcher { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+  .switcher-label { font-size: 12px; color: var(--muted); margin-right: 4px; }
+  .sample-btn {
+    appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px; transition: all .15s ease;
+    font-family: var(--sans);
+  }
+  .sample-btn:hover { border-color: var(--ink); }
+  .sample-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .sample-btn .tag-mini {
+    font-size: 10px; font-family: var(--mono); opacity: .75;
+    padding: 1px 5px; border-radius: 4px; background: rgba(128,128,128,.12);
+  }
+  .sample-btn.active .tag-mini { background: rgba(255,255,255,.18); opacity: .95; }
+
+  /* 3-column workbench */
+  .workbench {
+    display: grid;
+    grid-template-columns: minmax(300px, 1.05fr) minmax(380px, 1.45fr) minmax(290px, 0.95fr);
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 1180px) {
+    .workbench { grid-template-columns: 1fr 1fr; }
+    .panel-right { grid-column: 1 / -1; }
+  }
+  @media (max-width: 820px) {
+    .workbench { grid-template-columns: 1fr; }
+    .wrap { padding: 14px 12px 32px; }
+  }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--line);
+  }
+  .panel-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .panel-step {
+    font-family: var(--mono); font-size: 10px; font-weight: 700;
+    background: var(--surface-sub); border: 1px solid var(--line);
+    color: var(--muted); border-radius: 4px; padding: 1px 5px;
+  }
+  .panel-sub { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+
+  /* Left: Jianpu source */
+  .piece-info h2 { font-size: 16px; margin: 0 0 3px; letter-spacing: -0.01em; }
+  .piece-info p { font-size: 12px; color: var(--muted); margin: 0; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 11px; font-family: var(--mono); padding: 2px 8px;
+    border-radius: 6px; background: var(--surface-sub); border: 1px solid var(--line); color: var(--ink);
+  }
+  .chip.ok { background: var(--ok-soft); border-color: #99f6e4; color: var(--ok); }
+  .code-box {
+    background: #1c1d1a; color: #eceae2; border-radius: 10px; padding: 12px 13px;
+    font-family: var(--mono); font-size: 11.5px; line-height: 1.65;
+    overflow-x: auto; white-space: pre; max-height: 360px; overflow-y: auto;
+    border: 1px solid #2b2c27;
+  }
+  .tok-cmt { color: #8b897e; }
+  .tok-hdr { color: #93c5fd; font-weight: 600; }
+  .tok-trk { color: #5eead4; font-weight: 600; }
+  .tok-dyn { color: #fcd34d; font-weight: 600; }
+  .tok-bar { color: #6b7280; }
+  .tok-tr  { color: #f9a8d4; font-weight: 600; }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: all .15s ease; font-family: var(--sans);
+  }
+  .btn:hover { border-color: var(--ink); background: var(--surface-sub); }
+  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn.primary:hover { background: #2d2d2a; }
+  .btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.accent:hover { background: #1e40af; }
+  .btn.sm { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+  .btn.active-toggle { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+  /* Compile params table */
+  .kv-mini { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .kv-cell {
+    background: var(--surface-sub); border: 1px solid var(--line); border-radius: 8px;
+    padding: 7px 9px; font-size: 11px;
+  }
+  .kv-cell span { display: block; color: var(--muted); font-size: 10px; }
+  .kv-cell b { font-family: var(--mono); font-size: 12px; }
+
+  /* Middle: Player + Piano Roll */
+  .transport {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--surface-sub); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  }
+  .transport-left { display: flex; align-items: center; gap: 8px; }
+  .time-readout { font-family: var(--mono); font-size: 12px; color: var(--ink); }
+  .time-readout span { color: var(--muted); }
+  .bpm-ctrl { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .bpm-ctrl input[type=range] { width: 100px; accent-color: var(--accent); cursor: pointer; }
+  .bpm-badge { font-family: var(--mono); font-size: 12px; font-weight: 700; min-width: 72px; text-align: right; }
+
+  .roll-wrap {
+    position: relative; background: #fbfaf7; border: 1px solid var(--line);
+    border-radius: 10px; overflow: hidden;
+  }
+  #pianoRoll { display: block; width: 100%; height: 248px; cursor: pointer; }
+  .roll-hint {
+    position: absolute; right: 8px; bottom: 6px; font-size: 10px; color: var(--muted);
+    background: rgba(255,255,255,.85); padding: 1px 6px; border-radius: 4px; pointer-events: none;
+    font-family: var(--mono);
+  }
+
+  .mixer { display: flex; flex-direction: column; gap: 7px; }
+  .track-row {
+    display: grid; grid-template-columns: 12px 1fr auto auto; gap: 10px; align-items: center;
+    padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+    transition: opacity .15s, border-color .15s;
+  }
+  .track-row.muted { opacity: .45; }
+  .track-row.playing-hit { border-color: var(--ink); }
+  .track-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .track-meta b { font-size: 13px; display: inline; margin-right: 6px; }
+  .track-meta small { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+  .ms-group { display: flex; gap: 4px; }
+  .ms-btn {
+    width: 26px; height: 24px; border-radius: 6px; border: 1px solid var(--line);
+    background: var(--surface-sub); color: var(--muted); font-family: var(--mono);
+    font-size: 11px; font-weight: 700; cursor: pointer; padding: 0;
+  }
+  .ms-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .ms-btn.m-on { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+  .ms-btn.s-on { background: #fef3c7; border-color: #d97706; color: #92400e; }
+
+  .zero-banner {
+    font-size: 11px; color: var(--ok); background: var(--ok-soft);
+    border: 1px solid #99f6e4; border-radius: 8px; padding: 7px 10px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+
+  /* Right: Metrics & Density Check */
+  .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .metric-card {
+    background: var(--surface-sub); border: 1px solid var(--line); border-radius: 8px;
+    padding: 9px 10px;
+  }
+  .metric-card .lbl { font-size: 10.5px; color: var(--muted); }
+  .metric-card .val { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; }
+  .metric-card .val.sm { font-size: 13px; }
+
+  .density-box {
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 10px 8px;
+    background: var(--surface-sub);
+  }
+  .density-title { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+  .bar-chart { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; height: 76px; align-items: end; }
+  .bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 3px; }
+  .bar-stack { width: 100%; display: flex; flex-direction: column-reverse; border-radius: 4px 4px 2px 2px; overflow: hidden; min-height: 3px; }
+  .bar-seg { width: 100%; transition: opacity .15s; }
+  .bar-num { font-family: var(--mono); font-size: 9.5px; color: var(--muted); line-height: 1; }
+  .bar-lbl { font-family: var(--mono); font-size: 9.5px; color: var(--muted); }
+  .bar-col.cur .bar-lbl { color: var(--accent); font-weight: 700; }
+  .bar-col.cur .bar-stack { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .stat-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .stat-table th, .stat-table td { text-align: left; padding: 6px 5px; border-bottom: 1px solid var(--line); }
+  .stat-table th { color: var(--muted); font-weight: 600; font-size: 10.5px; }
+  .stat-table td.mono { font-family: var(--mono); }
+  .stat-table tr:last-child td { border-bottom: none; }
+
+  .dl-box {
+    background: #f3f5f9; border: 1px solid #d7e1f4; border-radius: 10px; padding: 11px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .dl-box p { margin: 0; font-size: 11px; color: var(--muted); }
+
+  footer {
+    margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line);
+    font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 999px;
+    font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 99;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div>
+      <div class="kicker">Project 09 · score2audio · Pure Web Audio MIDI Workbench</div>
+      <h1>简谱 → 多轨 MIDI 交互试听工作台</h1>
+      <p class="lead">左侧为经 <code>jianpu.py</code> 零警告编译的真实文本简谱；中间直接解析内嵌 MIDI 音符序列，通过浏览器原生 <strong>Web Audio API</strong> 实时合成（0 MB 音频体积负担，GitHub Pages 秒响）；右侧展示 <code>midi_io.py</code> 回读计算的音符密度、音域与力度质检指标，并支持真实 <code>.mid</code> 一键下载。</p>
+    </div>
+    <nav class="nav-links">
+      <a class="pill-link" href="../../index.html">← 返回作品集总览</a>
+      <a class="pill-link" href="./samples/samples_summary.json" target="_blank">质检 JSON 摘要</a>
+      <a class="pill-link" href="../04_源码精选/乐队歌谱系统/index.html">歌谱系统预览</a>
+    </nav>
+  </header>
+
+  <div class="switcher" id="sampleSwitcher">
+    <span class="switcher-label">切换示例曲：</span>
+  </div>
+
+  <main class="workbench">
+    <!-- Left Column -->
+    <section class="panel panel-left">
+      <div class="panel-head">
+        <div class="panel-title"><span class="panel-step">01</span>简谱源码与编译参数</div>
+        <span class="panel-sub" id="srcFileName">.jianpu</span>
+      </div>
+      <div class="piece-info">
+        <h2 id="pieceTitle">—</h2>
+        <p id="pieceSubtitle">—</p>
+      </div>
+      <div class="chip-row" id="pieceTags"></div>
+      <div class="code-box" id="sourceCode"></div>
+      <div class="kv-mini" id="compileParams"></div>
+      <div class="btn-row">
+        <button class="btn sm" id="copySrcBtn" type="button">复制简谱源码</button>
+        <a class="btn sm" id="downloadJpBtn" download>下载 .jianpu</a>
+      </div>
+    </section>
+
+    <!-- Middle Column -->
+    <section class="panel panel-mid">
+      <div class="panel-head">
+        <div class="panel-title"><span class="panel-step">02</span>Web Audio 合成试听器 &amp; 钢琴卷帘</div>
+        <span class="panel-sub" id="engineStatus">0 MB 音频 · 即点即响</span>
+      </div>
+
+      <div class="transport">
+        <div class="transport-left">
+          <button class="btn primary" id="playBtn" type="button">▶ 播放试听</button>
+          <button class="btn" id="stopBtn" type="button">■ 停止</button>
+          <button class="btn sm" id="loopBtn" type="button" title="循环播放">↻ 循环</button>
+        </div>
+        <div class="time-readout">
+          <b id="curBarBeat">1.1</b> <span>小节 ·</span> <b id="curTime">0.0s</b> <span id="totTime">/ 0.0s</span>
+        </div>
+        <div class="bpm-ctrl">
+          <label for="tempoSlider">倍速</label>
+          <input id="tempoSlider" type="range" min="0.5" max="1.6" step="0.05" value="1.0">
+          <span class="bpm-badge" id="bpmReadout">76 BPM</span>
+        </div>
+      </div>
+
+      <div class="roll-wrap">
+        <canvas id="pianoRoll" width="760" height="248"></canvas>
+        <div class="roll-hint">点击卷帘可跳转播放位置</div>
+      </div>
+
+      <div class="mixer" id="trackMixer"></div>
+
+      <div class="zero-banner">
+        <span>✓ 纯 JS Web Audio API 实时合成，无外置 WAV/MP3 资源请求</span>
+        <span>支持分声部 Mute / Solo 与实时 BPM 变速</span>
+      </div>
+    </section>
+
+    <!-- Right Column -->
+    <section class="panel panel-right">
+      <div class="panel-head">
+        <div class="panel-title"><span class="panel-step">03</span>密度 / 音域质检与 MIDI 导出</div>
+        <span class="panel-sub">midi_io.py 实测</span>
+      </div>
+
+      <div class="metrics-grid" id="metricsGrid"></div>
+
+      <div class="density-box">
+        <div class="density-title">
+          <span>各小节音符密度（堆叠分声部）</span>
+          <span id="densityPeakLabel">峰值 —</span>
+        </div>
+        <div class="bar-chart" id="barChart"></div>
+      </div>
+
+      <div>
+        <table class="stat-table" id="trackStatsTable">
+          <thead>
+            <tr>
+              <th>声部</th>
+              <th>音数</th>
+              <th>音域</th>
+              <th>力度 min/均/max</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="dl-box">
+        <button class="btn accent" id="downloadMidBtn" type="button">⬇ 下载真实 .mid 文件</button>
+        <p id="midFileMeta">可拖入 Logic Pro / Cubase / GarageBand / ACE Studio 继续精修分轨与音源。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>编译内核：<code>score2audio/jianpu.py</code> + <code>midi_io.py</code>（零第三方依赖 · Python 标准库）</span>
+    <span>示例曲版权：全部 3 首均为原创教学练习片段（CC0 无版权风险）</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SAMPLES = [{"id":"01_bb_wind_scale_longtone","title":"降B调管乐基础音阶与长音练习","shortTitle":"01 降B调音阶与长音","subtitle":"木管/铜管气息控制与渐强渐弱（Crescendo / Diminuendo）基础训练","license":"原创教学练习 · CC0 无版权","tags":["1=bB","4/4","♩=76","长音与力度渐变","3 声部"],"jianpuFile":"samples/01_bb_wind_scale_longtone.jianpu","midiFile":"samples/01_bb_wind_scale_longtone.mid","midiBytes":516,"midiSha256Short":"13bb43b9a48f","midiBase64":"TVRoZAAAAAYAAQAEAeBNVHJrAAAAJgD/WAQEAhgIAP9ZAv4AAP9RAwwL4QD/Awljb25kdWN0b3IA/y8ATVRyawAAAIYA/wMG6ZW/56ybAMBJAJBGSI8AgEYAAJBISIdAgEgAAJBKWIdAgEoAAJBLWIdAgEsAAJBNWIdAgE0AAJBPWIdAgE8AAJBRaIdAgFEAAJBSaI8AgFIAAJBRaIdAgFEAAJBPaIdAgE8AAJBNaIdAgE0AAJBKOIdAgEoAAJBGOI8AgEYAAP8vAE1UcmsAAACSAP8DCeWNleewp+euoQDBRwCROjiPAIE6AACRPDiHQIE8AACRPkiHQIE+AACRP0iHQIE/AACRQUiHQIFBAACRQ0iHQIFDAACRRViHQIFFAACRRliHQIFGAACRSliHQIFKAACRSFiHQIFIAACRS1iHQIFLAACRSliHQIFKAACRSDiHQIFIAACRRjiPAIFGAAD/LwBNVHJrAAAAmAD/AwblnIblj7cAwjwAkjU4h0CCNQAAkjo4h0CCOgAAkjU4h0CCNQAAkjo4h0CCOgAAkjpIh0CCOgAAkjVIh0CCNQAAkjxIh0CCPAAAkjVIh0CCNQAAkjpYh0CCOgAAkj5Yh0CCPgAAkjxYh0CCPAAAkj9Yh0CCPwAAkjVYh0CCNQAAkjU4h0CCNQAAkjo4jwCCOgAA/y8A","source":"# 降B调管乐基础音阶与长音练习（原创 · 无版权教学示例）\n# 练习目标：稳定音准、八拍长音呼吸控制与 < > 线性力度渐变\n1=bB 4/4 ♩=76\n\n[长笛:73] mp 1 - - - | < 2 - 3 - | mf 4 - 5 - | > 6 - 7 - | f 1' - - - | 7 - 6 - | > 5 - 3 - | p 1 - - - |\n[单簧管:71] p 1, - - - | < 2, - 3, - | mp 4, - 5, - | > 6, - 7, - | mf 1 - 3 - | 2 - 4 - | > 3 - 2 - | p 1 - - - |\n[圆号:60] p 5,, - 1, - | 5,, - 1, - | mp 1, - 5,, - | 2, - 5,, - | mf 1, - 3, - | 2, - 4, - | > 5,, - 5,, - | p 1, - - - |","meta":{"key":"bB","timesig":"4/4","beatsPerBar":4,"bpm":76,"tpb":480,"totalBars":8,"totalBeats":32.0,"durationSec":25.26,"totalNotes":42,"notesPerBar":5.25,"notesPerSec":1.66,"maxPolyphony":3,"melodicRange":"F3 – Bb5","melodicSpanSemitones":29,"warnings":[],"barDensity":[4,6,6,6,5,6,6,3]},"tracks":[{"name":"长笛","channel":0,"program":73,"drum":false,"noteCount":13,"densityPerBar":1.62,"minPitch":70,"maxPitch":82,"pitchRangeLabel":"Bb4 – Bb5","velMin":56,"velMax":104,"velAvg":86.8,"totalSoundBeats":32.0,"barDensity":[1,2,2,2,1,2,2,1],"notes":[[0.0,4.0,70,72],[4.0,2.0,72,72],[6.0,2.0,74,88],[8.0,2.0,75,88],[10.0,2.0,77,88],[12.0,2.0,79,88],[14.0,2.0,81,104],[16.0,4.0,82,104],[20.0,2.0,81,104],[22.0,2.0,79,104],[24.0,2.0,77,104],[26.0,2.0,74,56],[28.0,4.0,70,56]]},{"name":"单簧管","channel":1,"program":71,"drum":false,"noteCount":14,"densityPerBar":1.75,"minPitch":58,"maxPitch":75,"pitchRangeLabel":"Bb3 – Eb5","velMin":56,"velMax":88,"velAvg":74.3,"totalSoundBeats":32.0,"barDensity":[1,2,2,2,2,2,2,1],"notes":[[0.0,4.0,58,56],[4.0,2.0,60,56],[6.0,2.0,62,72],[8.0,2.0,63,72],[10.0,2.0,65,72],[12.0,2.0,67,72],[14.0,2.0,69,88],[16.0,2.0,70,88],[18.0,2.0,74,88],[20.0,2.0,72,88],[22.0,2.0,75,88],[24.0,2.0,74,88],[26.0,2.0,72,56],[28.0,4.0,70,56]]},{"name":"圆号","channel":2,"program":60,"drum":false,"noteCount":15,"densityPerBar":1.88,"minPitch":53,"maxPitch":63,"pitchRangeLabel":"F3 – Eb4","velMin":56,"velMax":88,"velAvg":70.9,"totalSoundBeats":32.0,"barDensity":[2,2,2,2,2,2,2,1],"notes":[[0.0,2.0,53,56],[2.0,2.0,58,56],[4.0,2.0,53,56],[6.0,2.0,58,56],[8.0,2.0,58,72],[10.0,2.0,53,72],[12.0,2.0,60,72],[14.0,2.0,53,72],[16.0,2.0,58,88],[18.0,2.0,62,88],[20.0,2.0,60,88],[22.0,2.0,63,88],[24.0,2.0,53,88],[26.0,2.0,53,56],[28.0,4.0,58,56]]}]},{"id":"02_syncopated_rhythm_etude","title":"节奏切分音型练习","shortTitle":"02 节奏切分音型","subtitle":"跨拍切分、重音记号（^）与 GM 通道 10 打击乐律动协同","license":"原创教学练习 · CC0 无版权","tags":["1=C","4/4","♩=108","切分与打击乐","3 声部"],"jianpuFile":"samples/02_syncopated_rhythm_etude.jianpu","midiFile":"samples/02_syncopated_rhythm_etude.mid","midiBytes":1348,"midiSha256Short":"c3b72c0e8452","midiBase64":"TVRoZAAAAAYAAQAEAeBNVHJrAAAAJgD/WAQEAhgIAP9ZAgAAAP9RAwh6IwD/Awljb25kdWN0b3IA/y8ATVRyawAAAYQA/wMG5bCP5Y+3AMA4gXCQPFiBcIA8AACQPliDYIA+AACQQGKBcIBAAACQQFiBcIBAAIFwkENYgXCAQwAAkEVigXCARQAAkENYgXCAQwAAkEFYg2CAQQAAkEBigXCAQAAAkD5YgXCAPgCBcJA8WIFwgDwAgXCQQFiBcIBAAACQQViDYIBBAACQQ2KBcIBDAACQQ1iBcIBDAIFwkEVYgXCARQAAkEdygXCARwAAkEVogXCARQAAkENog2CAQwAAkENoh0CAQwCBcJBDWIFwgEMAAJBFWINggEUAAJBDYoFwgEMAAJBBWIFwgEEAgXCQQFiBcIBAAACQPmKBcIA+AACQQFiBcIBAAACQQViDYIBBAACQQGKBcIBAAACQPliBcIA+AIFwkDxYgXCAPACBcJA5WIFwgDkAAJA8WINggDwAAJA+YoFwgD4AAJBAWIFwgEAAgXCQQ1iBcIBDAACQPHKDYIA8AIFwkDdogXCANwAAkDxyg2CAPAAAkDxog2CAPAAA/y8ATVRyawAAATYA/wMM5L2O6Z+z5o+Q55C0AMErAJEwSINggTAAgXCRK0iBcIErAACRMEiDYIEwAACRK0iDYIErAACRKUiDYIEpAIFwkSlIgXCBKQAAkStIg2CBKwAAkTBIg2CBMAAAkTBIg2CBMACBcJErSIFwgSsAAJEwSINggTAAAJEtSINggS0AAJErWINggSsAgXCRK1iBcIErAACRK1iDYIErAACRK1iDYIErAACRMEiDYIEwAIFwkStIgXCBKwAAkS1Ig2CBLQAAkSlIg2CBKQAAkSZIg2CBJgCBcJErSIFwgSsAAJEwSINggTAAAJErSINggSsAAJEpSINggSkAgXCRKUiBcIEpAACRK0iDYIErAACRK0iDYIErAACRMGiDYIEwAIFwkStogXCBKwAAkTBoh0CBMAAA/y8ATVRyawAAAjYA/wMG6byT57uEAMkAAJkkSIFwiSQAAJkqSIFwiSoAAJkmSIFwiSYAAJkqSIFwiSoAAJkqSIFwiSoAAJkkSIFwiSQAAJkmSIFwiSYAAJkqSIFwiSoAAJkkSIFwiSQAAJkqSIFwiSoAAJkmSIFwiSYAAJkqSIFwiSoAAJkkSIFwiSQAAJkqSIFwiSoAAJkmUoFwiSYAAJkqSIFwiSoAAJkkSIFwiSQAAJkqSIFwiSoAAJkmSIFwiSYAAJkqSIFwiSoAAJkqSIFwiSoAAJkkSIFwiSQAAJkmSIFwiSYAAJkqSIFwiSoAAJkkWIFwiSQAAJkqWIFwiSoAAJkmYoFwiSYAAJkqWIFwiSoAAJkkWIFwiSQAAJkmWIFwiSYAAJkxWINgiTEAAJkkSIFwiSQAAJkqSIFwiSoAAJkmSIFwiSYAAJkqSIFwiSoAAJkqSIFwiSoAAJkkSIFwiSQAAJkmSIFwiSYAAJkqSIFwiSoAAJkkSIFwiSQAAJkqSIFwiSoAAJkmSIFwiSYAAJkqSIFwiSoAAJkkSIFwiSQAAJkqSIFwiSoAAJkmUoFwiSYAAJkqSIFwiSoAAJkkSIFwiSQAAJkqSIFwiSoAAJkmSIFwiSYAAJkqSIFwiSoAAJkqSIFwiSoAAJkkSIFwiSQAAJkmSIFwiSYAAJkqSIFwiSoAAJkkaIFwiSQAAJkqaIFwiSoAAJkmcoFwiSYAAJkqaIFwiSoAAJkxaINgiTEAAJkkaINgiSQAAP8vAA==","source":"# 节奏切分音型练习（原创 · 无版权教学示例）\n# 练习目标：弱拍起音重音控制（^）、跨拍切分与打击乐反拍咬合\n1=C 4/4 ♩=108\n\n[小号:56] mf 0_ 1_ 2 3_^ 3_ 0_ 5_ | 6_^ 5_ 4 3_^ 2_ 0_ 1_ | 0_ 3_ 4 5_^ 5_ 0_ 6_ | f 7_^ 6_ 5 5 - | mf 0_ 5_ 6 5_^ 4_ 0_ 3_ | 2_^ 3_ 4 3_^ 2_ 0_ 1_ | 0_ 6,_ 1 2_^ 3_ 0_ 5_ | f 1^ 0_ 5,_ 1^ 1 |\n[低音提琴:43] mp 1, 0_ 5,,_ 1, 5,, | 4,, 0_ 4,,_ 5,, 1, | 1, 0_ 5,,_ 1, 6,, | mf 5,, 0_ 5,,_ 5,, 5,, | mp 1, 0_ 5,,_ 6,, 4,, | 2,, 0_ 5,,_ 1, 5,, | 4,, 0_ 4,,_ 5,, 5,, | f 1, 0_ 5,,_ 1, - |\n[鼓组:0:10] mp d36_ d42_ d38_ d42_ d42_ d36_ d38_ d42_ | d36_ d42_ d38_ d42_ d36_ d42_ d38_^ d42_ | d36_ d42_ d38_ d42_ d42_ d36_ d38_ d42_ | mf d36_ d42_ d38_^ d42_ d36_ d38_ d49 | mp d36_ d42_ d38_ d42_ d42_ d36_ d38_ d42_ | d36_ d42_ d38_ d42_ d36_ d42_ d38_^ d42_ | d36_ d42_ d38_ d42_ d42_ d36_ d38_ d42_ | f d36_ d42_ d38_^ d42_ d49 d36 |","meta":{"key":"C","timesig":"4/4","beatsPerBar":4,"bpm":108,"tpb":480,"totalBars":8,"totalBeats":32.0,"durationSec":17.78,"totalNotes":132,"notesPerBar":16.5,"notesPerSec":7.42,"maxPolyphony":3,"melodicRange":"D2 – B4","melodicSpanSemitones":33,"warnings":[],"barDensity":[17,18,17,15,17,18,17,13]},"tracks":[{"name":"小号","channel":0,"program":56,"drum":false,"noteCount":40,"densityPerBar":5.0,"minPitch":55,"maxPitch":71,"pitchRangeLabel":"G3 – B4","velMin":88,"velMax":114,"velAvg":94.0,"totalSoundBeats":26.5,"barDensity":[5,6,5,4,5,6,5,4],"notes":[[0.5,0.5,60,88],[1.0,1.0,62,88],[2.0,0.5,64,98],[2.5,0.5,64,88],[3.5,0.5,67,88],[4.0,0.5,69,98],[4.5,0.5,67,88],[5.0,1.0,65,88],[6.0,0.5,64,98],[6.5,0.5,62,88],[7.5,0.5,60,88],[8.5,0.5,64,88],[9.0,1.0,65,88],[10.0,0.5,67,98],[10.5,0.5,67,88],[11.5,0.5,69,88],[12.0,0.5,71,114],[12.5,0.5,69,104],[13.0,1.0,67,104],[14.0,2.0,67,104],[16.5,0.5,67,88],[17.0,1.0,69,88],[18.0,0.5,67,98],[18.5,0.5,65,88],[19.5,0.5,64,88],[20.0,0.5,62,98],[20.5,0.5,64,88],[21.0,1.0,65,88],[22.0,0.5,64,98],[22.5,0.5,62,88],[23.5,0.5,60,88],[24.5,0.5,57,88],[25.0,1.0,60,88],[26.0,0.5,62,98],[26.5,0.5,64,88],[27.5,0.5,67,88],[28.0,1.0,60,114],[29.5,0.5,55,104],[30.0,1.0,60,114],[31.0,1.0,60,104]]},{"name":"低音提琴","channel":1,"program":43,"drum":false,"noteCount":31,"densityPerBar":3.88,"minPitch":38,"maxPitch":48,"pitchRangeLabel":"D2 – C3","velMin":72,"velMax":104,"velAvg":77.2,"totalSoundBeats":28.0,"barDensity":[4,4,4,4,4,4,4,3],"notes":[[0.0,1.0,48,72],[1.5,0.5,43,72],[2.0,1.0,48,72],[3.0,1.0,43,72],[4.0,1.0,41,72],[5.5,0.5,41,72],[6.0,1.0,43,72],[7.0,1.0,48,72],[8.0,1.0,48,72],[9.5,0.5,43,72],[10.0,1.0,48,72],[11.0,1.0,45,72],[12.0,1.0,43,88],[13.5,0.5,43,88],[14.0,1.0,43,88],[15.0,1.0,43,88],[16.0,1.0,48,72],[17.5,0.5,43,72],[18.0,1.0,45,72],[19.0,1.0,41,72],[20.0,1.0,38,72],[21.5,0.5,43,72],[22.0,1.0,48,72],[23.0,1.0,43,72],[24.0,1.0,41,72],[25.5,0.5,41,72],[26.0,1.0,43,72],[27.0,1.0,43,72],[28.0,1.0,48,104],[29.5,0.5,43,104],[30.0,2.0,48,104]]},{"name":"鼓组","channel":9,"program":0,"drum":true,"noteCount":61,"densityPerBar":7.62,"minPitch":36,"maxPitch":49,"pitchRangeLabel":"GM 打击乐映射","velMin":72,"velMax":114,"velAvg":77.6,"totalSoundBeats":32.0,"barDensity":[8,8,8,7,8,8,8,6],"notes":[[0.0,0.5,36,72],[0.5,0.5,42,72],[1.0,0.5,38,72],[1.5,0.5,42,72],[2.0,0.5,42,72],[2.5,0.5,36,72],[3.0,0.5,38,72],[3.5,0.5,42,72],[4.0,0.5,36,72],[4.5,0.5,42,72],[5.0,0.5,38,72],[5.5,0.5,42,72],[6.0,0.5,36,72],[6.5,0.5,42,72],[7.0,0.5,38,82],[7.5,0.5,42,72],[8.0,0.5,36,72],[8.5,0.5,42,72],[9.0,0.5,38,72],[9.5,0.5,42,72],[10.0,0.5,42,72],[10.5,0.5,36,72],[11.0,0.5,38,72],[11.5,0.5,42,72],[12.0,0.5,36,88],[12.5,0.5,42,88],[13.0,0.5,38,98],[13.5,0.5,42,88],[14.0,0.5,36,88],[14.5,0.5,38,88],[15.0,1.0,49,88],[16.0,0.5,36,72],[16.5,0.5,42,72],[17.0,0.5,38,72],[17.5,0.5,42,72],[18.0,0.5,42,72],[18.5,0.5,36,72],[19.0,0.5,38,72],[19.5,0.5,42,72],[20.0,0.5,36,72],[20.5,0.5,42,72],[21.0,0.5,38,72],[21.5,0.5,42,72],[22.0,0.5,36,72],[22.5,0.5,42,72],[23.0,0.5,38,82],[23.5,0.5,42,72],[24.0,0.5,36,72],[24.5,0.5,42,72],[25.0,0.5,38,72],[25.5,0.5,42,72],[26.0,0.5,42,72],[26.5,0.5,36,72],[27.0,0.5,38,72],[27.5,0.5,42,72],[28.0,0.5,36,104],[28.5,0.5,42,104],[29.0,0.5,38,114],[29.5,0.5,42,104],[30.0,1.0,49,104],[31.0,1.0,36,104]]}]},{"id":"03_two_voice_canon","title":"简易双声部卡农片段","shortTitle":"03 双声部卡农","subtitle":"G 大调相隔 1 小节严格模仿卡农 + 终止颤音（tr）展开","license":"原创教学练习 · CC0 无版权","tags":["1=G","4/4","♩=92","复调模仿与颤音","3 声部"],"jianpuFile":"samples/03_two_voice_canon.jianpu","midiFile":"samples/03_two_voice_canon.mid","midiBytes":901,"midiSha256Short":"d9a8d96a873b","midiBase64":"TVRoZAAAAAYAAQAEAeBNVHJrAAAAJgD/WAQEAhgIAP9ZAgEAAP9RAwnzjQD/Awljb25kdWN0b3IA/y8ATVRyawAAAXMA/wMJ5Y2V57Cn566hAMBHAJBDSINggEMAAJBFSINggEUAAJBHSINggEcAAJBDSINggEMAAJBHSINggEcAAJBISINggEgAAJBKSIdAgEoAAJBKSIFwgEoAAJBMSIFwgEwAAJBKSIFwgEoAAJBISIFwgEgAAJBHSINggEcAAJBDSINggEMAAJBFSINggEUAAJA+SINggD4AAJBDSIdAgEMAAJBDSINggEMAAJBFSINggEUAAJBHSINggEcAAJBDSINggEMAAJBHWINggEcAAJBIWINggEgAAJBKWIdAgEoAAJBKWIFwgEoAAJBMWIFwgEwAAJBKWIFwgEoAAJBIWIFwgEgAAJBHWINggEcAAJBDWINggEMAAJBFWDWARQAAkEdRNoBHAACQRVQ1gEUAAJBHUTWARwAAkEVUNoBFAACQR1E1gEcAAJBFVDWARQAAkEdRNoBHAACQRVY1gEUAAJA+WINggD4AAJBDWIdAgEMAAP8vAE1UcmsAAAEaAP8DCeWPjOewp+euoQDBRI8AkUNIg2CBQwAAkUVIg2CBRQAAkUdIg2CBRwAAkUNIg2CBQwAAkUdIg2CBRwAAkUhIg2CBSAAAkUpIh0CBSgAAkUpIgXCBSgAAkUxIgXCBTAAAkUpIgXCBSgAAkUhIgXCBSAAAkUdIg2CBRwAAkUNIg2CBQwAAkUVIg2CBRQAAkT5Ig2CBPgAAkUNIh0CBQwAAkUNIg2CBQwAAkUVIg2CBRQAAkUdIg2CBRwAAkUNIg2CBQwAAkUdYg2CBRwAAkUhYg2CBSAAAkUpYh0CBSgAAkUpYgXCBSgAAkUxYgXCBTAAAkUpYgXCBSgAAkUhYgXCBSAAAkUdYg2CBRwAAkUNYg2CBQwAA/y8ATVRyawAAAKQA/wMJ5aSn5o+Q55C0AMIqAJI3OIdAgjcAAJIyOIdAgjIAAJI3OIdAgjcAAJIvOIdAgi8AAJIwOIdAgjAAAJI3OIdAgjcAAJIyOIdAgjIAAJI3OIdAgjcAAJI3OIdAgjcAAJIyOIdAgjIAAJI3SIdAgjcAAJIvSIdAgi8AAJIwSIdAgjAAAJI3SIdAgjcAAJIySIdAgjIAAJI3SIdAgjcAAP8vAA==","source":"# 简易双声部卡农片段（原创 · 无版权教学示例）\n# 练习目标：双声部独立声线聆听、复调交错平衡与 tr 颤音展开\n1=G 4/4 ♩=92\n\n[单簧管:71] mp 1 2 3 1 | 3 4 5 - | 5_ 6_ 5_ 4_ 3 1 | 2 5, 1 - | 1 2 3 1 | mf 3 4 5 - | 5_ 6_ 5_ 4_ 3 1 | 2 tr8 5, 1 - |\n[双簧管:68] p 0*4 | mp 1 2 3 1 | 3 4 5 - | 5_ 6_ 5_ 4_ 3 1 | 2 5, 1 - | 1 2 3 1 | mf 3 4 5 - | 5_ 6_ 5_ 4_ 3 1 |\n[大提琴:42] p 1, - 5,, - | 1, - 3,, - | 4,, - 1, - | 5,, - 1, - | 1, - 5,, - | mp 1, - 3,, - | 4,, - 1, - | 5,, - 1, - |","meta":{"key":"G","timesig":"4/4","beatsPerBar":4,"bpm":92,"tpb":480,"totalBars":8,"totalBeats":32.0,"durationSec":20.87,"totalNotes":85,"notesPerBar":10.62,"notesPerSec":4.07,"maxPolyphony":3,"melodicRange":"B2 – E5","melodicSpanSemitones":29,"warnings":[],"barDensity":[6,9,11,11,9,9,11,19]},"tracks":[{"name":"单簧管","channel":0,"program":71,"drum":false,"noteCount":40,"densityPerBar":5.0,"minPitch":62,"maxPitch":76,"pitchRangeLabel":"D4 – E5","velMin":72,"velMax":88,"velAvg":79.0,"totalSoundBeats":32.0,"barDensity":[4,3,6,3,4,3,6,11],"notes":[[0.0,1.0,67,72],[1.0,1.0,69,72],[2.0,1.0,71,72],[3.0,1.0,67,72],[4.0,1.0,71,72],[5.0,1.0,72,72],[6.0,2.0,74,72],[8.0,0.5,74,72],[8.5,0.5,76,72],[9.0,0.5,74,72],[9.5,0.5,72,72],[10.0,1.0,71,72],[11.0,1.0,67,72],[12.0,1.0,69,72],[13.0,1.0,62,72],[14.0,2.0,67,72],[16.0,1.0,67,72],[17.0,1.0,69,72],[18.0,1.0,71,72],[19.0,1.0,67,72],[20.0,1.0,71,88],[21.0,1.0,72,88],[22.0,2.0,74,88],[24.0,0.5,74,88],[24.5,0.5,76,88],[25.0,0.5,74,88],[25.5,0.5,72,88],[26.0,1.0,71,88],[27.0,1.0,67,88],[28.0,0.1104,69,88],[28.1104,0.1125,71,81],[28.2229,0.1104,69,84],[28.3333,0.1104,71,81],[28.4438,0.1125,69,84],[28.5562,0.1104,71,81],[28.6667,0.1104,69,84],[28.7771,0.1125,71,81],[28.8896,0.1104,69,86],[29.0,1.0,62,88],[30.0,2.0,67,88]]},{"name":"双簧管","channel":1,"program":68,"drum":false,"noteCount":29,"densityPerBar":3.62,"minPitch":62,"maxPitch":76,"pitchRangeLabel":"D4 – E5","velMin":72,"velMax":88,"velAvg":77.0,"totalSoundBeats":28.0,"barDensity":[0,4,3,6,3,4,3,6],"notes":[[4.0,1.0,67,72],[5.0,1.0,69,72],[6.0,1.0,71,72],[7.0,1.0,67,72],[8.0,1.0,71,72],[9.0,1.0,72,72],[10.0,2.0,74,72],[12.0,0.5,74,72],[12.5,0.5,76,72],[13.0,0.5,74,72],[13.5,0.5,72,72],[14.0,1.0,71,72],[15.0,1.0,67,72],[16.0,1.0,69,72],[17.0,1.0,62,72],[18.0,2.0,67,72],[20.0,1.0,67,72],[21.0,1.0,69,72],[22.0,1.0,71,72],[23.0,1.0,67,72],[24.0,1.0,71,88],[25.0,1.0,72,88],[26.0,2.0,74,88],[28.0,0.5,74,88],[28.5,0.5,76,88],[29.0,0.5,74,88],[29.5,0.5,72,88],[30.0,1.0,71,88],[31.0,1.0,67,88]]},{"name":"大提琴","channel":2,"program":42,"drum":false,"noteCount":16,"densityPerBar":2.0,"minPitch":47,"maxPitch":55,"pitchRangeLabel":"B2 – G3","velMin":56,"velMax":72,"velAvg":62.0,"totalSoundBeats":32.0,"barDensity":[2,2,2,2,2,2,2,2],"notes":[[0.0,2.0,55,56],[2.0,2.0,50,56],[4.0,2.0,55,56],[6.0,2.0,47,56],[8.0,2.0,48,56],[10.0,2.0,55,56],[12.0,2.0,50,56],[14.0,2.0,55,56],[16.0,2.0,55,56],[18.0,2.0,50,56],[20.0,2.0,55,72],[22.0,2.0,47,72],[24.0,2.0,48,72],[26.0,2.0,55,72],[28.0,2.0,50,72],[30.0,2.0,55,72]]}]}];
+const TRACK_COLORS = ["#0f766e", "#1d4ed8", "#b45309"];
+const NOTE_NAMES = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
+
+let curIdx = 0;
+let muted = [];
+let soloed = [];
+let loopEnabled = true;
+let tempoMult = 1.0;
+
+// Playback state
+let audioCtx = null;
+let isPlaying = false;
+let playStartCtxTime = 0;
+let playStartBeat = 0;
+let currentBeat = 0;
+let rafId = null;
+let scheduleTimer = null;
+let nextNotePointer = []; // per-track index of next unscheduled note
+let lastScheduledBeat = 0;
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function highlightJianpu(src) {
+  return src.split("\n").map(line => {
+    const t = line.trim();
+    if (!t) return "";
+    if (t.startsWith("#")) return `<span class="tok-cmt">${escapeHtml(line)}</span>`;
+    if (!t.startsWith("[")) return `<span class="tok-hdr">${escapeHtml(line)}</span>`;
+    const m = line.match(/^(\[[^\]]+\])(.*)$/);
+    if (!m) return escapeHtml(line);
+    let body = escapeHtml(m[2])
+      .replace(/(\|)/g, '<span class="tok-bar">$1</span>')
+      .replace(/\b(pp|p|mp|mf|f|ff)\b/g, '<span class="tok-dyn">$1</span>')
+      .replace(/(&lt;|&gt;)/g, '<span class="tok-dyn">$1</span>')
+      .replace(/\b(tr\d*)\b/g, '<span class="tok-tr">$1</span>');
+    return `<span class="tok-trk">${escapeHtml(m[1])}</span>${body}`;
+  }).join("\n");
+}
+
+function curSample() { return SAMPLES[curIdx]; }
+function effBpm() { return curSample().meta.bpm * tempoMult; }
+function beatsToSec(b) { return b * 60 / effBpm(); }
+function secToBeats(s) { return s * effBpm() / 60; }
+
+function isTrackAudible(ti) {
+  const anySolo = soloed.some(Boolean);
+  if (anySolo) return soloed[ti] && !muted[ti];
+  return !muted[ti];
+}
+
+function ensureAudioCtx() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new Ctx();
+  }
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+}
+
+function midiToFreq(m) {
+  return 440 * Math.pow(2, (m - 69) / 12);
+}
+
+// Pure Web Audio synthesizer tailored to GM program families
+function triggerNote(track, pitch, vel, when, durSec) {
+  if (!audioCtx) return;
+  const gainNorm = Math.max(0.05, Math.min(1, vel / 127));
+  const safeDur = Math.max(0.05, durSec);
+
+  if (track.drum) {
+    // GM percussion channel 10: 36=Kick, 38=Snare, 42=HiHat, 49=Crash
+    if (pitch === 36) {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(145, when);
+      osc.frequency.exponentialRampToValueAtTime(42, when + 0.13);
+      g.gain.setValueAtTime(0.42 * gainNorm, when);
+      g.gain.exponentialRampToValueAtTime(0.001, when + 0.18);
+      osc.connect(g).connect(audioCtx.destination);
+      osc.start(when);
+      osc.stop(when + 0.19);
+    } else if (pitch === 38) {
+      const len = Math.floor(audioCtx.sampleRate * 0.14);
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1);
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buf;
+      const filt = audioCtx.createBiquadFilter();
+      filt.type = "bandpass";
+      filt.frequency.setValueAtTime(1800, when);
+      filt.Q.setValueAtTime(0.9, when);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.24 * gainNorm, when);
+      g.gain.exponentialRampToValueAtTime(0.001, when + 0.13);
+      noise.connect(filt).connect(g).connect(audioCtx.destination);
+      noise.start(when);
+      noise.stop(when + 0.14);
+    } else {
+      const isCrash = (pitch === 49);
+      const len = Math.floor(audioCtx.sampleRate * (isCrash ? 0.55 : 0.06));
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1);
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buf;
+      const filt = audioCtx.createBiquadFilter();
+      filt.type = "highpass";
+      filt.frequency.setValueAtTime(isCrash ? 5200 : 7500, when);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime((isCrash ? 0.16 : 0.09) * gainNorm, when);
+      g.gain.exponentialRampToValueAtTime(0.001, when + (isCrash ? 0.52 : 0.055));
+      noise.connect(filt).connect(g).connect(audioCtx.destination);
+      noise.start(when);
+      noise.stop(when + (isCrash ? 0.55 : 0.06));
+    }
+    return;
+  }
+
+  const freq = midiToFreq(pitch);
+  const p = track.program;
+  const osc = audioCtx.createOscillator();
+  const filt = audioCtx.createBiquadFilter();
+  const g = audioCtx.createGain();
+
+  let peak = 0.16 * gainNorm;
+  let atk = 0.03;
+  let rel = Math.min(0.14, safeDur * 0.35);
+
+  if (p === 73) { // Flute
+    osc.type = "sine";
+    filt.type = "lowpass";
+    filt.frequency.setValueAtTime(2600, when);
+    peak = 0.18 * gainNorm;
+    atk = 0.055;
+  } else if (p === 71 || p === 68) { // Clarinet / Oboe
+    osc.type = "triangle";
+    filt.type = "lowpass";
+    filt.frequency.setValueAtTime(p === 68 ? 1900 : 1450, when);
+    peak = 0.15 * gainNorm;
+    atk = 0.035;
+  } else if (p === 56 || p === 60) { // Trumpet / Horn
+    osc.type = "sawtooth";
+    filt.type = "lowpass";
+    const cutoff = p === 56 ? 2100 : 950;
+    filt.frequency.setValueAtTime(cutoff * 0.6, when);
+    filt.frequency.linearRampToValueAtTime(cutoff, when + 0.06);
+    peak = (p === 56 ? 0.11 : 0.12) * gainNorm;
+    atk = p === 60 ? 0.08 : 0.025;
+  } else { // Cello / Contrabass / strings
+    osc.type = "sawtooth";
+    filt.type = "lowpass";
+    filt.frequency.setValueAtTime(p === 43 ? 480 : 720, when);
+    peak = 0.13 * gainNorm;
+    atk = 0.06;
+  }
+
+  osc.frequency.setValueAtTime(freq, when);
+  const stopAt = when + safeDur + 0.03;
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.linearRampToValueAtTime(peak, when + Math.min(atk, safeDur * 0.4));
+  g.gain.setValueAtTime(peak * 0.85, Math.max(when + atk, when + safeDur - rel));
+  g.gain.exponentialRampToValueAtTime(0.0001, stopAt);
+
+  osc.connect(filt).connect(g).connect(audioCtx.destination);
+  osc.start(when);
+  osc.stop(stopAt + 0.01);
+}
+
+function resetPointers(fromBeat) {
+  const sc = curSample();
+  nextNotePointer = sc.tracks.map(tr => {
+    let i = 0;
+    while (i < tr.notes.length && tr.notes[i][0] < fromBeat - 0.001) i++;
+    return i;
+  });
+}
+
+function scheduleLoop() {
+  if (!isPlaying || !audioCtx) return;
+  const sc = curSample();
+  const totalBeats = sc.meta.totalBeats;
+  const lookAheadSec = 0.16;
+  const nowCtx = audioCtx.currentTime;
+  const elapsedBeats = secToBeats(nowCtx - playStartCtxTime);
+  const nowBeat = playStartBeat + elapsedBeats;
+  const horizonBeat = nowBeat + secToBeats(lookAheadSec);
+
+  for (let ti = 0; ti < sc.tracks.length; ti++) {
+    const tr = sc.tracks[ti];
+    if (!isTrackAudible(ti)) continue;
+    let idx = nextNotePointer[ti];
+    while (idx < tr.notes.length && tr.notes[idx][0] <= horizonBeat) {
+      const [sb, db, pitch, vel] = tr.notes[idx];
+      if (sb >= nowBeat - 0.04) {
+        const when = playStartCtxTime + beatsToSec(sb - playStartBeat);
+        const durSec = beatsToSec(db);
+        triggerNote(tr, pitch, vel, Math.max(nowCtx, when), durSec);
+      }
+      idx++;
+    }
+    nextNotePointer[ti] = idx;
+  }
+
+  if (nowBeat >= totalBeats) {
+    if (loopEnabled) {
+      playStartBeat = 0;
+      playStartCtxTime = audioCtx.currentTime;
+      currentBeat = 0;
+      resetPointers(0);
+    } else {
+      stopPlayback();
+    }
+  }
+}
+
+function startPlayback() {
+  ensureAudioCtx();
+  const sc = curSample();
+  if (currentBeat >= sc.meta.totalBeats - 0.01) currentBeat = 0;
+  playStartBeat = currentBeat;
+  playStartCtxTime = audioCtx.currentTime;
+  resetPointers(currentBeat);
+  isPlaying = true;
+  document.getElementById("playBtn").textContent = "❚❚ 暂停";
+  clearInterval(scheduleTimer);
+  scheduleTimer = setInterval(scheduleLoop, 40);
+  scheduleLoop();
+  if (!rafId) rafId = requestAnimationFrame(renderFrame);
+}
+
+function pausePlayback() {
+  if (!isPlaying) return;
+  if (audioCtx) {
+    currentBeat = Math.min(curSample().meta.totalBeats, playStartBeat + secToBeats(audioCtx.currentTime - playStartCtxTime));
+  }
+  isPlaying = false;
+  clearInterval(scheduleTimer);
+  document.getElementById("playBtn").textContent = "▶ 继续试听";
+  drawPianoRoll();
+  updateReadout();
+}
+
+function stopPlayback() {
+  isPlaying = false;
+  clearInterval(scheduleTimer);
+  currentBeat = 0;
+  playStartBeat = 0;
+  document.getElementById("playBtn").textContent = "▶ 播放试听";
+  drawPianoRoll();
+  updateReadout();
+}
+
+function seekToBeat(beat) {
+  const sc = curSample();
+  currentBeat = Math.max(0, Math.min(sc.meta.totalBeats, beat));
+  if (isPlaying && audioCtx) {
+    playStartBeat = currentBeat;
+    playStartCtxTime = audioCtx.currentTime;
+    resetPointers(currentBeat);
+  }
+  drawPianoRoll();
+  updateReadout();
+}
+
+function renderFrame() {
+  if (isPlaying && audioCtx) {
+    currentBeat = Math.min(curSample().meta.totalBeats, playStartBeat + secToBeats(audioCtx.currentTime - playStartCtxTime));
+    drawPianoRoll();
+    updateReadout();
+    rafId = requestAnimationFrame(renderFrame);
+  } else {
+    rafId = null;
+  }
+}
+
+function updateReadout() {
+  const sc = curSample();
+  const bpb = sc.meta.beatsPerBar;
+  const bar = Math.min(sc.meta.totalBars, Math.floor(currentBeat / bpb) + 1);
+  const beatInBar = Math.floor(currentBeat % bpb) + 1;
+  document.getElementById("curBarBeat").textContent = `${bar}.${beatInBar}`;
+  document.getElementById("curTime").textContent = `${beatsToSec(currentBeat).toFixed(1)}s`;
+  document.getElementById("totTime").textContent = `/ ${beatsToSec(sc.meta.totalBeats).toFixed(1)}s`;
+  document.getElementById("bpmReadout").textContent = `${Math.round(effBpm())} BPM`;
+
+  // Highlight active bar in density chart
+  const cols = document.querySelectorAll("#barChart .bar-col");
+  cols.forEach((c, idx) => c.classList.toggle("cur", idx === (bar - 1) && isPlaying));
+}
+
+function drawPianoRoll() {
+  const canvas = document.getElementById("pianoRoll");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width;
+  const H = canvas.height;
+  const sc = curSample();
+  const totalBeats = sc.meta.totalBeats;
+  const bpb = sc.meta.beatsPerBar;
+
+  const padL = 38, padR = 12, padT = 14, padB = 22;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#fbfaf7";
+  ctx.fillRect(0, 0, W, H);
+
+  // Determine vertical pitch bounds
+  let minP = 127, maxP = 0;
+  sc.tracks.forEach(tr => {
+    tr.notes.forEach(n => {
+      if (n[2] < minP) minP = n[2];
+      if (n[2] > maxP) maxP = n[2];
+    });
+  });
+  minP = Math.max(24, minP - 3);
+  maxP = Math.min(96, maxP + 3);
+  const span = Math.max(12, maxP - minP);
+
+  // Beat / bar grid lines
+  for (let b = 0; b <= totalBeats; b++) {
+    const x = padL + (b / totalBeats) * plotW;
+    const isBar = (b % bpb === 0);
+    ctx.strokeStyle = isBar ? "#d8d4c8" : "#ece9df";
+    ctx.lineWidth = isBar ? 1.2 : 0.7;
+    ctx.beginPath();
+    ctx.moveTo(x, padT);
+    ctx.lineTo(x, padT + plotH);
+    ctx.stroke();
+
+    if (isBar && b < totalBeats) {
+      ctx.fillStyle = "#8a877e";
+      ctx.font = "10px ui-monospace, Menlo, monospace";
+      ctx.fillText(`m${Math.floor(b / bpb) + 1}`, x + 3, H - 7);
+    }
+  }
+
+  // Horizontal pitch guide lines (every octave C)
+  for (let p = minP; p <= maxP; p++) {
+    if (p % 12 === 0) {
+      const y = padT + plotH - ((p - minP) / span) * plotH;
+      ctx.strokeStyle = "#e7e4da";
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(W - padR, y);
+      ctx.stroke();
+      ctx.fillStyle = "#7a776f";
+      ctx.font = "9.5px ui-monospace, Menlo, monospace";
+      ctx.fillText(`C${Math.floor(p / 12) - 1}`, 4, y + 3);
+    }
+  }
+
+  // Draw notes
+  const rowH = Math.max(5.5, Math.min(11, plotH / span * 0.92));
+  sc.tracks.forEach((tr, ti) => {
+    const color = TRACK_COLORS[ti % TRACK_COLORS.length];
+    const audible = isTrackAudible(ti);
+    tr.notes.forEach(([sb, db, pitch, vel]) => {
+      const x = padL + (sb / totalBeats) * plotW;
+      const w = Math.max(3, (db / totalBeats) * plotW - 1);
+      const y = padT + plotH - ((pitch - minP) / span) * plotH - rowH / 2;
+      const active = isPlaying && currentBeat >= sb && currentBeat < sb + db && audible;
+      ctx.globalAlpha = !audible ? 0.16 : active ? 1 : (0.48 + 0.42 * (vel / 127));
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const r = Math.min(3, w / 2, rowH / 2);
+      ctx.roundRect(x, y, w, rowH, r);
+      ctx.fill();
+      if (active) {
+        ctx.strokeStyle = "#171717";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+    });
+  });
+  ctx.globalAlpha = 1;
+
+  // Playhead
+  const px = padL + (currentBeat / totalBeats) * plotW;
+  ctx.strokeStyle = "#171717";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(px, padT - 4);
+  ctx.lineTo(px, padT + plotH + 2);
+  ctx.stroke();
+  ctx.fillStyle = "#171717";
+  ctx.beginPath();
+  ctx.arc(px, padT - 4, 3.5, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function renderSample(idx) {
+  stopPlayback();
+  curIdx = idx;
+  const sc = curSample();
+  muted = sc.tracks.map(() => false);
+  soloed = sc.tracks.map(() => false);
+
+  // Switcher active state
+  document.querySelectorAll(".sample-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+
+  // Left panel
+  document.getElementById("srcFileName").textContent = `${sc.id}.jianpu`;
+  document.getElementById("pieceTitle").textContent = sc.title;
+  document.getElementById("pieceSubtitle").textContent = sc.subtitle;
+  document.getElementById("pieceTags").innerHTML =
+    sc.tags.map(t => `<span class="chip">${t}</span>`).join("") +
+    `<span class="chip ok">0 告警</span>`;
+  document.getElementById("sourceCode").innerHTML = highlightJianpu(sc.source);
+  document.getElementById("compileParams").innerHTML = `
+    <div class="kv-cell"><span>调号 / 拍号</span><b>1=${sc.meta.key} · ${sc.meta.timesig}</b></div>
+    <div class="kv-cell"><span>原始速度 / TPB</span><b>♩=${sc.meta.bpm} · ${sc.meta.tpb}</b></div>
+    <div class="kv-cell"><span>授权状态</span><b>${sc.license}</b></div>
+    <div class="kv-cell"><span>MIDI SHA-256</span><b>${sc.midiSha256Short}</b></div>
+  `;
+  const jpBtn = document.getElementById("downloadJpBtn");
+  jpBtn.href = sc.jianpuFile;
+  jpBtn.download = `${sc.id}.jianpu`;
+
+  // Middle mixer
+  const mixer = document.getElementById("trackMixer");
+  mixer.innerHTML = sc.tracks.map((tr, ti) => {
+    const color = TRACK_COLORS[ti % TRACK_COLORS.length];
+    const gmLabel = tr.drum ? `GM 打击乐 · ch10` : `GM#${tr.program} · ch${tr.channel + 1}`;
+    return `
+      <div class="track-row" data-ti="${ti}">
+        <span class="track-dot" style="background:${color}"></span>
+        <div class="track-meta">
+          <b>${tr.name}</b>
+          <small>${gmLabel} · ${tr.noteCount} 音</small>
+        </div>
+        <div class="ms-group">
+          <button class="ms-btn" data-act="m" data-ti="${ti}" title="静音 (Mute)">M</button>
+          <button class="ms-btn" data-act="s" data-ti="${ti}" title="独奏 (Solo)">S</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  mixer.querySelectorAll(".ms-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const ti = Number(btn.dataset.ti);
+      if (btn.dataset.act === "m") {
+        muted[ti] = !muted[ti];
+        btn.classList.toggle("m-on", muted[ti]);
+      } else {
+        soloed[ti] = !soloed[ti];
+        btn.classList.toggle("s-on", soloed[ti]);
+      }
+      refreshMixerVisuals();
+      drawPianoRoll();
+    });
+  });
+
+  // Right metrics
+  document.getElementById("metricsGrid").innerHTML = `
+    <div class="metric-card"><div class="lbl">总音符 / 小节</div><div class="val">${sc.meta.totalNotes} <span style="font-size:11px;font-weight:400;color:var(--muted)">/ ${sc.meta.totalBars} 小节</span></div></div>
+    <div class="metric-card"><div class="lbl">平均密度</div><div class="val">${sc.meta.notesPerBar} <span style="font-size:11px;font-weight:400;color:var(--muted)">音/小节</span></div></div>
+    <div class="metric-card"><div class="lbl">旋律总音域</div><div class="val sm">${sc.meta.melodicRange}</div></div>
+    <div class="metric-card"><div class="lbl">最大复音 / 速率</div><div class="val sm">${sc.meta.maxPolyphony} 声部 · ${sc.meta.notesPerSec}/s</div></div>
+    <div class="metric-card"><div class="lbl">真实 MIDI 体积</div><div class="val">${sc.midiBytes} <span style="font-size:11px;font-weight:400;color:var(--muted)">bytes</span></div></div>
+    <div class="metric-card"><div class="lbl">编译拍数告警</div><div class="val" style="color:var(--ok)">${sc.meta.warnings.length} <span style="font-size:11px;font-weight:400;color:var(--muted)">OK</span></div></div>
+  `;
+
+  // Bar density stacked chart
+  const maxBar = Math.max(1, ...sc.meta.barDensity);
+  document.getElementById("densityPeakLabel").textContent = `峰值 ${maxBar} 音/小节`;
+  document.getElementById("barChart").innerHTML = sc.meta.barDensity.map((total, bidx) => {
+    const segs = sc.tracks.map((tr, ti) => {
+      const val = tr.barDensity[bidx] || 0;
+      if (!val) return "";
+      const hPct = (val / maxBar) * 100;
+      return `<div class="bar-seg" style="height:${hPct}%;background:${TRACK_COLORS[ti % TRACK_COLORS.length]}" title="${tr.name}: ${val} 音"></div>`;
+    }).join("");
+    return `
+      <div class="bar-col">
+        <span class="bar-num">${total}</span>
+        <div class="bar-stack" style="height:50px;justify-content:flex-start">${segs}</div>
+        <span class="bar-lbl">m${bidx + 1}</span>
+      </div>
+    `;
+  }).join("");
+
+  // Track stats table
+  const tbody = document.querySelector("#trackStatsTable tbody");
+  tbody.innerHTML = sc.tracks.map((tr, ti) => `
+    <tr>
+      <td><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${TRACK_COLORS[ti % TRACK_COLORS.length]};margin-right:5px"></span>${tr.name}</td>
+      <td class="mono">${tr.noteCount}</td>
+      <td class="mono">${tr.pitchRangeLabel}</td>
+      <td class="mono">${tr.velMin}/${tr.velAvg}/${tr.velMax}</td>
+    </tr>
+  `).join("");
+
+  // Download meta
+  document.getElementById("midFileMeta").textContent =
+    `当前文件：${sc.id}.mid（${sc.midiBytes} bytes · ${sc.meta.totalBars} 小节 · ${sc.meta.durationSec}s）。下载后可直接拖入 Logic Pro / Cubase / ACE Studio 继续精修。`;
+
+  refreshMixerVisuals();
+  drawPianoRoll();
+  updateReadout();
+}
+
+function refreshMixerVisuals() {
+  document.querySelectorAll("#trackMixer .track-row").forEach((row, ti) => {
+    row.classList.toggle("muted", !isTrackAudible(ti));
+  });
+}
+
+function downloadCurrentMidi() {
+  const sc = curSample();
+  const bin = atob(sc.midiBase64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const blob = new Blob([bytes], { type: "audio/midi" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${sc.id}.mid`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`已触发下载：${sc.id}.mid（${sc.midiBytes} bytes）`);
+}
+
+// Init switcher & controls
+const switcher = document.getElementById("sampleSwitcher");
+SAMPLES.forEach((sc, idx) => {
+  const btn = document.createElement("button");
+  btn.className = "sample-btn";
+  btn.type = "button";
+  btn.innerHTML = `${sc.shortTitle}<span class="tag-mini">1=${sc.meta.key}</span>`;
+  btn.addEventListener("click", () => renderSample(idx));
+  switcher.appendChild(btn);
+});
+
+document.getElementById("playBtn").addEventListener("click", () => {
+  if (isPlaying) pausePlayback();
+  else startPlayback();
+});
+document.getElementById("stopBtn").addEventListener("click", stopPlayback);
+
+const loopBtn = document.getElementById("loopBtn");
+loopBtn.classList.add("active-toggle");
+loopBtn.addEventListener("click", () => {
+  loopEnabled = !loopEnabled;
+  loopBtn.classList.toggle("active-toggle", loopEnabled);
+});
+
+document.getElementById("tempoSlider").addEventListener("input", e => {
+  const oldBeat = isPlaying && audioCtx
+    ? playStartBeat + secToBeats(audioCtx.currentTime - playStartCtxTime)
+    : currentBeat;
+  tempoMult = Number(e.target.value);
+  if (isPlaying && audioCtx) {
+    playStartBeat = oldBeat;
+    playStartCtxTime = audioCtx.currentTime;
+    resetPointers(oldBeat);
+  }
+  currentBeat = oldBeat;
+  updateReadout();
+});
+
+document.getElementById("pianoRoll").addEventListener("click", e => {
+  const rect = e.target.getBoundingClientRect();
+  const relX = (e.clientX - rect.left) / rect.width;
+  const sc = curSample();
+  const padLRatio = 38 / 760;
+  const padRRatio = 12 / 760;
+  const norm = Math.max(0, Math.min(1, (relX - padLRatio) / (1 - padLRatio - padRRatio)));
+  seekToBeat(norm * sc.meta.totalBeats);
+});
+
+document.getElementById("copySrcBtn").addEventListener("click", () => {
+  navigator.clipboard?.writeText(curSample().source).then(() => {
+    showToast("已复制当前简谱源码");
+  }).catch(() => showToast("请手动选中源码复制"));
+});
+
+document.getElementById("downloadMidBtn").addEventListener("click", downloadCurrentMidi);
+
+window.addEventListener("keydown", e => {
+  if (e.code === "Space" && !["INPUT","BUTTON","TEXTAREA"].includes(e.target.tagName)) {
+    e.preventDefault();
+    if (isPlaying) pausePlayback();
+    else startPlayback();
+  }
+});
+
+// Boot
+renderSample(0);
+</script>
+</body>
+</html>

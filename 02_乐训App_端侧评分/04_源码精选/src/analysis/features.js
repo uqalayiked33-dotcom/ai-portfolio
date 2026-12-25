@@ -356,6 +356,138 @@ function framePitch(frame, minLag, maxLag, sampleRate) {
   return sampleRate / bestLag;
 }
 
+// 十二平均律音名表（MIDI 0 = C-1，MIDI 69 = A4 = 440Hz）
+const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+
+// 单帧/整段基频与音准检测（YIN 简化法：差分函数 + 累积均值归一化差分 + 抛物线插值）。
+// 纯 JS、零第三方依赖；静音或低置信度（非周期噪声）返回 null。
+// 返回 { freqHz, midi, noteName, centsOff, confidence }
+export function detectPitch(pcm, sampleRate, opts = {}) {
+  let data;
+  let sr = sampleRate;
+  if (typeof sampleRate === "object" && sampleRate !== null) {
+    opts = sampleRate;
+    sr = opts.sampleRate;
+  }
+  try {
+    const mono = toMono(pcm, sr);
+    data = mono.data;
+    sr = mono.sampleRate;
+  } catch (e) {
+    void e;
+    return null;
+  }
+  if (!sr || sr <= 0 || !data || data.length < 4) return null;
+
+  const minFreq = opts.minFreq ?? 60;
+  const maxFreq = opts.maxFreq ?? 1200;
+  const threshold = opts.threshold ?? 0.15;
+  const silenceRms = opts.silenceRms ?? 0.01;
+  const minConfidence = opts.minConfidence ?? 0.7;
+  if (minFreq <= 0 || maxFreq <= minFreq) return null;
+
+  // 去均值并计算 RMS 判定静音
+  let mean = 0;
+  for (let i = 0; i < data.length; i++) mean += data[i];
+  mean /= data.length;
+
+  let energy = 0;
+  const x = new Float32Array(data.length);
+  for (let i = 0; i < data.length; i++) {
+    const v = data[i] - mean;
+    x[i] = v;
+    energy += v * v;
+  }
+  const rms = Math.sqrt(energy / x.length);
+  if (!Number.isFinite(rms) || rms < silenceRms) return null;
+
+  const minLag = Math.max(2, Math.floor(sr / maxFreq));
+  const halfLen = Math.floor(x.length / 2);
+  const maxLag = Math.min(halfLen, Math.ceil(sr / minFreq));
+  if (maxLag <= minLag + 1) return null;
+
+  // 积分窗口长度：限制上限保证实时性能，同时覆盖至少 2 个周期
+  const winLen = Math.min(opts.windowSize ?? 2048, x.length - maxLag - 1);
+  if (winLen < 2) return null;
+
+  // 1) YIN 差分函数 d(tau)
+  const diff = new Float32Array(maxLag + 2);
+  for (let tau = 1; tau <= maxLag + 1 && tau + winLen <= x.length; tau++) {
+    let sum = 0;
+    for (let j = 0; j < winLen; j++) {
+      const delta = x[j] - x[j + tau];
+      sum += delta * delta;
+    }
+    diff[tau] = sum;
+  }
+
+  // 2) 累积均值归一化差分函数 CMNDF(tau)
+  const cmndf = new Float32Array(maxLag + 2);
+  cmndf[0] = 1;
+  let runningSum = 0;
+  for (let tau = 1; tau <= maxLag + 1; tau++) {
+    runningSum += diff[tau];
+    cmndf[tau] = runningSum > 0 ? (diff[tau] * tau) / runningSum : 1;
+  }
+
+  // 3) 阈值首谷搜索（避免倍频/半频误判）
+  let bestTau = -1;
+  for (let tau = minLag; tau <= maxLag; tau++) {
+    if (cmndf[tau] < threshold) {
+      while (tau + 1 <= maxLag && cmndf[tau + 1] < cmndf[tau]) {
+        tau++;
+      }
+      bestTau = tau;
+      break;
+    }
+  }
+  if (bestTau === -1) {
+    let minVal = Infinity;
+    for (let tau = minLag; tau <= maxLag; tau++) {
+      if (cmndf[tau] < minVal) {
+        minVal = cmndf[tau];
+        bestTau = tau;
+      }
+    }
+  }
+  if (bestTau <= 0) return null;
+
+  const confidence = Math.max(0, Math.min(1, 1 - cmndf[bestTau]));
+  if (confidence < minConfidence) return null;
+
+  // 4) 抛物线插值亚采样点细化周期
+  let refinedTau = bestTau;
+  if (bestTau > 0 && bestTau + 1 < cmndf.length) {
+    const a = cmndf[bestTau - 1];
+    const b = cmndf[bestTau];
+    const c = cmndf[bestTau + 1];
+    const denom = 2 * (a - 2 * b + c);
+    if (Math.abs(denom) > 1e-12) {
+      const delta = (a - c) / denom;
+      if (Math.abs(delta) < 1) {
+        refinedTau = bestTau + delta;
+      }
+    }
+  }
+  if (refinedTau <= 0) return null;
+
+  const freqHz = sr / refinedTau;
+  if (!Number.isFinite(freqHz) || freqHz < minFreq || freqHz > maxFreq) return null;
+
+  const midiFloat = 69 + 12 * Math.log2(freqHz / 440);
+  const midi = Math.round(midiFloat);
+  const centsOff = Math.round((midiFloat - midi) * 1000) / 10;
+  const noteName = NOTE_NAMES[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1);
+
+  return {
+    freqHz,
+    midi,
+    noteName,
+    centsOff,
+    confidence,
+  };
+}
+
 // 估计音高（基频 Hz）：对 PCM 分帧做自相关基频估计，取中值基频。
 // 无音高信号（打击乐/噪声/静音）或超范围时返回 null。纯 JS 兜底（AUBIO_READY=false）。
 export function extractPitch(pcm, { sampleRate, opts = {} } = {}) {

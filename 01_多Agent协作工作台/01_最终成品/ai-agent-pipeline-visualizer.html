@@ -60,7 +60,15 @@
   .seg-btn:hover{color:var(--text)}
   .seg-btn.active{background:var(--bad-soft);color:var(--bad)}
   .seg-btn.active[data-fail="0"]{background:var(--ok-soft);color:var(--ok)}
-  .seg-btn:focus-visible,.btn-play:focus-visible,.btn-ghost:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .seg-btn.active[data-mode="trace"]{background:var(--accent-soft);color:var(--accent)}
+  .btn-file{
+    display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--line-strong);cursor:pointer;
+    background:var(--surface);color:var(--text-dim);font-family:var(--font);font-size:12px;
+    padding:7px 12px;border-radius:10px;transition:all .18s;white-space:nowrap;
+  }
+  .btn-file:hover{color:var(--accent);border-color:var(--accent)}
+  .btn-file input{display:none}
+  .seg-btn:focus-visible,.btn-play:focus-visible,.btn-ghost:focus-visible,.btn-file:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .seg-hint{font-size:11px;color:var(--text-faint);margin-right:2px;white-space:nowrap}
   .divider{width:1px;height:24px;background:var(--line)}
   .btn-play{
@@ -219,6 +227,70 @@
   .tools{display:flex;flex-wrap:wrap;gap:6px}
   .tool-chip{font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--accent-soft);border:1px solid rgba(224,164,94,.22);padding:4px 10px;border-radius:99px}
 
+  /* ---------- Trace Inspector ---------- */
+  .trace-panel{
+    display:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:16px 20px 18px;flex-direction:column;gap:14px;box-shadow:0 16px 40px rgba(0,0,0,.28);
+  }
+  .trace-panel.open{display:flex}
+  .trace-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .trace-title{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:650;color:var(--text)}
+  .trace-badge{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid rgba(224,164,94,.28);padding:2px 9px;border-radius:99px}
+  .trace-meta{font-family:var(--mono);font-size:11.5px;color:var(--text-faint);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .trace-nav{display:flex;align-items:center;gap:6px}
+  .trace-step-btn{
+    border:1px solid var(--line-strong);background:var(--surface2);color:var(--text-dim);cursor:pointer;
+    font-family:var(--font);font-size:11.5px;padding:4px 10px;border-radius:7px;transition:all .15s;
+  }
+  .trace-step-btn:hover:not(:disabled){color:var(--text);border-color:var(--accent)}
+  .trace-step-btn:disabled{opacity:.38;cursor:not-allowed}
+  .trace-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+  .trace-chip{
+    flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+    background:var(--surface2);border:1px solid var(--line);border-radius:9px;
+    padding:6px 10px;cursor:pointer;transition:all .16s;min-width:96px;text-align:left;
+  }
+  .trace-chip:hover{border-color:#4a5266}
+  .trace-chip.current{border-color:var(--accent);background:rgba(224,164,94,.1)}
+  .trace-chip.bad{border-color:rgba(215,106,95,.5)}
+  .trace-chip.bad.current{background:var(--bad-soft);border-color:var(--bad)}
+  .trace-chip.warn{border-color:rgba(224,164,94,.55)}
+  .trace-chip .tc-top{font-family:var(--mono);font-size:10px;color:var(--text-faint);display:flex;justify-content:space-between;width:100%}
+  .trace-chip .tc-lbl{font-size:11.5px;font-weight:600;color:var(--text);white-space:nowrap}
+  .trace-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}
+  .trace-card{
+    background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+    display:flex;flex-direction:column;gap:8px;min-width:0;
+  }
+  .trace-card h4{font-size:11px;font-weight:650;letter-spacing:.08em;color:var(--text-faint);display:flex;align-items:center;justify-content:space-between}
+  .trace-ev-type{font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+  .trace-ev-type.bad{background:var(--bad-soft);color:var(--bad)}
+  .trace-ev-type.ok{background:var(--ok-soft);color:var(--ok)}
+  .trace-msg{font-size:12.5px;color:var(--text);line-height:1.55}
+  .trace-kv{font-family:var(--mono);font-size:11px;color:var(--text-dim);display:flex;flex-wrap:wrap;gap:6px 12px}
+  .trace-kv b{color:var(--text);font-weight:600}
+  .trace-alert{
+    margin-top:2px;padding:8px 10px;border-radius:8px;font-size:11.5px;line-height:1.55;
+    background:var(--bad-soft);border:1px solid rgba(215,106,95,.35);color:#f3b5ae;
+  }
+  .trace-alert.warn{background:var(--accent-soft);border-color:rgba(224,164,94,.38);color:#f0cf9e}
+  .trace-alert ul{margin:4px 0 0 16px;padding:0}
+  .score-row{display:grid;grid-template-columns:92px 1fr 44px;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--text-dim)}
+  .score-bar{height:6px;background:#252a36;border-radius:99px;overflow:hidden}
+  .score-fill{height:100%;border-radius:99px;background:var(--ok);transition:width .25s ease}
+  .score-fill.pen{background:var(--bad)}
+  .score-fill.hist{background:var(--accent)}
+  .skip-pill{font-family:var(--mono);font-size:10.5px;color:#f3b5ae;background:var(--bad-soft);border:1px solid rgba(215,106,95,.25);padding:2px 7px;border-radius:6px;display:inline-block;margin-top:2px}
+  .cost-bars{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+  .cost-item{display:flex;flex-direction:column;gap:4px}
+  .cost-lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--text-dim)}
+  .cost-lbl strong{color:var(--text)}
+  .cost-track{height:8px;background:#252a36;border-radius:99px;overflow:hidden}
+  .cost-fill{height:100%;border-radius:99px;transition:width .3s ease}
+  .cost-fill.actual{background:var(--ok)}
+  .cost-fill.base{background:#5b6474}
+  .saving-tag{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--ok);background:var(--ok-soft);border:1px solid rgba(127,176,105,.3);padding:3px 9px;border-radius:99px;align-self:flex-start}
+
   /* ---------- Stats ---------- */
   .stats{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
   .stat{padding:16px 22px;position:relative}
@@ -236,6 +308,7 @@
     .stats{grid-template-columns:repeat(3,1fr)}
     .stat:nth-child(4){border-left:0}
     .stat:nth-child(n+4){border-top:1px solid var(--line)}
+    .trace-grid{grid-template-columns:1fr}
   }
   @media (max-width:720px){
     .stats{grid-template-columns:repeat(2,1fr)}
@@ -265,11 +338,16 @@
       </div>
     </div>
     <div class="controls">
-      <span class="seg-hint">质量审核判定</span>
-      <div class="seg" role="radiogroup" aria-label="质量审核模式" title="选择审核判定结果，影响回退动画">
-        <button class="seg-btn active" data-fail="0" role="radio" aria-checked="true">通过</button>
-        <button class="seg-btn" data-fail="1" role="radio" aria-checked="false">不通过</button>
+      <span class="seg-hint">运行模式</span>
+      <div class="seg" role="radiogroup" aria-label="流水线运行模式" title="选择模拟判定或真实内核事件流回放">
+        <button class="seg-btn active" data-fail="0" data-mode="sim" role="radio" aria-checked="true">通过</button>
+        <button class="seg-btn" data-fail="1" data-mode="sim" role="radio" aria-checked="false">不通过</button>
+        <button class="seg-btn" data-mode="trace" role="radio" aria-checked="false">真实回放 (Trace)</button>
       </div>
+      <label class="btn-file" title="从本地加载 bus.py 导出的 JSONL 事件流">
+        <input type="file" id="traceFileInput" accept=".jsonl,.json,.txt">
+        载入 .jsonl
+      </label>
       <div class="divider"></div>
       <button class="btn-play" id="playBtn" aria-label="播放流水线动画">
         <span class="btn-ic" id="playIc"><svg viewBox="0 0 16 16"><path d="M4.5 2.8 L13 8 L4.5 13.2 Z"/></svg></span>
@@ -460,6 +538,52 @@
     </div>
   </main>
 
+  <!-- ================= Kernel Trace Inspector ================= -->
+  <section class="trace-panel" id="tracePanel" aria-label="真实内核事件流回放面板">
+    <div class="trace-head">
+      <div class="trace-title">
+        <span>真实内核事件流回放</span>
+        <span class="trace-badge" id="traceSourceBadge">sample_run_trace.jsonl · 14 events</span>
+      </div>
+      <div class="trace-meta">
+        <span id="traceCursorTxt">Step 0 / 14</span>
+        <div class="trace-nav">
+          <button class="trace-step-btn" id="tracePrevBtn" type="button">← 上一步</button>
+          <button class="trace-step-btn" id="traceNextBtn" type="button">下一步 →</button>
+        </div>
+      </div>
+    </div>
+    <div class="trace-strip" id="traceStrip"></div>
+    <div class="trace-grid">
+      <div class="trace-card">
+        <h4><span>当前事件 · Event Schema</span><span class="trace-ev-type" id="trEvType">ready</span></h4>
+        <div class="trace-msg" id="trEvMsg">点击「播放」或上方任意事件节点，逐步回放 event.py / router.py / taskcard.py / bus.py 的真实执行流。</div>
+        <div class="trace-kv" id="trEvKv"></div>
+        <div id="trAlertBox"></div>
+      </div>
+      <div class="trace-card">
+        <h4><span>确定性路由打分 · router.py</span><span id="trRouteScore" style="font-family:var(--mono);color:var(--accent)">—</span></h4>
+        <div id="trRouteBody" style="font-size:12px;color:var(--text-faint)">等待进入路由事件（task_assigned）…</div>
+      </div>
+      <div class="trace-card">
+        <h4><span>耗时与成本对比 · 免费路由 vs 全高端基线</span><span id="trElapsed" style="font-family:var(--mono);color:var(--text)">0.0s</span></h4>
+        <div class="cost-bars">
+          <div class="cost-item">
+            <div class="cost-lbl"><span>实际成本 (Free Worker 混合路由)</span><strong id="trCostActual">$0.000</strong></div>
+            <div class="cost-track"><div class="cost-fill actual" id="trCostActualBar" style="width:0%"></div></div>
+          </div>
+          <div class="cost-item">
+            <div class="cost-lbl"><span>基线成本 (全高端模型估算)</span><strong id="trCostBase">$0.000</strong></div>
+            <div class="cost-track"><div class="cost-fill base" id="trCostBaseBar" style="width:0%"></div></div>
+          </div>
+        </div>
+        <span class="saving-tag" id="trSavingTag">成本节省 —</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Stats ================= -->
+
   <!-- ================= Stats ================= -->
   <footer class="stats">
     <div class="stat">
@@ -473,14 +597,14 @@
       <div class="stat-sub">3 路同时执行</div>
     </div>
     <div class="stat">
-      <div class="stat-label">预估耗时</div>
+      <div class="stat-label" id="st-time-lbl">预估耗时</div>
       <div class="stat-value" id="st-time">—<span class="unit">min</span></div>
-      <div class="stat-sub">首轮通过 ≈ 4.2</div>
+      <div class="stat-sub" id="st-time-sub">首轮通过 ≈ 4.2</div>
     </div>
     <div class="stat">
       <div class="stat-label">Token 用量</div>
       <div class="stat-value" id="st-tokens">—</div>
-      <div class="stat-sub">输入 + 输出合计</div>
+      <div class="stat-sub" id="st-tokens-sub">输入 + 输出合计</div>
     </div>
     <div class="stat score">
       <div class="stat-label">质量评分</div>
@@ -616,6 +740,236 @@
   }
   function clearParticles(){ particles.forEach(p=>p.c.remove()); particles.length = 0; }
 
+  /* ---------------- Embedded Real Trace (exported by scripts/generate_sample_trace.py) ---------------- */
+  const DEFAULT_TRACE_EVENTS = [
+    {"event_id": "b8949a40-c7e4-4601-98cb-25db777e04f3", "task_id": "t-20261225-001", "project_id": "workbench-replay", "agent_id": "workbench", "role": "orchestrator", "model_id": "system", "event_type": "task_created", "status": "ok", "timestamp": "2026-12-25T10:00:00+08:00", "message": "创建任务卡 t-20261225-001：实现多维事件过滤器并补全边界校验", "artifacts": [], "requires_action": false, "parent_event_id": null, "extra": {"stage": "plan", "round": 1, "trust_mode": "developer", "acceptance": ["支持按 event_type/agent_id/status 组合过滤", "空输入与非法时间戳不崩溃", "unittest 退出码为 0"], "elapsed_ms": 120, "cost_usd": 0.0, "baseline_cost_usd": 0.0, "tokens": 0}},
+    {"event_id": "197c0283-887b-47dc-a53b-39936b611ee6", "task_id": "t-20261225-001", "project_id": "workbench-replay", "agent_id": "router", "role": "planner", "model_id": "workbuddy:deepseek-v4-pro", "event_type": "task_assigned", "status": "ok", "timestamp": "2026-12-25T10:00:02+08:00", "message": "路由规划师 → workbuddy:deepseek-v4-pro（确定性得分 0.6473，已跳过限流模型 opencode/mimo-v2.5-free）", "artifacts": [], "requires_action": false, "parent_event_id": "b8949a40-c7e4-4601-98cb-25db777e04f3", "extra": {"stage": "plan", "round": 1, "routing": {"role": "planner", "selected_model": "workbuddy:deepseek-v4-pro", "cost_tier": "mid", "route_score": 0.6473, "route_breakdown": {"capability": 1.0, "health": 0.98, "history": 1.0, "cost_penalty": 0.5, "latency_penalty": 0.227}, "fallback": false, "skipped_models": [{"model_id": "opencode/mimo-v2.5-free", "status": "RATE_LIMITED", "error_rate_24h": 0.5}]}, "elapsed_ms": 8, "cost_usd": 0.0, "baseline_cost_usd": 0.0, "tokens": 0}},
+    {"event_id": "a7cf891b-df37-4720-b228-15f2a612a03f", "task_id": "t-20261225-001", "project_id": "workbench-replay", "agent_id": "planner-1", "role": "planner", "model_id": "workbuddy:deepseek-v4-pro", "event_type": "task_completed", "status": "ok", "timestamp": "2026-12-25T10:00:20+08:00", "message": "施工图完成：拆解 3 个实现步骤，定义 3 条验收门禁", "artifacts": ["~/workbench/context/PLAN.md"], "requires_action": false, "parent_event_id": "197c0283-887b-47dc-a53b-39936b611ee6", "extra": {"stage": "plan", "round": 1, "elapsed_ms": 18400, "cost_usd": 0.012, "baseline_cost_usd": 0.048, "tokens": 9200}},
+    {"event_id": "1e838af5-6e3e-422c-b454-f28e178fdf0a", "task_id": "t-20261225-001", "project_id": "workbench-replay", "agent_id": "router", "role": "coder", "model_id": "opencode/hy3-free", "event_type": "task_assigned", "status": "ok", "timestamp": "2026-12-25T10:00:22+08:00", "message": "路由实施工程师 → opencode/hy3-free（免费档，得分 0.736）", "artifacts": [], "requires_action": false, "parent_event_id": "a7cf891b-df37-4720-b228-15f2a612a03f", "extra": {"stage": "code_r1", "round": 1, "routing": {"role": "coder", "selected_model": "opencode/hy3-free", "cost_tier": "free", "route_score": 0.736, "route_breakdown": {"capability": 1.0, "health": 1.0, "history": 1.0, "cost_penalty": 0.0, "latency_penalty": 0.14}, "fallback": false, "skipped_models": [{"model_id": "opencode/mimo-v2.5-free", "status": "RATE_LIMITED", "error_rate_24h": 0.5}]}, "permission": {"perm": "write", "target": "~/workbench/src/filter.py", "allowed": true, "requires_action": false, "reason": "developer: target within allow root"}, "elapsed_ms": 6, "cost_usd": 0.0, "baseline_cost_usd": 0.0, "tokens": 0}},
+    {"event_id": "da71079c-e0ee-4a48-9b33-ab8a53427b38", "task_id": "t-20261225-001", "project_id": "workbench-replay", "agent_id": "coder-1", "role": "coder", "model_id": "opencode/hy3-free", "event_type": "task_started", "status": "running", "timestamp": "2026-12-25T10:00:23+08:00", "message": "Free Worker 开始编写事件过滤器初稿", "artifacts": [], "requires_action": false, "parent_event_id": "1e838af5-6e3e-422c-b454-f28e178fdf0a", "extra": {"stage": "code_r1", "round": 1, "elapsed_ms": 200, "cost_usd": 0.0, "baseline_cost_usd": 0.0, "tokens": 0}},
+    {"event_id": "91fa1108-6b64-4a54-8e13-eedbf2b1a64f", "task_id": "t-20261225-001", "project_id": "workbench-replay", "agent_id": "coder-1", "role": "coder", "model_id": "opencode/hy3-free", "event_type": "progress_update", "status": "ok", "timestamp": "2026-12-25T10:00:37+08:00", "message": "完成 filter_events 核心分支与基础单测（第 1 轮实现）", "artifacts": ["~/workbench/src/filter.py"], "requires_action": false, "parent_event_id": "da71079c-e0ee-4a48-9b33-ab8a53427b38", "extra": {"stage": "code_r1", "round": 1, "elapsed_ms": 14200, "cost_usd": 0.0, "baseline_cost_usd": 0.062, "tokens": 18400}},
+    {"event_id": "f2668a31-3567-4216-8204-4c5c43d1f6cb", "task_id": "t-20261225-001", "project_id": "workbench-replay", "agent_id": "router", "role": "reviewer", "model_id": "opencode/nemotron-3-ultra-free", "event_type": "task_assigned", "status": "ok", "timestamp": "2026-12-25T10:00:39+08:00", "message": "异构交叉审核 → opencode/nemotron-3-ultra-free（与 Coder 解耦，得分 0.7217）", "artifacts": [], "requires_action": false, "parent_event_id": "91fa1108-6b64-4a54-8e13-eedbf2b1a64f", "extra": {"stage": "review_r1", "round": 1, "routing": {"role": "reviewer", "selected_model": "opencode/nemotron-3-ultra-free", "cost_tier": "free", "route_score": 0.7217, "route_breakdown": {"capability": 1.0, "health": 1.0, "history": 1.0, "cost_penalty": 0.0, "latency_penalty": 0.283}, "fallback": false, "skipped_models": [{"model_id": "opencode/mimo-v2.5-free", "status": "RATE_LIMITED", "error_rate_24h": 0.5}]}, "elapsed_ms": 6, "cost_usd": 0.0, "baseline_cost_usd": 0.0, "tokens": 0}},
+    {"event_id": "f399e2f8-390d-4bf0-bef2-06b2d6623a71", "task_id": "t-20261225-001", "project_id": "workbench-replay", "agent_id": "reviewer-1", "role": "reviewer", "model_id": "opencode/nemotron-3-ultra-free", "event_type": "blocked", "status": "blocked", "timestamp": "2026-12-25T10:00:50+08:00", "message": "交叉审核发现 2 处边界遗漏，已阻断合并", "artifacts": [], "requires_action": true, "parent_event_id": "f2668a31-3567-4216-8204-4c5c43d1f6cb", "extra": {"stage": "review_r1", "round": 1, "verdict": "REJECT", "review_score": 68, "reject_reason": "边界输入未防护：空 events 列表与带时区偏移的 since 字符串比较失效", "issues": ["[P1] filter_events 未处理 since=空串/非法 ISO 时间戳，可能抛 ValueError", "[P2] 缺失 cooldown_until 边界测试（过期冷却窗口应放行）"], "elapsed_ms": 11300, "cost_usd": 0.0, "baseline_cost_usd": 0.054, "tokens": 14100}},
+    {"event_id": "814cfb4a-7b0a-4117-a80c-74cac86c8849", "task_id": "t-20261225-001", "project_id": "workbench-replay", "agent_id": "reviewer-1", "role": "reviewer", "model_id": "opencode/nemotron-3-ultra-free", "event_type": "task_failed", "status": "fail", "timestamp": "2026-12-25T10:00:51+08:00", "message": "VERDICT: REJECT — 打回 Coder 进行第 2 轮定向修复", "artifacts": [], "requires_action": false, "parent_event_id": "f399e2f8-390d-4bf0-bef2-06b2d6623a71", "extra": {"stage": "review_r1", "round": 1, "verdict": "REJECT", "elapsed_ms": 400, "cost_usd": 0.0, "baseline_cost_usd": 0.0, "tokens": 0}},
+    {"event_id": "6946e936-6515-4458-8a9a-363a62d738e3", "task_id": "t-20261225-001", "project_id": "workbench-replay", "agent_id": "coder-1", "role": "coder", "model_id": "opencode/hy3-free", "event_type": "task_started", "status": "running", "timestamp": "2026-12-25T10:00:54+08:00", "message": "第 2 轮修复：补全空输入防护、ISO 容错解析与冷却窗口单测", "artifacts": [], "requires_action": false, "parent_event_id": "814cfb4a-7b0a-4117-a80c-74cac86c8849", "extra": {"stage": "code_r2", "round": 2, "elapsed_ms": 300, "cost_usd": 0.0, "baseline_cost_usd": 0.0, "tokens": 0}},
+    {"event_id": "7b740117-8f3b-46ac-a530-76f6266bd718", "task_id": "t-20261225-001", "project_id": "workbench-replay", "agent_id": "coder-1", "role": "coder", "model_id": "opencode/hy3-free", "event_type": "task_completed", "status": "ok", "timestamp": "2026-12-25T10:01:06+08:00", "message": "二次修复完成：新增 2 条边界单测，本地 unittest 全部通过", "artifacts": ["~/workbench/src/filter.py", "~/workbench/tests/test_core.py"], "requires_action": false, "parent_event_id": "6946e936-6515-4458-8a9a-363a62d738e3", "extra": {"stage": "code_r2", "round": 2, "elapsed_ms": 12100, "cost_usd": 0.0, "baseline_cost_usd": 0.058, "tokens": 16200}},
+    {"event_id": "1b9bf658-7ef5-44c2-a830-0f0afef82d53", "task_id": "t-20261225-001", "project_id": "workbench-replay", "agent_id": "reviewer-1", "role": "reviewer", "model_id": "opencode/nemotron-3-ultra-free", "event_type": "task_completed", "status": "ok", "timestamp": "2026-12-25T10:01:15+08:00", "message": "VERDICT: PASS（96 分）— 边界遗漏已清零，进入人类放行关卡", "artifacts": [], "requires_action": false, "parent_event_id": "7b740117-8f3b-46ac-a530-76f6266bd718", "extra": {"stage": "review_r2", "round": 2, "verdict": "PASS", "review_score": 96, "elapsed_ms": 9100, "cost_usd": 0.0, "baseline_cost_usd": 0.044, "tokens": 11800}},
+    {"event_id": "1b18ec5b-5f25-4a65-8a88-341a1768625b", "task_id": "t-20261225-001", "project_id": "workbench-replay", "agent_id": "permission-gate", "role": "orchestrator", "model_id": "system", "event_type": "approval_required", "status": "waiting_human", "timestamp": "2026-12-25T10:01:17+08:00", "message": "人类关卡拦截：developer 模式禁止自动 delete 缓存文件，等待人工批准", "artifacts": [], "requires_action": true, "parent_event_id": "1b9bf658-7ef5-44c2-a830-0f0afef82d53", "extra": {"stage": "human_gate", "round": 2, "permission": {"perm": "delete", "target": "~/workbench/tmp/stale.cache", "allowed": false, "requires_action": true, "reason": "developer: delete 需批准"}, "elapsed_ms": 150, "cost_usd": 0.0, "baseline_cost_usd": 0.0, "tokens": 0}},
+    {"event_id": "8e67bf70-2a96-44e0-8e02-77d7e1a8b3b9", "task_id": "t-20261225-001", "project_id": "workbench-replay", "agent_id": "human-operator", "role": "human_gate", "model_id": "human", "event_type": "task_completed", "status": "ok", "timestamp": "2026-12-25T10:01:22+08:00", "message": "人类已批准放行：清理临时缓存并正式交付归档（全流程成本节省 95.5%）", "artifacts": ["~/workbench/sample_run_trace.jsonl", "~/workbench/tests/test_core.py"], "requires_action": false, "parent_event_id": "1b18ec5b-5f25-4a65-8a88-341a1768625b", "extra": {"stage": "deliver", "round": 2, "verdict": "APPROVED", "summary": {"total_events": 14, "rounds": 2, "total_elapsed_ms": 66580, "actual_cost_usd": 0.012, "baseline_cost_usd": 0.266, "cost_saving_pct": 95.5, "total_tokens": 69700}, "elapsed_ms": 500, "cost_usd": 0.0, "baseline_cost_usd": 0.0, "tokens": 0}}
+  ];
+
+  let traceEvents = DEFAULT_TRACE_EVENTS.slice();
+  let traceSourceName = 'sample_run_trace.jsonl';
+  let traceIndex = -1;
+  let viewMode = 'sim'; // 'sim' | 'trace'
+
+  function shortEventLabel(ev){
+    const stage = (ev.extra && ev.extra.stage) || '';
+    const map = {
+      task_created: '创建任务',
+      task_assigned: ev.role === 'planner' ? '路由规划' : (ev.role === 'coder' ? '路由开发' : '路由审核'),
+      task_started: stage === 'code_r2' ? '二次修复' : '开始执行',
+      progress_update: '初稿完成',
+      blocked: '边界打回',
+      task_failed: 'REJECT',
+      approval_required: '人类关卡',
+      task_completed: stage === 'plan' ? '规划完成' : (stage === 'code_r2' ? '修复完成' : (stage === 'review_r2' ? '复核PASS' : '批准交付'))
+    };
+    return map[ev.event_type] || ev.event_type;
+  }
+
+  function escapeHtml(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function renderTraceStrip(){
+    const strip = $('#traceStrip');
+    if(!strip) return;
+    $('#traceSourceBadge').textContent = `${traceSourceName} · ${traceEvents.length} events`;
+    strip.innerHTML = traceEvents.map((ev, i) => {
+      const cls = ['trace-chip'];
+      if(i === traceIndex) cls.push('current');
+      if(ev.event_type === 'blocked' || ev.event_type === 'task_failed' || ev.status === 'fail') cls.push('bad');
+      else if(ev.event_type === 'approval_required') cls.push('warn');
+      return `<button type="button" class="${cls.join(' ')}" data-tidx="${i}">
+        <span class="tc-top"><span>#${i+1}</span><span>${(ev.timestamp||'').slice(11,19)}</span></span>
+        <span class="tc-lbl">${escapeHtml(shortEventLabel(ev))}</span>
+      </button>`;
+    }).join('');
+    strip.querySelectorAll('.trace-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clearTimeout(state.timer); clearInterval(progTimer);
+        state.running = false; state.paused = false; setPlayUI('play');
+        applyTraceStep(Number(btn.dataset.tidx));
+      });
+    });
+    $('#traceCursorTxt').textContent = `Step ${traceIndex < 0 ? 0 : traceIndex + 1} / ${traceEvents.length}`;
+    $('#tracePrevBtn').disabled = traceIndex <= 0;
+    $('#traceNextBtn').disabled = traceIndex >= traceEvents.length - 1;
+  }
+
+  function applyTraceVisual(ev){
+    const stage = (ev.extra && ev.extra.stage) || '';
+    const role = ev.role || '';
+    if(stage === 'plan' || ev.event_type === 'task_created'){
+      setNode('coordinator', ev.event_type === 'task_completed' ? 'done' : 'active', ev.event_type === 'task_completed' ? 'done' : 'active');
+      phase(1);
+    } else if(stage === 'code_r1' || role === 'coder' && stage !== 'code_r2'){
+      setNode('coordinator','done','done');
+      ['c1','c2','c3'].forEach(id=>activateEdge(id));
+      ['collector','analyst'].forEach(id=>setNode(id,'done','done'));
+      setNode('writer', ev.event_type === 'progress_update' ? 'done' : 'active', ev.event_type === 'progress_update' ? 'done' : 'active');
+      phase(2);
+    } else if(stage === 'review_r1'){
+      ['1q','2q','3q'].forEach(id=>activateEdge(id));
+      phase(3);
+      if(ev.event_type === 'blocked' || ev.event_type === 'task_failed'){
+        setNode('reviewer','fail','fail');
+        activateEdge('q3r', true);
+        showFb(true);
+      } else {
+        setNode('reviewer','active','active');
+      }
+    } else if(stage === 'code_r2'){
+      showFb(true);
+      setNode('writer', ev.event_type === 'task_completed' ? 'done' : 'active', ev.event_type === 'task_completed' ? 'done' : 'activeRedo');
+      if(ev.event_type === 'task_completed') activateEdge('3q');
+      phase(2);
+    } else if(stage === 'review_r2'){
+      showFb(false);
+      setNode('reviewer','done','doneReview');
+      activateEdge('qd');
+      phase(3);
+    } else if(stage === 'human_gate'){
+      setNode('reviewer','done','doneReview');
+      setNode('deliverable','active','active');
+      phase(4);
+    } else if(stage === 'deliver'){
+      ['coordinator','collector','analyst','writer'].forEach(id=>setNode(id,'done','done'));
+      setNode('reviewer','done','doneReview');
+      setNode('deliverable','done','doneDeliver');
+      document.querySelectorAll('.edge').forEach(e=>{ if(e.classList.contains('active')) traceEdge(e.id.replace('e-','')); });
+      phase(5);
+    }
+  }
+
+  function applyTraceStep(idx){
+    if(idx < 0 || idx >= traceEvents.length) return;
+    // Replay node states cleanly up to idx when jumping backwards
+    if(idx < traceIndex){
+      clearParticles(); edgeActive.clear();
+      ['coordinator','collector','analyst','writer','reviewer','deliverable'].forEach(id=>setNode(id,'idle','idle'));
+      document.querySelectorAll('.edge').forEach(e=>e.classList.remove('active','dash-flow','fb-on','trace'));
+      document.querySelectorAll('.edge-label').forEach(l=>l.classList.remove('show'));
+      showFb(false);
+      for(let j=0;j<idx;j++) applyTraceVisual(traceEvents[j]);
+    }
+    traceIndex = idx;
+    const ev = traceEvents[idx];
+    const ex = ev.extra || {};
+    applyTraceVisual(ev);
+    progress((idx + 1) / traceEvents.length);
+    setStatus(`[#${idx+1}/${traceEvents.length}] ${ev.event_type} · ${ev.role} · ${ev.model_id}`);
+    log(`${ev.event_type} (${ev.role}): ${ev.message}`, (ev.event_type === 'blocked' || ev.event_type === 'task_failed') ? 'bad' : '');
+
+    // Event detail card
+    const tEl = $('#trEvType');
+    tEl.textContent = ev.event_type;
+    tEl.className = 'trace-ev-type' + ((ev.event_type==='blocked'||ev.event_type==='task_failed') ? ' bad' : (ev.event_type==='task_completed' ? ' ok' : ''));
+    $('#trEvMsg').textContent = ev.message;
+    const arts = (ev.artifacts || []).length ? `<span>产物 <b>${escapeHtml(ev.artifacts.join(', '))}</b></span>` : '';
+    $('#trEvKv').innerHTML = `<span>Role <b>${escapeHtml(ev.role)}</b></span><span>Model <b>${escapeHtml(ev.model_id)}</b></span><span>Status <b>${escapeHtml(ev.status)}</b></span>${arts}`;
+
+    let alertHtml = '';
+    if(ex.reject_reason){
+      const items = (ex.issues || []).map(x => `<li>${escapeHtml(x)}</li>`).join('');
+      alertHtml = `<div class="trace-alert"><strong>驳回原因：</strong>${escapeHtml(ex.reject_reason)}${items ? `<ul>${items}</ul>` : ''}</div>`;
+    } else if(ex.permission && !ex.permission.allowed){
+      alertHtml = `<div class="trace-alert warn"><strong>权限门拦截（taskcard.py）：</strong>${escapeHtml(ex.permission.perm)} → ${escapeHtml(ex.permission.target)}<br>${escapeHtml(ex.permission.reason)}（requires_action=true）</div>`;
+    } else if(ex.permission && ex.permission.allowed){
+      alertHtml = `<div class="trace-alert warn" style="background:var(--ok-soft);border-color:rgba(127,176,105,.35);color:#cfe4c5"><strong>权限门放行：</strong>${escapeHtml(ex.permission.perm)} → ${escapeHtml(ex.permission.target)}</div>`;
+    }
+    $('#trAlertBox').innerHTML = alertHtml;
+
+    // Last routing decision up to current idx
+    let lastRouting = null;
+    for(let j=idx;j>=0;j--){
+      if(traceEvents[j].extra && traceEvents[j].extra.routing){ lastRouting = traceEvents[j].extra.routing; break; }
+    }
+    if(lastRouting){
+      const bd = lastRouting.route_breakdown || {};
+      const skipped = (lastRouting.skipped_models || []).map(m =>
+        `<span class="skip-pill">已降级跳过: ${escapeHtml(m.model_id)} (${escapeHtml(m.status)}, err=${m.error_rate_24h})</span>`
+      ).join(' ');
+      $('#trRouteScore').textContent = `score = ${lastRouting.route_score}`;
+      $('#trRouteBody').innerHTML = `
+        <div class="trace-kv" style="margin-bottom:6px">
+          <span>Role <b>${escapeHtml(lastRouting.role)}</b></span>
+          <span>Selected <b>${escapeHtml(lastRouting.selected_model)}</b></span>
+          <span>Tier <b>${escapeHtml(lastRouting.cost_tier)}</b></span>
+        </div>
+        <div class="score-row"><span>+capability</span><div class="score-bar"><div class="score-fill" style="width:${(bd.capability||0)*100}%"></div></div><span>${bd.capability ?? 0}</span></div>
+        <div class="score-row"><span>+health</span><div class="score-bar"><div class="score-fill" style="width:${(bd.health||0)*100}%"></div></div><span>${bd.health ?? 0}</span></div>
+        <div class="score-row"><span>+history</span><div class="score-bar"><div class="score-fill hist" style="width:${(bd.history||0)*100}%"></div></div><span>${bd.history ?? 0}</span></div>
+        <div class="score-row"><span>−cost_pen</span><div class="score-bar"><div class="score-fill pen" style="width:${(bd.cost_penalty||0)*100}%"></div></div><span>${bd.cost_penalty ?? 0}</span></div>
+        <div class="score-row"><span>−latency_pen</span><div class="score-bar"><div class="score-fill pen" style="width:${(bd.latency_penalty||0)*100}%"></div></div><span>${bd.latency_penalty ?? 0}</span></div>
+        ${skipped ? `<div style="margin-top:6px">${skipped}</div>` : ''}
+      `;
+    }
+
+    // Cumulative duration / tokens / cost
+    let sumMs = 0, sumActual = 0, sumBase = 0, sumTokens = 0, lastReviewScore = null;
+    for(let j=0;j<=idx;j++){
+      const ej = traceEvents[j].extra || {};
+      sumMs += Number(ej.elapsed_ms || 0);
+      sumActual += Number(ej.cost_usd || 0);
+      sumBase += Number(ej.baseline_cost_usd || 0);
+      sumTokens += Number(ej.tokens || 0);
+      if(ej.review_score != null) lastReviewScore = ej.review_score;
+    }
+    const saving = sumBase > 0 ? ((1 - sumActual / sumBase) * 100) : 0;
+    $('#trElapsed').textContent = `${(sumMs/1000).toFixed(1)}s`;
+    $('#trCostActual').textContent = `$${sumActual.toFixed(3)}`;
+    $('#trCostBase').textContent = `$${sumBase.toFixed(3)}`;
+    const maxC = Math.max(sumBase, sumActual, 0.01);
+    $('#trCostActualBar').style.width = `${Math.min(100, (sumActual/maxC)*100)}%`;
+    $('#trCostBaseBar').style.width = `${Math.min(100, (sumBase/maxC)*100)}%`;
+    $('#trSavingTag').textContent = sumBase > 0 ? `成本节省 ${saving.toFixed(1)}%` : '成本节省 —';
+
+    // Update footer stats cleanly
+    $('#st-nodes').textContent = `${idx + 1}/${traceEvents.length}`;
+    $('#st-branches').textContent = `${(ex.round || 1)} 轮`;
+    $('#st-time-lbl').textContent = '累计耗时';
+    $('#st-time').innerHTML = `${(sumMs/1000).toFixed(1)}<span class="unit">s</span>`;
+    $('#st-time-sub').textContent = `真实回放 · ${traceSourceName}`;
+    $('#st-tokens').textContent = sumTokens.toLocaleString('en-US');
+    $('#st-tokens-sub').textContent = `实际 $${sumActual.toFixed(3)} / 基线 $${sumBase.toFixed(3)}`;
+    if(lastReviewScore != null){
+      $('#st-score').textContent = String(lastReviewScore);
+      $('#st-score-sub').textContent = lastReviewScore >= 90 ? '复核通过门禁评分' : '首轮驳回评分';
+      ringOffset(lastReviewScore);
+    }
+
+    renderTraceStrip();
+  }
+
+  function startTraceRun(){
+    clearTimeout(state.timer); clearInterval(progTimer);
+    clearParticles(); edgeActive.clear();
+    ['coordinator','collector','analyst','writer','reviewer','deliverable'].forEach(id=>setNode(id,'idle','idle'));
+    document.querySelectorAll('.edge').forEach(e=>e.classList.remove('active','dash-flow','fb-on','trace'));
+    document.querySelectorAll('.edge-label').forEach(l=>l.classList.remove('show'));
+    showFb(false); resetStats();
+    $('#log').innerHTML = '';
+    traceIndex = -1;
+    state.queue = traceEvents.map((_, i) => ({ d: i === 0 ? 0 : (reduced ? 0 : 950), fn: () => applyTraceStep(i) }));
+    state.total = Math.max(1, (traceEvents.length - 1) * 950);
+    state.runStart = performance.now();
+    state.running = true; state.paused = false; state.finished = false;
+    setPlayUI('pause');
+    schedule();
+  }
+
   /* ---------------- Timeline ---------------- */
   const PASS = [
     { t:0,    fn:()=>{ setNode('coordinator','active','active'); phase(1); setStatus('任务拆解 · 团队协调者运行中'); log('需求已接收：生成《新能源行业研报》'); } },
@@ -655,6 +1009,7 @@
     state.timer = setTimeout(() => { state.current.fn(); schedule(); }, d);
   }
   function startRun(){
+    if(viewMode === 'trace'){ startTraceRun(); return; }
     clearTimeout(state.timer);
     clearInterval(progTimer);
     clearParticles(); edgeActive.clear();
@@ -697,10 +1052,18 @@
     phase(0); setStatus('就绪 — 点击 ▶ 播放观看流水线执行');
     progress(0); setPlayUI('play'); resetStats();
     $('#log').innerHTML = '';
+    traceIndex = -1;
+    if(viewMode === 'trace') renderTraceStrip();
   }
   function finishRun(){
     clearInterval(progTimer);
     state.running = false; state.paused = false; state.finished = true;
+    if(viewMode === 'trace'){
+      phase(5); progress(1);
+      setStatus(`真实回放完成 · 共 ${traceEvents.length} 条内核事件`);
+      setPlayUI('replay');
+      return;
+    }
     setNode('coordinator','done','done');
     setNode('collector','done','done');
     setNode('analyst','done','done');
@@ -830,7 +1193,43 @@
   document.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.seg-btn').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-checked','false'); });
     b.classList.add('active'); b.setAttribute('aria-checked','true');
+    viewMode = b.dataset.mode === 'trace' ? 'trace' : 'sim';
+    $('#tracePanel').classList.toggle('open', viewMode === 'trace');
+    resetRun();
+    if(viewMode === 'trace'){
+      renderTraceStrip();
+      applyTraceStep(0);
+    } else {
+      $('#st-time-lbl').textContent = '预估耗时';
+      $('#st-time-sub').textContent = '首轮通过 ≈ 4.2';
+      $('#st-tokens-sub').textContent = '输入 + 输出合计';
+    }
   }));
+  $('#tracePrevBtn').addEventListener('click', () => {
+    if(traceIndex > 0) applyTraceStep(traceIndex - 1);
+  });
+  $('#traceNextBtn').addEventListener('click', () => {
+    if(traceIndex < traceEvents.length - 1) applyTraceStep(traceIndex + 1);
+  });
+  $('#traceFileInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const lines = String(reader.result || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const parsed = lines.map(l => JSON.parse(l));
+        if(!parsed.length) throw new Error('empty jsonl');
+        traceEvents = parsed;
+        traceSourceName = file.name;
+        const traceBtn = document.querySelector('.seg-btn[data-mode="trace"]');
+        if(traceBtn) traceBtn.click();
+      } catch (err) {
+        setStatus('载入 JSONL 失败：请确认每行均为合法 Event JSON');
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  });
   document.querySelectorAll('.node').forEach(n => {
     n.addEventListener('click', () => openPanel(n.dataset.node));
     n.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPanel(n.dataset.node); } });

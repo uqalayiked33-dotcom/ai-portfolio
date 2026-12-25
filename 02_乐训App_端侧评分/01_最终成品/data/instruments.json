@@ -1,0 +1,76 @@
+{
+  "version": 3,
+  "description": "乐训 v1 乐器预设（与 src/instrument/instrument.js 内嵌默认镜像；浏览器端优先 fetch 本文件，失败回退内嵌）。v1 含打击乐(percussion) + 管乐(pitched, M2 音准训练启用)。",
+  "presets": [
+    {
+      "id": "bass_drum",
+      "label": "大鼓",
+      "type": "percussion",
+      "onsetParams": { "thresholdMultiplier": 1.0, "cymbalMode": false, "minIntervalMs": 80 },
+      "dimensions": ["rhythm", "speed", "completeness", "dynamics"]
+    },
+    {
+      "id": "snare",
+      "label": "小军鼓",
+      "type": "percussion",
+      "onsetParams": { "thresholdMultiplier": 1.0, "cymbalMode": false, "minIntervalMs": 60 },
+      "dimensions": ["rhythm", "speed", "completeness", "dynamics"]
+    },
+    {
+      "id": "cymbal",
+      "label": "军镲",
+      "type": "percussion",
+      "onsetParams": { "thresholdMultiplier": 0.9, "cymbalMode": true, "minIntervalMs": 150 },
+      "dimensions": ["rhythm", "speed", "completeness", "dynamics"]
+    },
+    {
+      "id": "clap",
+      "label": "拍手",
+      "type": "percussion",
+      "onsetParams": { "thresholdMultiplier": 0.9, "cymbalMode": true, "minIntervalMs": 80 },
+      "dimensions": ["rhythm", "speed", "completeness", "dynamics"]
+    },
+    {
+      "id": "table",
+      "label": "拍桌/拍腿",
+      "type": "percussion",
+      "onsetParams": { "thresholdMultiplier": 1.0, "cymbalMode": false, "minIntervalMs": 80 },
+      "dimensions": ["rhythm", "speed", "completeness", "dynamics"]
+    },
+    {
+      "id": "trumpet",
+      "label": "小号",
+      "type": "pitched",
+      "onsetParams": { "thresholdMultiplier": 1.0, "cymbalMode": false, "minIntervalMs": 60 },
+      "dimensions": ["pitch", "rhythm", "speed", "completeness"]
+    },
+    {
+      "id": "trombone",
+      "label": "次中音长号",
+      "type": "pitched",
+      "onsetParams": { "thresholdMultiplier": 1.0, "cymbalMode": false, "minIntervalMs": 60 },
+      "dimensions": ["pitch", "rhythm", "speed", "completeness"]
+    },
+    {
+      "id": "euphonium",
+      "label": "上低音号",
+      "type": "pitched",
+      "onsetParams": { "thresholdMultiplier": 1.0, "cymbalMode": false, "minIntervalMs": 60 },
+      "dimensions": ["pitch", "rhythm", "speed", "completeness"]
+    },
+    {
+      "id": "saxophone",
+      "label": "萨克斯",
+      "type": "pitched",
+      "onsetParams": { "thresholdMultiplier": 1.0, "cymbalMode": false, "minIntervalMs": 60 },
+      "dimensions": ["pitch", "rhythm", "speed", "completeness"]
+    },
+    {
+      "id": "clarinet",
+      "label": "黑管",
+      "type": "pitched",
+      "onsetParams": { "thresholdMultiplier": 1.0, "cymbalMode": false, "minIntervalMs": 60 },
+      "dimensions": ["pitch", "rhythm", "speed", "completeness"]
+    }
+  ]
+}

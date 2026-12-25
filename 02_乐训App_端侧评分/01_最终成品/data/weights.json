@@ -1,0 +1,90 @@
+{
+  "version": 2,
+  "description": "乐训 v1 评分权重与阈值（按乐器发音类型分流；确定性数学，零运行时依赖）。SCHEMA_VERSION=2。",
+  "instrumentTypes": {
+    "percussion": {
+      "label": "打击乐·无固定音高（v1）",
+      "tolerance_ms": 40,
+      "dimensions": {
+        "rhythm": {
+          "label": "节奏",
+          "weight": 0.40,
+          "unit": "ms",
+          "tolerance_ms": 40,
+          "penalty_per_ms": 1,
+          "formula": "errMs = RMS(检测-onset 与最近节拍网格点的时差, ms); score = clamp(100 - max(0, errMs - tolerance_ms) * penalty_per_ms, 0, 100)",
+          "note": "T5 标定：tolerance_ms=40, penalty_per_ms=1"
+        },
+        "tempo": {
+          "label": "速度稳定性",
+          "weight": 0.25,
+          "unit": "bpm_variance",
+          "k": 2,
+          "formula": "瞬时 BPM = 60/相邻 onset 间隔，剔除 <30 或 >300 离群后求标准差 bpmStd；score = clamp(100 - bpmStd * k, 0, 100)",
+          "note": "T5 标定：k=2"
+        },
+        "completeness": {
+          "label": "完整性",
+          "weight": 0.20,
+          "unit": "onset_coverage",
+          "window_ms": 40,
+          "formula": "网格点 window_ms 内命中数 / 网格点数 * 100；window_ms 默认等于 rhythm.tolerance_ms",
+          "note": "T5 标定：window_ms = rhythm.tolerance_ms = 40"
+        },
+        "dynamics": {
+          "label": "力度",
+          "weight": 0.15,
+          "unit": "loudness_consistency",
+          "consistency_k": 1.5,
+          "formula": "v1 仅评段落内响度一致性：cv = std(onsetLoudness)/mean(onsetLoudness)；score = clamp(100 - consistency_k * cv * 100, 0, 100)。目标吻合度（组分B）留待曲库具备力度标记后启用。",
+          "note": "v1 新增维度；一致性系数 consistency_k 经验默认 1.5"
+        }
+      }
+    },
+    "pitched": {
+      "label": "管乐·有固定音高（后续版本预留）",
+      "tolerance_ms": 40,
+      "dimensions": {
+        "pitch": {
+          "label": "音准",
+          "weight": 0.30,
+          "unit": "cents",
+          "full_score_threshold": 5,
+          "penalty_per_unit": 4,
+          "formula": "score = clamp(100 - |cents| * 4, 0, 100); |cents| <= 5 得满分",
+          "note": "预留：v1 不评管乐"
+        },
+        "rhythm": {
+          "label": "节奏",
+          "weight": 0.30,
+          "unit": "ms",
+          "tolerance_ms": 40,
+          "penalty_per_ms": 1,
+          "formula": "同打击乐 rhythm",
+          "note": "预留"
+        },
+        "tempo": {
+          "label": "速度稳定性",
+          "weight": 0.20,
+          "unit": "bpm_variance",
+          "k": 2,
+          "formula": "同打击乐 tempo",
+          "note": "预留"
+        },
+        "completeness": {
+          "label": "完整性",
+          "weight": 0.20,
+          "unit": "onset_coverage",
+          "window_ms": 40,
+          "formula": "同打击乐 completeness",
+          "note": "预留"
+        }
+      }
+    }
+  },
+  "thresholds": {
+    "pass": 60,
+    "good": 80,
+    "excellent": 90
+  }
+}

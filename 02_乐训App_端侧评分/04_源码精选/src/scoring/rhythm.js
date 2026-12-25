@@ -252,9 +252,9 @@ function buildPlan({ rhythmScore, speedScore, completenessScore, dynamicsScore, 
     { key: "speed", score: speedScore },
     { key: "completeness", score: completenessScore },
   ];
-  if (instrumentType === "pitched") {
-    dims.push({ key: "pitch", score: pitchScore }); // 管乐：音准纳入最弱维度排序
-  } else {
+  if (instrumentType === "pitched" && Number.isFinite(pitchScore)) {
+    dims.push({ key: "pitch", score: pitchScore }); // 管乐：仅在有有效音准分时纳入最弱维度排序
+  } else if (instrumentType !== "pitched") {
     dims.push({ key: "dynamics", score: dynamicsScore });
   }
   dims.sort((a, b) => a.score - b.score);
@@ -318,10 +318,25 @@ export function scoreRhythm(input) {
       ? null
       : dynamicsScore(onsetLoudness || [], { consistency_k: dynCfg.consistency_k ?? 1.5 });
 
-  // 音准：v1 仅打击乐不评（pitch 恒 null）；pitched 路径预留，从 input.pitch 取原始分。
-  // 提前在此计算，供下方 buildPlan 使用（修复原先在 buildPlan 之后声明导致的 TDZ 报错）。
-  const pitchRaw =
-    instrumentType === "pitched" && typeof input.pitch === "number" ? input.pitch : null;
+  // 音准：v1 仅打击乐不评（pitch 恒 null）；pitched 路径支持直接传入数值分，
+  // 或传入 detectPitch 返回的 { centsOff, confidence } 对象自动换算为 0–100 分。
+  // 无有效单音时为 null，后续聚合优雅降级按三维度归一化。
+  const pitchCfg = W.pitch || { weight: 0.3, full_score_threshold: 5, penalty_per_unit: 4 };
+  let pitchRaw = null;
+  if (instrumentType === "pitched") {
+    if (typeof input.pitch === "number" && Number.isFinite(input.pitch)) {
+      pitchRaw = clamp(input.pitch, 0, 100);
+    } else if (
+      input.pitch &&
+      typeof input.pitch === "object" &&
+      typeof input.pitch.centsOff === "number" &&
+      Number.isFinite(input.pitch.centsOff)
+    ) {
+      const fullThr = pitchCfg.full_score_threshold ?? 5;
+      const pen = pitchCfg.penalty_per_unit ?? 4;
+      pitchRaw = clamp(100 - Math.max(0, Math.abs(input.pitch.centsOff) - fullThr) * pen, 0, 100);
+    }
+  }
   const dimPitch = pitchRaw == null ? null : Math.round(pitchRaw);
 
   // 结构化错误清单
@@ -365,13 +380,24 @@ export function scoreRhythm(input) {
   // 各类型权重和 = 1，直接加权和即可，不必再除。
   let total;
   if (instrumentType === "pitched") {
-    // 音准 .30 / 节奏 .30 / 速度 .20 / 完整性 .20（dynamics 不评、置 null）
-    total = Math.round(
-      dimPitch * (W.pitch?.weight ?? 0.3) +
-        dimRhythm * (W.rhythm?.weight ?? 0.3) +
-        dimSpeed * (W.tempo?.weight ?? 0.2) +
-        dimCompleteness * (W.completeness?.weight ?? 0.2)
-    );
+    if (dimPitch != null) {
+      // 音准 .30 / 节奏 .30 / 速度 .20 / 完整性 .20（dynamics 不评、置 null）
+      total = Math.round(
+        dimPitch * (pitchCfg.weight ?? 0.3) +
+          dimRhythm * (W.rhythm?.weight ?? 0.3) +
+          dimSpeed * (W.tempo?.weight ?? 0.2) +
+          dimCompleteness * (W.completeness?.weight ?? 0.2)
+      );
+    } else {
+      // 无有效单音：优雅降级按三已评维度（节奏/速度/完整性）权重归一化
+      const wR = W.rhythm?.weight ?? 0.3;
+      const wS = W.tempo?.weight ?? 0.2;
+      const wC = W.completeness?.weight ?? 0.2;
+      const wSum = wR + wS + wC;
+      total = Math.round(
+        (dimRhythm * wR + dimSpeed * wS + dimCompleteness * wC) / (wSum > 0 ? wSum : 1)
+      );
+    }
   } else {
     // 节奏 .40 / 速度 .25 / 完整性 .20 / 力度 .15（四维权重和 = 1）
     total = Math.round(

@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kenneth Studio · Skills 工程化前后 A/B 对比</title>
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --ink: #141414;
+    --muted: #5d5c58;
+    --line: #dfddd4;
+    --bad: #a63226;
+    --bad-soft: #faf0ee;
+    --good: #1f5c4b;
+    --good-soft: #eef5f2;
+    --accent: #1d4ed8;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 36px 28px 80px; }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 0.5px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .topbar a {
+    color: var(--ink);
+    text-decoration: none;
+    margin-left: 16px;
+    border-bottom: 1px solid transparent;
+  }
+  .topbar .left-link a { margin-left: 0; }
+  .topbar a:hover { border-bottom-color: var(--ink); }
+
+  header { padding: 40px 0 30px; border-bottom: 0.5px solid var(--line); }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(28px, 4.2vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+    line-height: 1.18;
+  }
+  .lead {
+    max-width: 820px;
+    font-size: 15.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* 4 Skills Pipeline */
+  .skills-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 28px;
+  }
+  .skill-cell { background: var(--surface); padding: 18px 18px; }
+  .skill-num { font-family: var(--mono); font-size: 11px; color: var(--good); letter-spacing: .08em; }
+  .skill-cell h3 { font-family: var(--mono); font-size: 13.5px; margin: 6px 0 6px; word-break: break-word; }
+  .skill-cell p { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+  .section { padding: 40px 0; border-bottom: 0.5px solid var(--line); }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .section-head h2 { font-size: 24px; letter-spacing: -0.015em; margin: 0; }
+  .section-head p { font-size: 13.5px; color: var(--muted); margin: 4px 0 0; }
+
+  .switcher { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sw-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 7px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .sw-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* A/B Matrix */
+  .ab-list { display: flex; flex-direction: column; gap: 20px; }
+  .ab-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .ab-list.mode-a .ab-row { grid-template-columns: 1fr; }
+  .ab-list.mode-a .ab-b { display: none; }
+  .ab-list.mode-b .ab-row { grid-template-columns: 1fr; }
+  .ab-list.mode-b .ab-a { display: none; }
+  .ab-a, .ab-b { padding: 22px 24px; }
+  .ab-a {
+    border-right: 1px solid var(--line);
+    background: rgba(166, 50, 38, 0.025);
+  }
+  .ab-b { background: rgba(31, 92, 75, 0.025); }
+  .ab-label {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    margin-bottom: 8px;
+  }
+  .ab-a .ab-label { color: var(--bad); }
+  .ab-b .ab-label { color: var(--good); }
+  .ab-row h3 { font-size: 18px; margin: 0 0 10px; line-height: 1.35; }
+  .ab-row p { font-size: 14px; color: #2d2c29; margin: 0 0 12px; }
+  .ab-points { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .ab-points li { margin-bottom: 6px; }
+  .bad-mock {
+    background: var(--bad-soft);
+    border: 1px dashed rgba(166, 50, 38, 0.45);
+    padding: 12px 14px;
+    font-size: 12.5px;
+    color: #5f211b;
+    margin-top: 12px;
+  }
+  .param-box {
+    background: var(--good-soft);
+    border-left: 2.5px solid var(--good);
+    padding: 10px 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #154034;
+    margin-top: 12px;
+    line-height: 1.7;
+  }
+
+  /* Interactive 12-column grid demo */
+  .grid-demo-canvas {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 24px;
+  }
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 10px;
+    min-height: 170px;
+  }
+  .g-block {
+    background: #efede6;
+    border-top: 2px solid var(--ink);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  .g-block.primary { background: #141414; color: #fff; border-top-color: #141414; }
+  .g-block.accent { background: var(--good-soft); border-top-color: var(--good); }
+  .g-block small { font-family: var(--mono); font-size: 11px; opacity: .75; }
+  .grid-guides {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .grid-guides span { border-top: 1px dashed var(--line); padding-top: 4px; }
+
+  /* Two-column tables */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    align-items: start;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    background: #f0eee7;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: .02em;
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: #efede6;
+    padding: 1px 5px;
+  }
+  .checklist-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 20px 22px;
+  }
+  .checklist-card h3 { font-size: 16px; margin: 0 0 12px; }
+  .gate-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 0.5px solid var(--line);
+    font-size: 13px;
+  }
+  .gate-item:last-child { border-bottom: none; }
+  .gate-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--good);
+    background: var(--good-soft);
+    padding: 2px 6px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Type scale */
+  .type-scale {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 20px 24px;
+    margin-top: 20px;
+  }
+  .type-row {
+    display: grid;
+    grid-template-columns: 150px 1fr 180px;
+    gap: 16px;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--line);
+  }
+  .type-row:last-child { border-bottom: none; }
+  .type-role { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .type-spec { font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-align: right; }
+
+  /* Gallery */
+  .gallery-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 20px;
+  }
+  .board {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform .15s ease;
+  }
+  .board:hover { transform: translateY(-2px); }
+  .board img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--line);
+    background: #eceae2;
+  }
+  .board-cap { padding: 12px 14px; }
+  .board-cap small { font-family: var(--mono); font-size: 11px; color: var(--muted); display: block; }
+  .board-cap strong { font-size: 14px; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 16, 15, 0.88);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    z-index: 999;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 86vh; background: #fff; }
+  .lightbox-close {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.4);
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+
+  footer {
+    padding-top: 28px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  @media (max-width: 900px) {
+    .skills-row { grid-template-columns: 1fr 1fr; }
+    .ab-row { grid-template-columns: 1fr; }
+    .ab-a { border-right: none; border-bottom: 1px solid var(--line); }
+    .two-col { grid-template-columns: 1fr; }
+    .type-row { grid-template-columns: 1fr; gap: 4px; }
+    .type-spec { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar">
+    <div class="left-link">
+      <a href="../../index.html">← 返回作品集总览</a>
+    </div>
+    <div>
+      <a href="../00_一页纸案例卡.md">一页纸案例卡</a>
+      <a href="../04_自研Skills方法论/README_安装与使用说明.md">4 套 Skills 说明</a>
+      <a href="../04_自研Skills方法论/kenneth-editorial-design/SKILL.md">排版美学规范</a>
+      <a href="../04_自研Skills方法论/pptx-production-craft/SKILL.md">OOXML 工程规范</a>
+      <a href="../04_自研Skills方法论/pptx-native-polish/SKILL.md">交付质检规范</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="kicker">Kenneth Studio · Design System &amp; PPTX Engineering · Before / After A/B</div>
+    <h1>Skills 工程化前后 A/B 对比</h1>
+    <p class="lead">将一次性裸 Prompt 生成 PPT 的不稳定经验，沉淀为 <strong>4 套可复用标准 Skills</strong>：从流派参数研究、12 栏非对称网格与无框排版、CJK 中文防溢出与 OOXML 结构校验，到交付前原生可编辑性与视觉复核闭环。本页展示三大典型痛点的工程化对照及 4 大流派实拍展板成品。</p>
+    <div class="skills-row">
+      <div class="skill-cell">
+        <div class="skill-num">SKILL 01</div>
+        <h3>design-style-research</h3>
+        <p>5 步流派自主学习闭环：市场校准 → 大师溯源 → 量化参数 → 反模式护栏 → 实测入库。</p>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-num">SKILL 02</div>
+        <h3>kenneth-editorial-design</h3>
+        <p>12 栏非对称网格、格式塔无框留白（35%–55%）、四级字阶与 3 大活跃美学流派模块。</p>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-num">SKILL 03</div>
+        <h3>pptx-production-craft</h3>
+        <p>OOXML 解包重构、CJK <code>a:ea</code> 东亚字体、<code>1.4×</code> 行高防溢出硬门禁与 <code>validate.py</code> 校验。</p>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-num">SKILL 04</div>
+        <h3>pptx-native-polish</h3>
+        <p>交付前公开规范：<code>16:9</code> 画幅比例、选择窗格中文语义命名、原生可编辑性与跨端目视复核。</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- A/B Comparison Section -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>核心对照：裸 Prompt 三大痛点 vs 4 套 Skills 工程化方案</h2>
+        <p>可切换并排对照、仅看痛点 A，或仅看工程化方案 B。</p>
+      </div>
+      <div class="switcher" id="abSwitch">
+        <button class="sw-btn active" data-mode="both">并排 A/B 对比</button>
+        <button class="sw-btn" data-mode="a">裸 Prompt 痛点 (A)</button>
+        <button class="sw-btn" data-mode="b">Skills 工程化方案 (B)</button>
+      </div>
+    </div>
+
+    <div class="ab-list" id="abList">
+      <!-- Row 1 -->
+      <article class="ab-row">
+        <div class="ab-a">
+          <div class="ab-label">BEFORE · A1 · 痛点一</div>
+          <h3>CJK 中文文本溢出与跨端字体回退</h3>
+          <p>裸 Prompt 直接生成时，通常按英文 <code>1.2×</code> 行高估算容器高度，且仅写入 <code>a:latin</code> 字体属性，在 PowerPoint / WPS 双端打开极易折行压线、撞击底栏。</p>
+          <ul class="ab-points">
+            <li>Action Title 超过 40 字符后换行，直接压住分隔线或正文首行。</li>
+            <li>中文未显式声明 <code>&lt;a:ea typeface="..."/&gt;</code>，Windows / Mac 打开回退为宋体或缺失字体。</li>
+            <li>饼图分段 &gt; 6 或柱状图系列过密，数据标签互相打架。</li>
+          </ul>
+          <div class="bad-mock">典型翻车现象：写死底部摘要条 Y 坐标，表格增加 2 行后直接截断末行；圆形序号标签含 <code>\n</code> 导致居中错位。</div>
+        </div>
+        <div class="ab-b">
+          <div class="ab-label">AFTER · B1 · pptx-production-craft</div>
+          <h3>东亚字体显式写入 + <code>1.4×</code> 行高 + 硬数值上限</h3>
+          <p>将排版防溢出从“凭感觉”固化为机读数值门禁，生成与修改后必须通过文本导出与渲染图目视核验，严禁口头宣判 QA 通过。</p>
+          <ul class="ab-points">
+            <li>同步写入 <code>a:latin</code> 与 <code>a:ea</code> 东亚字体，禁用易缺失的 <code>Aptos</code>。</li>
+            <li>中文行高按 <code>1.4 × 字号</code> 计算并预留 ≥ 10% 容器高度余量（如 14pt ≈ 19.6pt/行）。</li>
+            <li>文本框内边距清零（<code>margin: 0</code>），确保文字边缘与参考线严丝合缝。</li>
+          </ul>
+          <div class="param-box">
+            Action Title &lt;= 40 字符（中文 20–28 字） | CONTENT_TOP &gt;= 1.25"–1.30"<br>
+            四栏描述 &lt;= 120 字符/栏 | Chevron &lt;= 5 步（禁 \n） | Timeline 末节点 &lt;= 6 字符<br>
+            Donut/Pie &lt;= 6 段 | Grouped Bar &lt;= 6 类 × 3 系列 | Bottom Bar 动态 Y
+          </div>
+        </div>
+      </article>
+
+      <!-- Row 2 -->
+      <article class="ab-row">
+        <div class="ab-a">
+          <div class="ab-label">BEFORE · A2 · 痛点二</div>
+          <h3>边框卡片堆砌与千篇一律 50/50 模板感</h3>
+          <p>模型习惯用圆角矩形、粗边框、厚重阴影与连续的左右 50/50 分栏包裹所有要点，导致信息层级扁平、呼吸感极弱、廉价模板味浓重。</p>
+          <ul class="ab-points">
+            <li>整页塞满 6–8 个同级白底圆角卡片，读者找不到第一视觉锚点。</li>
+            <li>连续多页使用完全相同的骨架（标题 + 左图右文），缺乏翻页节奏。</li>
+            <li>廉价 3D 斜面字、霓虹外发光、装饰性剪贴画干扰核心结论。</li>
+          </ul>
+          <div class="bad-mock">典型翻车现象：多个数据同时放大为相同超大字号，互相争夺注意力，有效留白不足 15%。</div>
+        </div>
+        <div class="ab-b">
+          <div class="ab-label">AFTER · B2 · kenneth-editorial-design</div>
+          <h3>12 栏非对称网格 + 格式塔无框留白 + 四级字阶</h3>
+          <p>用间距比例与对齐轴线替代容器边框，结合 3 大活跃美学流派模块（当代东方留白 / 极简工业科技 / 瑞士国际网格），让每页呈现出版级秩序。</p>
+          <ul class="ab-points">
+            <li>采用非对称栏位（<code>4+8</code> / <code>3+9</code> / <code>5+7</code> / <code>3+6+3</code> / 全宽 12 栏），元素严格起止于栏内而非槽内。</li>
+            <li>8 页演示稿至少交替 <strong>5 种不同版式骨架</strong>，单页仅允许 <strong>1 个核心视觉锚点</strong>。</li>
+            <li>组内间距至少比组间间距小 <code>2.5×</code>，用 <code>0.5px</code> 细线或微弱底色带替代边框盒子，留白保持 <strong>35%–55%</strong>。</li>
+          </ul>
+          <div class="param-box">
+            Grid: 12-Col Asymmetric (Josef Müller-Brockmann) · Whitespace: 35%–55%<br>
+            Spacing Ratio: Intra : Inter &lt;= 1 : 2.5 · Divider: 0.5px Hairline<br>
+            Typography: Display Title / Section Heading / Body Copy / Micro-Caption
+          </div>
+        </div>
+      </article>
+
+      <!-- Row 3 -->
+      <article class="ab-row">
+        <div class="ab-a">
+          <div class="ab-label">BEFORE · A3 · 痛点三</div>
+          <h3>母版结构失控与交付后无法继续手改</h3>
+          <p>直接改写既有 <code>.pptx</code> 或反复叠图生成时，容易留下孤立 XML 关系与无用媒体，导致打开报“文件已损坏需修复”；或整页压成一张图片无法编辑。</p>
+          <ul class="ab-points">
+            <li>删页后未清理未引用的 slide / 媒体 / <code>.rels</code>，包体膨胀且报错。</li>
+            <li>先改内容再调页序，导致图表与引用关系错位。</li>
+            <li>图层命名混乱、比例异常，接手团队无法快速二次编辑。</li>
+          </ul>
+          <div class="bad-mock">典型翻车现象：将参考图直接铺作整页背景，文字不可选、图表不可改数据，仅能充当静态截图。</div>
+        </div>
+        <div class="ab-b">
+          <div class="ab-label">AFTER · B3 · pptx-production-craft + pptx-native-polish</div>
+          <h3>OOXML 手术顺序 + 自动化脚本 + 原生质检清单</h3>
+          <p>强制执行「先结构调整 → 清理孤立资源 → 编辑内容 → Schema 校验 → 缩略图逐页复核」的工程闭环，确保交付稿为真正可编辑的原生演示文档。</p>
+          <ul class="ab-points">
+            <li>内置 5 套工程脚本：<code>slide_text.py</code>、<code>thumbnail.py</code>、<code>add_slide.py</code>、<code>clean.py</code>、<code>validate.py</code>。</li>
+            <li>基于母版改稿时强制使用 <code>validate.py --original</code> 校验 Content-Types 与包关系。</li>
+            <li>按公开规范校验 <code>16:9</code>（<code>33.867 cm × 19.05 cm</code>）、选择窗格中文语义命名及原生可编辑对象。</li>
+          </ul>
+          <div class="param-box">
+            Pipeline: slide_text → thumbnail → &lt;p:sldIdLst&gt; → clean.py → content edit<br>
+            Gate: validate.py --original + qlmanage/soffice 缩略图逐页核验<br>
+            Canvas: 16:9 (33.867 × 19.05 cm) · 原生文本 / 图表 / 矢量分层
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Interactive 12-Col Grid Demo -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>12 栏非对称网格参数演示（可切换骨架）</h2>
+        <p>依据 <code>kenneth-editorial-design/SKILL.md</code> 核心结构律，体验如何用非对称栏位制造出版级张力与留白。</p>
+      </div>
+      <div class="switcher" id="gridSwitch">
+        <button class="sw-btn active" data-layout="4-8">4 + 8</button>
+        <button class="sw-btn" data-layout="3-9">3 + 9</button>
+        <button class="sw-btn" data-layout="5-7">5 + 7</button>
+        <button class="sw-btn" data-layout="3-6-3">3 + 6 + 3</button>
+        <button class="sw-btn" data-layout="12">12 全宽带</button>
+      </div>
+    </div>
+    <div class="grid-demo-canvas">
+      <div class="grid-12" id="gridDemo"></div>
+      <div class="grid-guides">
+        <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span>
+        <span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span>
+      </div>
+    </div>
+
+    <div class="type-scale">
+      <div class="type-row">
+        <div class="type-role">TIER 01 · Display</div>
+        <div style="font-size:28px;font-weight:700;letter-spacing:-0.02em;">单页唯一主视觉锚点标题</div>
+        <div class="type-spec">22pt–36pt · ≤ 40 字符</div>
+      </div>
+      <div class="type-row">
+        <div class="type-role">TIER 02 · Heading</div>
+        <div style="font-size:17px;font-weight:600;">结论型分节标题（主谓宾完整判断）</div>
+        <div class="type-spec">16pt–20pt · 无末尾句号</div>
+      </div>
+      <div class="type-row">
+        <div class="type-role">TIER 03 · Body</div>
+        <div style="font-size:14px;">正文说明按中文 1.4× 行高预留容器高度，保持 35%–55% 呼吸留白，不使用无意义圆角边框。</div>
+        <div class="type-spec">12pt–14pt · 1.4× 行高</div>
+      </div>
+      <div class="type-row">
+        <div class="type-role">TIER 04 · Caption</div>
+        <div style="font-size:11.5px;color:var(--muted);font-family:var(--mono);">SOURCE / METADATA · 数据口径与出处注释（独立底栏不冲突正文）</div>
+        <div class="type-spec">9pt–11pt · 等宽/次要墨色</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hard Limits Table + OOXML Gate Checklist -->
+  <section class="section">
+    <div class="two-col">
+      <div>
+        <h2 style="font-size:21px;margin:0 0 14px;">CJK 防溢出硬数值门禁（摘自 <code>cjk_overflow_and_chart_guardrails.md</code>）</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>组件 / 元素</th>
+              <th>推荐硬上限</th>
+              <th>工程处理策略</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Action Title（主标题）</td><td><code>&lt;= 40</code> 字符</td><td>超出时压缩或拆分「主标题 + 副标题」</td></tr>
+            <tr><td>正文起始 Y 坐标</td><td><code>&gt;= 1.25"–1.30"</code></td><td>避开标题与分隔线占用的 1.05" 区域</td></tr>
+            <tr><td>四栏并排描述</td><td><code>&lt;= 120</code> 字符/栏</td><td>14pt 下每栏宽约 2.7"，超长改短条目</td></tr>
+            <tr><td>Chevron 流程步骤图</td><td><code>&lt;= 5</code> 步 · <code>&lt;= 50</code> 字/步</td><td>圆形/胶囊序号标签严禁含 <code>\n</code> 换行</td></tr>
+            <tr><td>Timeline 末节点标签</td><td><code>&lt;= 6</code> 字符</td><td>防止均分后贴近右边界溢出画布</td></tr>
+            <tr><td>Donut / Pie 图表</td><td><code>&lt;= 6</code> 个分段</td><td>超出自动合并为 <code>Top 5 + 其他</code></td></tr>
+            <tr><td>Grouped Bar 分组柱图</td><td><code>&lt;= 6</code> 类 × <code>&lt;= 3</code> 系列</td><td>超出拆分为两页，防止标签互撞</td></tr>
+            <tr><td>底部摘要条</td><td>动态计算 Y 坐标</td><td><code>max(last_row_bottom + 0.2", 6.1")</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="checklist-card">
+        <h3>OOXML 门禁与交付前质检清单</h3>
+        <div class="gate-item"><span class="gate-badge">GATE 01</span><div><strong>结构先于内容</strong>：先调整 <code>&lt;p:sldIdLst&gt;</code> 增删/重排页面并运行 <code>clean.py</code> 清理孤立资源，再改写文本与图片。</div></div>
+        <div class="gate-item"><span class="gate-badge">GATE 02</span><div><strong>Schema 包关系校验</strong>：运行 <code>validate.py [--original src.pptx]</code> 校验 Content-Types、图表与关系表。</div></div>
+        <div class="gate-item"><span class="gate-badge">GATE 03</span><div><strong>全卷文本与数据抽检</strong>：运行 <code>slide_text.py</code> 核验数字前后一致性、消除占位符与错别字。</div></div>
+        <div class="gate-item"><span class="gate-badge">GATE 04</span><div><strong>16:9 画幅与跨端字体</strong>：确认 <code>33.867 × 19.05 cm</code>，双端显式写入 <code>a:latin</code> + <code>a:ea</code>。</div></div>
+        <div class="gate-item"><span class="gate-badge">GATE 05</span><div><strong>选择窗格语义命名</strong>：关键图层与平滑切换对象统一采用中文语义命名，便于二次手改协作。</div></div>
+        <div class="gate-item"><span class="gate-badge">GATE 06</span><div><strong>逐页渲染目视复核</strong>：运行 <code>thumbnail.py</code> / <code>soffice</code> 逐页核查顺序：溢出 → 重叠 → 底栏碰撞 → 边距 <code>&lt;0.5"</code>。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase Gallery -->
+  <section class="section" style="border-bottom:none;">
+    <div class="section-head">
+      <div>
+        <h2>实拍展板成品（4 大设计流派 · 相对路径直链）</h2>
+        <p>均复用包内 <code>PPT视觉档案_4大流派展板/</code> 真实渲染图，点击任意展板可放大查看 12 栏网格与无框留白细节。</p>
+      </div>
+      <div class="gallery-tabs" id="galleryTabs">
+        <button class="sw-btn active" data-style="all">全部流派 (12)</button>
+        <button class="sw-btn" data-style="zen">当代东方美学</button>
+        <button class="sw-btn" data-style="swiss">瑞士国际网格</button>
+        <button class="sw-btn" data-style="tech">极简工业风</button>
+        <button class="sw-btn" data-style="riso">复古孔版印刷</button>
+      </div>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <footer>
+    <span>Kenneth Studio 公开展示脱敏版 · 仅展示设计系统、Skills 参数规范与工程化质检流程。</span>
+    <span><a href="../02_过程与思维链/市场尽调报告_可视化.html" style="color:var(--ink);text-decoration:none;">查看市场尽调可视化报告 ↗</a></span>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lbClose">关闭 ✕</button>
+  <img id="lbImg" src="" alt="展板大图预览">
+</div>
+
+<script>
+// A/B Switch
+const abList = document.getElementById('abList');
+document.querySelectorAll('#abSwitch .sw-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#abSwitch .sw-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const m = btn.dataset.mode;
+    abList.className = 'ab-list' + (m === 'both' ? '' : ' mode-' + m);
+  });
+});
+
+// Interactive 12-Col Grid Demo
+const LAYOUTS = {
+  '4-8': [
+    { span: 4, cls: '', tag: 'SPAN 4 · 导语与数据锚点', text: '仅放置 1 个核心结论与 0.5px 细线引导，严禁堆叠圆角卡片。' },
+    { span: 8, cls: 'primary', tag: 'SPAN 8 · 主视觉/图表区', text: '宽幅展示核心渲染图或原生图表，组间间距 ≥ 2.5× 组内间距。' }
+  ],
+  '3-9': [
+    { span: 3, cls: 'accent', tag: 'SPAN 3 · 索引栏', text: '页码、章节标尺与 Micro-Caption 元信息。' },
+    { span: 9, cls: '', tag: 'SPAN 9 · 叙事与矩阵区', text: '适合高信息密度的无框对照表、流程时间轴与研究正文。' }
+  ],
+  '5-7': [
+    { span: 5, cls: 'primary', tag: 'SPAN 5 · 观点宣言', text: '强字阶对比的 Display Title，左侧保留充足呼吸留白。' },
+    { span: 7, cls: '', tag: 'SPAN 7 · 支撑证据', text: '3 条短句或 1 组分组柱图（<= 6 类 × 3 系列），底部独立 Source 注释。' }
+  ],
+  '3-6-3': [
+    { span: 3, cls: '', tag: 'SPAN 3 · 维度 A', text: '精炼论据 ≤ 120 字。' },
+    { span: 6, cls: 'accent', tag: 'SPAN 6 · 核心焦点', text: '中央视觉锚点：关键结构图或单指标 KPI。' },
+    { span: 3, cls: '', tag: 'SPAN 3 · 维度 B', text: '对称对齐但不平分。' }
+  ],
+  '12': [
+    { span: 12, cls: 'primary', tag: 'SPAN 12 · 全宽横向节奏带', text: '每 8 页穿插 1–2 次全宽横带或满版 Hero，打破连续分栏疲劳，建立翻页节奏。' }
+  ]
+};
+
+const gridDemo = document.getElementById('gridDemo');
+function renderGrid(key) {
+  gridDemo.innerHTML = LAYOUTS[key].map(b => `
+    <div class="g-block ${b.cls}" style="grid-column: span ${b.span};">
+      <small>${b.tag}</small>
+      <div style="margin-top:16px;">${b.text}</div>
+    </div>
+  `).join('');
+}
+document.querySelectorAll('#gridSwitch .sw-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#gridSwitch .sw-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGrid(btn.dataset.layout);
+  });
+});
+renderGrid('4-8');
+
+// Gallery Data (100% real relative paths inside 01_最终成品/)
+const BOARDS = [
+  { style: 'zen', label: '当代东方美学 · VOL 01', title: '松间现代禅意 · 封面与留白系统', src: 'PPT视觉档案_4大流派展板/当代东方美学/Vol01_松间现代禅意/zen_p1_cover.png' },
+  { style: 'zen', label: '当代东方美学 · VOL 01', title: '松间现代禅意 · 市场与哲学页', src: 'PPT视觉档案_4大流派展板/当代东方美学/Vol01_松间现代禅意/zen_p2_market_phil.png' },
+  { style: 'zen', label: '当代东方美学 · VOL 02', title: '山岚现代禅茶 · 封面规范', src: 'PPT视觉档案_4大流派展板/当代东方美学/Vol02_山岚现代禅茶/tea_p1_cover.png' },
+  { style: 'zen', label: '当代东方美学 · VOL 03', title: '玄曜暗黑禅意 V2 · 封面', src: 'PPT视觉档案_4大流派展板/当代东方美学/Vol03_玄曜暗黑禅意_V2/darkzen_p1_cover.png' },
+  { style: 'zen', label: '当代东方美学 · VOL 04', title: '听雨青瓷园林 · 封面', src: 'PPT视觉档案_4大流派展板/当代东方美学/Vol04_听雨青瓷园林/01_cover.png' },
+  { style: 'swiss', label: '瑞士国际网格 · VOL 01', title: 'FORM 秩序 · 封面系统', src: 'PPT视觉档案_4大流派展板/瑞士国际网格/VOL01_FORM_秩序/swiss_p1_cover.png' },
+  { style: 'swiss', label: '瑞士国际网格 · VOL 01', title: 'FORM 秩序 · 宣言与 12 栏网格', src: 'PPT视觉档案_4大流派展板/瑞士国际网格/VOL01_FORM_秩序/swiss_p2_manifesto_grid.png' },
+  { style: 'swiss', label: '瑞士国际网格 · VOL 02', title: 'SIGNAL 2026 钴蓝工程蓝图', src: 'PPT视觉档案_4大流派展板/瑞士国际网格/VOL02_SIGNAL2026/cobalt_p1_cover.png' },
+  { style: 'swiss', label: '瑞士国际网格 · VOL 03', title: 'KINETIC 声场 26 高对比网格', src: 'PPT视觉档案_4大流派展板/瑞士国际网格/VOL03_KINETIC_声场26/basel_p1_cover.png' },
+  { style: 'tech', label: '极简工业风 · VOL 01', title: 'KINETA M01 工业美学封面', src: 'PPT视觉档案_4大流派展板/极简工业风/VOL01_KINETA_M01/tech_p1_cover.png' },
+  { style: 'tech', label: '极简工业风 · VOL 02', title: 'MONO 01 哑光铝灰规格页', src: 'PPT视觉档案_4大流派展板/极简工业风/VOL02_MONO01/mono_p1_cover.png' },
+  { style: 'riso', label: '复古孔版印刷 · VOL 01', title: 'BLOCK 09 街区再生 · 孔版封面', src: 'PPT视觉档案_4大流派展板/复古孔版印刷/VOL01_BLOCK09_街区再生/block09_v2_p1_cover.png' }
+];
+
+const galleryGrid = document.getElementById('galleryGrid');
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+
+function renderGallery(style) {
+  const list = style === 'all' ? BOARDS : BOARDS.filter(b => b.style === style);
+  galleryGrid.innerHTML = list.map(b => `
+    <figure class="board" style="margin:0;" onclick="openLB('${b.src}')">
+      <img src="${b.src}" alt="${b.title}" loading="lazy">
+      <figcaption class="board-cap">
+        <small>${b.label}</small>
+        <strong>${b.title}</strong>
+      </figcaption>
+    </figure>
+  `).join('');
+}
+function openLB(src) {
+  lbImg.src = src;
+  lightbox.classList.add('open');
+}
+document.getElementById('lbClose').addEventListener('click', () => lightbox.classList.remove('open'));
+lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+document.querySelectorAll('#galleryTabs .sw-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#galleryTabs .sw-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGallery(btn.dataset.style);
+  });
+});
+renderGallery('all');
+</script>
+</body>
+</html>
